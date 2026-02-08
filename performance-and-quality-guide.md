@@ -1,4 +1,4 @@
-# 03. Performance & Quality 가이드
+# Performance & Quality 가이드
 
 ## 목적
 
