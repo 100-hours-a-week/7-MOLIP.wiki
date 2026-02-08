@@ -12,6 +12,8 @@
 
 - [FSD 경계 규칙](homeplanner-fsd-boundary)
 - 스토어 위치 정책 (작성 예정)
+- [Issue 진행 과정 문서화 컨벤션](issue-to-wiki-convention)
+- [PR 진행 과정 문서화 컨벤션](pr-to-wiki-convention)
 
 ### 01-1. 공통 가이드 & 도구
 
