@@ -177,4 +177,5 @@ pnpm test:e2e tests/e2e/perf-homeplanner.spec.ts
 
 - [HomePlanner 성능 원인 분석 (Root Cause)](homeplanner-performance-analysis)
 - [HomePlanner 성능 최적화 보고서](homeplanner-performance-optimization)
-- [HomePlanner 성능 측정 자동화 트러블슈팅](homeplanner-perf-automation-troubleshooting)
+- [성능 자동화 시나리오 가이드](performance-measurement-automation-guide)
+- [성능 측정 자동화 트러블슈팅 (공통)](performance-automation-troubleshooting)

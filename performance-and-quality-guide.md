@@ -29,6 +29,7 @@
 - `homeplanner-profiler-overview`
 - `homeplanner-rendering-profiler-analysis`
 - `editorplanner-measurement-spec` (작성 예정)
+- `performance-measurement-automation-guide`
 
 ## 03-2. 원인 분석
 
@@ -67,7 +68,7 @@
 
 ### 포함 문서
 
-- `homeplanner-perf-automation-troubleshooting`
+- `performance-automation-troubleshooting`
 - `homeplanner-prefetch-troubleshooting`
 - `editorplanner-troubleshooting` (작성 예정)
 

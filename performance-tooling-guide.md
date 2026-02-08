@@ -24,7 +24,8 @@
 
 - 페이지별 측정 기준: `homeplanner-measurement-spec`
 - 누적 결과 로그: `homeplanner-measurement-results-log`
-- 자동화 이슈: `homeplanner-perf-automation-troubleshooting`
+- 자동화 시나리오 가이드: `performance-measurement-automation-guide`
+- 자동화 이슈: `performance-automation-troubleshooting`
 - 성능 분류 기준: `performance-and-quality-guide`
 - 전체 문서 규칙: `wiki-documentation-policy`
 

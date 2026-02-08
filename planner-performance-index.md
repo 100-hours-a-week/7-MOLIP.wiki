@@ -23,5 +23,5 @@
 ## 트러블슈팅 & 자동화
 
 - [HomePlanner 트러블슈팅](homeplanner-prefetch-troubleshooting)
-- [HomePlanner 성능 자동화 이슈](homeplanner-perf-automation-troubleshooting)
+- [공통 성능 자동화 이슈](performance-automation-troubleshooting)
 - EditorPlanner 트러블슈팅 (작성 예정)

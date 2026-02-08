@@ -69,7 +69,7 @@
 
 #### 03-4. Troubleshooting & Automation
 - [HomePlanner 트러블슈팅](homeplanner-troubleshooting)
-  - [HomePlanner 자동화 트러블슈팅](homeplanner-perf-automation-troubleshooting)
+  - [성능 측정 자동화 트러블슈팅 (공통)](performance-automation-troubleshooting)
 
 ### 04. 회고 & 프로세스
 - [리팩토링 회고](refactor-retrospective)

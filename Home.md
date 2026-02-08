@@ -14,6 +14,7 @@
 ## 01-1. 공통 가이드 & 도구
 
 - [성능 최적화 도구 가이드](성능최적화-도구-사용법)
+- [성능 자동화 시나리오 가이드](performance-measurement-automation-guide)
 - [Profiler 사용 가이드](homeplanner-profiler-overview)
 - HAR 수집 가이드 (작성 예정)
 
@@ -46,6 +47,7 @@
 
 - [Planner](planner-performance-index)
 - [Chat](chat-performance-index)
+- [공통 자동화 이슈](performance-automation-troubleshooting)
 
 ## 04. 회고 & 프로세스
 

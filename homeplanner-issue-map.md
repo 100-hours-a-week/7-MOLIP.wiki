@@ -18,7 +18,7 @@
 - API 구조 정리(legacy): [homeplanner-api-refactor](homeplanner-api-refactor)
 - API 구조 정리(신규): [homeplanner-api-overview](homeplanner-api-overview)
 - Prefetch 트러블슈팅: [homeplanner-prefetch-troubleshooting](homeplanner-prefetch-troubleshooting)
-- 자동화 트러블슈팅: [homeplanner-perf-automation-troubleshooting](homeplanner-perf-automation-troubleshooting)
+- 자동화 트러블슈팅(공통): [performance-automation-troubleshooting](performance-automation-troubleshooting)
 
 ## Sub #171 (호출부/로그 정리)
 
@@ -49,6 +49,8 @@
 - 렌더링 분석(신규): [homeplanner-rendering-analysis](homeplanner-rendering-analysis)
 - 사례 아카이브: [HomePlanner-Rendering-Profiler-Analysis-2026-02-07](HomePlanner-Rendering-Profiler-Analysis-2026-02-07)
 - 성능 도메인 인덱스(도메인 축): [planner-performance-index](planner-performance-index)
+- 자동화 시나리오 가이드(공통): [performance-measurement-automation-guide](performance-measurement-automation-guide)
+- 자동화 이슈(공통): [performance-automation-troubleshooting](performance-automation-troubleshooting)
 
 ## HomePlanner 관련 전체 위키 페이지 (누락 방지용)
 
@@ -72,7 +74,7 @@
 - [homeplanner-measurement-results-log](homeplanner-measurement-results-log)
 - [homeplanner-measurement-spec](homeplanner-measurement-spec)
 - [homeplanner-structural-improvement-measurement](homeplanner-structural-improvement-measurement)
-- [homeplanner-perf-automation-troubleshooting](homeplanner-perf-automation-troubleshooting)
+- [homeplanner-perf-automation-troubleshooting](homeplanner-perf-automation-troubleshooting) (legacy 진입점)
 - [homeplanner-performance-analysis](homeplanner-performance-analysis)
 - [homeplanner-performance-improvement-options](homeplanner-performance-improvement-options)
 - [homeplanner-performance-optimization](homeplanner-performance-optimization)
@@ -86,6 +88,8 @@
 - [homeplanner-widgetization-adr](homeplanner-widgetization-adr)
 - [homeplanner-widgetization-optimization](homeplanner-widgetization-optimization)
 - [HomePlanner-Rendering-Profiler-Analysis-2026-02-07](HomePlanner-Rendering-Profiler-Analysis-2026-02-07)
+- [performance-measurement-automation-guide](performance-measurement-automation-guide)
+- [performance-automation-troubleshooting](performance-automation-troubleshooting)
 
 ### HomePlanner 연관 인덱스/참조 페이지
 
