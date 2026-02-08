@@ -130,3 +130,7 @@ pnpm test:e2e tests/e2e/perf-homeplanner.spec.ts
 1. 외부 네트워크/백엔드 상태에 따른 편차는 여전히 존재
 2. 필요 시 CI 환경에서 정해진 시간대/고정 데이터로 반복 측정 파이프라인 구축
 3. PR 템플릿에 성능 측정 결과 섹션을 추가해 누락 방지
+
+## 관련 문서
+
+- [HomePlanner 측정 결과 로그](homeplanner-measurement-results-log)

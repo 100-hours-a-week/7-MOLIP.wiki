@@ -3,7 +3,7 @@
 ## 측정 & 관찰
 
 - [HomePlanner 측정 기준](homeplanner-structural-improvement-measurement)
-- HomePlanner 측정 결과 로그 (작성 예정)
+- [HomePlanner 측정 결과 로그](homeplanner-measurement-results-log)
 - EditorPlanner 측정 기준 (작성 예정)
 - EditorPlanner 측정 결과 로그 (작성 예정)
 
