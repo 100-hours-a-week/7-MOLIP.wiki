@@ -15,8 +15,8 @@
 
 ## 관련 문서
 
-- [HomePlanner FSD 경계/승격 정리](./homeplanner-fsd-boundary.md)
-- [HomePlanner 호출부/로그 정리 보고서 (Issue #171)](./homeplanner-callsite-logs-refactor.md)
+- [HomePlanner FSD 경계/승격 정리](homeplanner-fsd-boundary)
+- [HomePlanner 호출부/로그 정리 보고서 (Issue #171)](homeplanner-callsite-logs-refactor)
 
 ---
 

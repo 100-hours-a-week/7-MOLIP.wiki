@@ -389,7 +389,7 @@ const [count, setCount] = useState(0);
 
 ## 구조개선 전후 측정
 
-- 별도 문서: [HomePlanner 구조개선 전후 측정 기준](./homeplanner-structural-improvement-measurement.md)
+- 별도 문서: [HomePlanner 구조개선 전후 측정 기준](homeplanner-structural-improvement-measurement)
 
 ---
 

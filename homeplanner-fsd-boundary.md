@@ -14,7 +14,7 @@
 
 ## 관련 문서
 
-- [HomePlanner API 리팩토링(EPIC-2 / sub-epic2-1)](./homeplanner-api-refactor.md)
+- [HomePlanner API 리팩토링(EPIC-2 / sub-epic2-1)](homeplanner-api-refactor)
 
 ---
 
