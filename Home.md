@@ -17,35 +17,11 @@
 - [Profiler 사용 가이드](homeplanner-profiler-overview)
 - HAR 수집 가이드 (작성 예정)
 
-## 02. 기능 문서 (페이지 단위 도메인)
+## 02. 기능 문서
 
-### HomePlannerPage
-
-- 개요 (작성 예정)
-- 기능/상태 규격 (작성 예정)
-- [API 리팩토링](homeplanner-api-refactor)
-- [호출부/로그 정리](homeplanner-callsite-logs-refactor)
-- [위젯화 PR 보고서](homeplanner-pr-172-report)
-
-### EditorPlannerPage
-
-- 개요 (작성 예정)
-- 기능/상태 규격 (작성 예정)
-
-### TaskBasketPage
-
-- 개요 (작성 예정)
-- 기능/상태 규격 (작성 예정)
-
-### ChatRoomPage
-
-- 개요 (작성 예정)
-- 기능/상태 규격 (작성 예정)
-
-### RetroPage
-
-- 개요 (작성 예정)
-- 기능/상태 규격 (작성 예정)
+- [Planner](planner-feature-index)
+- [Chat](chat-feature-index)
+- [Retro](retro-feature-index)
 
 ## 03. 성능 & 품질
 
@@ -53,29 +29,23 @@
 
 ### 03-1. 측정 & 관찰
 
-- [HomePlanner 측정 기준](homeplanner-structural-improvement-measurement)
-- 측정 결과 로그 (작성 예정)
-- EditorPlanner 측정 기준 (작성 예정)
-- 측정 결과 로그 (작성 예정)
+- [Planner](planner-performance-index)
+- [Chat](chat-performance-index)
 
 ### 03-2. 원인 분석
 
-- [HomePlanner 원인 분석](homeplanner-performance-root-cause-analysis)
-- 구조/의존성 맵 (작성 예정)
-- EditorPlanner 원인 분석 (작성 예정)
+- [Planner](planner-performance-index)
+- [Chat](chat-performance-index)
 
 ### 03-3. 최적화 & 개선
 
-- 개선 옵션 정리 (작성 예정)
-- [최적화 실행 결과](homeplanner-performance-optimization)
-- EditorPlanner 개선 옵션 (작성 예정)
-- EditorPlanner 최적화 결과 (작성 예정)
+- [Planner](planner-performance-index)
+- [Chat](chat-performance-index)
 
 ### 03-4. 트러블슈팅 & 자동화
 
-- [HomePlanner 트러블슈팅](homeplanner-prefetch-troubleshooting)
-- [성능 자동화 이슈](homeplanner-perf-automation-troubleshooting)
-- EditorPlanner 트러블슈팅 (작성 예정)
+- [Planner](planner-performance-index)
+- [Chat](chat-performance-index)
 
 ## 04. 회고 & 프로세스
 
