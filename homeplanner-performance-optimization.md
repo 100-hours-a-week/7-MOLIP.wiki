@@ -129,71 +129,33 @@
 
 ## PR별 기록
 
-아래는 PR 단위로 변경점과 전/후를 짧게 기록한다.
+아래는 PR 단위로 **변경 의도/결론 요약**만 기록한다.  
+PR별 before/after 상세 수치는 `homeplanner-measurement-results-log`의
+`PR별 before/after 상세 로그 (Issue #170)` 섹션을 단일 소스로 참조한다.
+
+- 상세 로그: [HomePlanner 실측 결과 로그](homeplanner-measurement-results-log)
 
 ### PR-1: `useCurrentScheduleQuery` 정책 정리
 
-- 변경 요약:
-  `useCurrentScheduleQuery`의 기본 정책을 보수적으로 조정(중복 재요청 감소 목적).
-- 전/후 지표(네트워크):
-  - 측정 파일: `tmp/planner/localhost 21시 15분 PR1.har`
-  - `duplicate_success_requests`: 8 -> 2
-  - 중복 상위: `GET /api/schedule` 3회 -> 0회
-  - 중복 상위: `GET /api/day-plan/schedule?date=2026-02-08&page=1&size=10` 2회
-  - 중복 상위: `GET /api/day-plan/schedule?date=2026-02-15&page=1&size=10` 2회
+- 변경 요약: `useCurrentScheduleQuery` 기본 정책을 보수적으로 조정해 중복 재요청을 억제.
 - 결론:
   `/api/schedule` 중복 요청이 제거되어 PR1의 핵심 목표는 달성됨. 다음 단계는 `day-plan/schedule` 중복을 줄이는 쿼리키/옵션 정리(PR-2)로 이어짐.
 
 ### PR-2: `useDayPlanScheduleQuery` 옵션 전달 정리
 
-- 변경 요약:
-- `useDayPlanScheduleQuery` 기본 옵션을 보수적으로 조정해 동일 `date/page/size` 재요청을 줄임
+- 변경 요약: `useDayPlanScheduleQuery` 기본 옵션을 보수적으로 조정해 동일 `date/page/size` 재요청을 축소.
   - `staleTime: 5분`
   - `refetchOnMount: false`
   - `refetchOnWindowFocus: false`
-- 전/후 지표:
-  - 측정 파일 (before): `tmp/planner/localhost 21시 15분 PR2 before.har`
-  - 측정 파일 (after): `tmp/planner/localhost 21시 15분 PR2 after.har`
-  - 시나리오: 로그인 후 `8일 -> 7일 -> 8일 -> 7일 -> 8일` 이동
-  - `duplicate_success_requests`: 4 -> 1
-  - 중복 상위(before):
-    - `GET /api/day-plan/schedule?date=2026-02-08&page=1&size=10` 4회
-    - `GET /api/day-plan/schedule?date=2026-02-07&page=1&size=10` 2회
-  - 중복 상위(after):
-    - `GET /api/day-plan/schedule?date=2026-02-08&page=1&size=10` 2회
-  - `home_first_core_completion.duration_ms`: 152ms -> 99.9ms
-  - `home_first_core_completion.request_count`: 9 -> 5
 - 결론:
   동일 `date/page/size` 중복 요청이 1건으로 줄었고, 자동 재요청이 안정화됨. 다음 단계는 스택 복귀/뮤테이션 경로에서의 캐시 정합성 보강(PR-3)로 이어짐.
 
 ### PR-3: `refreshKey` invalidate 범위 축소
 
-- 변경 요약:
-- Home 복귀 시 `refreshKey` 기반 전역 invalidate 패턴 제거
-- 전/후 지표:
-  - before (PR3 적용 전)
-  - Profiler JSON: `tmp/planner/profiling-data.2026. 02. 08..17시 40분 34초-PR3.json`
-  - 전체 커밋 수: 34
-  - 전체 커밋 p95/max(ms): 38.6 / 60.1
-  - HomePlanner 포함 커밋 수: 21
-  - HomePlanner 커밋 p95/max(ms): 49.7 / 60.1
-  - after (PR3 적용 후)
-  - Profiler JSON: `tmp/planner/profiling-data.2026. 02. 08..23시 37분 45초-PR3after.json`
-  - 전체 커밋 수: 31
-  - 전체 커밋 p95/max(ms): 33.0 / 35.3
-  - HomePlanner 포함 커밋 수: 19
-  - HomePlanner 커밋 p95/max(ms): 33.0 / 33.5
+- 변경 요약: Home 복귀 시 `refreshKey` 기반 전역 invalidate 패턴 제거.
 - 결론:
-  - before 대비 after에서 전체 커밋 수가 감소(34 -> 31)했고, 커밋 p95가 낮아짐(38.6ms -> 33.0ms).
-  - 최대 커밋 시간은 크게 줄어듦(60.1ms -> 35.3ms)으로, 스파이크성 커밋이 완화됨.
-  - HomePlanner 포함 커밋도 감소(21 -> 19)했고, HomePlanner p95/max가 크게 안정화됨(49.7/60.1ms -> 33.0/33.5ms).
-  - 해석: `refreshKey` 기반 전역 invalidate 제거가 과도한 재렌더/커밋 스파이크를 줄였고, 커밋 분포가 안정화됨.
-  - Network(after only) HAR: `tmp/planner/localhost 21시 15분 PR3 after.har`
-    - 총 API 요청: 15 (성공 10)
-    - duplicate_success_groups: 0 (중복 성공 요청 없음)
-    - 상위 요청(성공) 1: `POST /api/token` 1회
-    - 상위 요청(성공) 2: `POST /api/fcm-tokens` 1회
-    - 상위 요청(성공) 3: `GET /api/day-plan/schedule?date=2026-02-08&page=1&size=10` 1회
+  - 커밋 수, p95, max, 중복 요청 지표가 모두 개선됨.
+  - `refreshKey` 기반 전역 invalidate 제거로 재렌더 스파이크가 완화되고 커밋 분포가 안정화됨.
 
 ### PR-4: 문서/측정 기준 업데이트
 

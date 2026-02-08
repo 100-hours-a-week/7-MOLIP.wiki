@@ -138,6 +138,62 @@
 | unique_success_endpoint_params            |            15 |
 | duplicate_success_requests                |             0 |
 
+---
+
+## PR별 before/after 상세 로그 (Issue #170)
+
+아래 섹션은 `homeplanner-performance-optimization`에서 분리한 **PR 단위 상세 수치 로그**다.  
+최적화 보고서에는 요약만 남기고, 상세 수치는 본 문서를 단일 소스로 유지한다.
+
+### PR-1: `useCurrentScheduleQuery` 정책 정리 (네트워크)
+
+- 측정 파일: `tmp/planner/localhost 21시 15분 PR1.har`
+- `duplicate_success_requests`: 8 -> 2
+- 중복 상위: `GET /api/schedule` 3회 -> 0회
+- 중복 상위: `GET /api/day-plan/schedule?date=2026-02-08&page=1&size=10` 2회
+- 중복 상위: `GET /api/day-plan/schedule?date=2026-02-15&page=1&size=10` 2회
+- 결론: `/api/schedule` 중복 요청이 제거되어 PR1 목표 달성.
+
+### PR-2: `useDayPlanScheduleQuery` 옵션 전달 정리 (네트워크)
+
+- 측정 파일 (before): `tmp/planner/localhost 21시 15분 PR2 before.har`
+- 측정 파일 (after): `tmp/planner/localhost 21시 15분 PR2 after.har`
+- 시나리오: 로그인 후 `8일 -> 7일 -> 8일 -> 7일 -> 8일`
+- `duplicate_success_requests`: 4 -> 1
+- 중복 상위(before):
+  - `GET /api/day-plan/schedule?date=2026-02-08&page=1&size=10` 4회
+  - `GET /api/day-plan/schedule?date=2026-02-07&page=1&size=10` 2회
+- 중복 상위(after):
+  - `GET /api/day-plan/schedule?date=2026-02-08&page=1&size=10` 2회
+- `home_first_core_completion.duration_ms`: 152ms -> 99.9ms
+- `home_first_core_completion.request_count`: 9 -> 5
+- 결론: 동일 `date/page/size` 중복 요청 감소 및 자동 재요청 안정화.
+
+### PR-3: `refreshKey` invalidate 범위 축소 (Profiler + Network)
+
+- before (PR3 적용 전)
+  - Profiler JSON: `tmp/planner/profiling-data.2026. 02. 08..17시 40분 34초-PR3.json`
+  - 전체 커밋 수: 34
+  - 전체 커밋 p95/max(ms): 38.6 / 60.1
+  - HomePlanner 포함 커밋 수: 21
+  - HomePlanner 커밋 p95/max(ms): 49.7 / 60.1
+- after (PR3 적용 후)
+  - Profiler JSON: `tmp/planner/profiling-data.2026. 02. 08..23시 37분 45초-PR3after.json`
+  - 전체 커밋 수: 31
+  - 전체 커밋 p95/max(ms): 33.0 / 35.3
+  - HomePlanner 포함 커밋 수: 19
+  - HomePlanner 커밋 p95/max(ms): 33.0 / 33.5
+- Network(after only) HAR: `tmp/planner/localhost 21시 15분 PR3 after.har`
+  - 총 API 요청: 15 (성공 10)
+  - duplicate_success_groups: 0 (중복 성공 요청 없음)
+  - 상위 요청(성공) 1: `POST /api/token` 1회
+  - 상위 요청(성공) 2: `POST /api/fcm-tokens` 1회
+  - 상위 요청(성공) 3: `GET /api/day-plan/schedule?date=2026-02-08&page=1&size=10` 1회
+- 결론:
+  - 커밋 수 감소(34 -> 31), p95 개선(38.6ms -> 33.0ms)
+  - max 개선(60.1ms -> 35.3ms), 스파이크 완화
+  - HomePlanner p95/max 안정화(49.7/60.1ms -> 33.0/33.5ms)
+
 ## 관련 문서
 
 - [HomePlanner 구조개선 전후 측정 기준](homeplanner-measurement-spec)
