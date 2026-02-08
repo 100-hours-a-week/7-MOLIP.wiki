@@ -1,4 +1,4 @@
-# React Profiler 사용 가이드 (공통)
+# React Profiler 사용 가이드
 
 ## 목적
 
@@ -56,3 +56,4 @@
 - 공통 도구 페이지: [성능최적화-도구-사용법](성능최적화-도구-사용법)
 - 자동화 시나리오 가이드: [performance-measurement-automation-guide](performance-measurement-automation-guide)
 - 공통 자동화 트러블슈팅: [performance-automation-troubleshooting](performance-automation-troubleshooting)
+- [react docs](https://legacy.reactjs.org/docs/profiler.html#gatsby-focus-wrapper)
