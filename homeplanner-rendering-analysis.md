@@ -7,7 +7,7 @@
 
 ## 가이드 문서
 
-- 처음 읽는 경우: [HomePlanner Profiler 처음 보는 사람용 개요](homeplanner-profiler-guide)
+- 처음 읽는 경우: [React Profiler 사용 가이드 (공통)](profiler-tooling-overview)
 
 ---
 

@@ -39,6 +39,6 @@
 - 개선 대안: `homeplanner-performance-improvement-options.md`
 - 자동화/운영(공통): `performance-automation-troubleshooting.md`
 - 자동화 시나리오 가이드(공통): `performance-measurement-automation-guide.md`
-- Profiler 가이드: `homeplanner-profiler-guide.md`
+- Profiler 가이드(공통): `profiler-tooling-overview.md`
 - 사례 분석: `homeplanner-rendering-analysis.md`
 - 네트워크 이슈 연계: `homeplanner-prefetch-troubleshooting.md`

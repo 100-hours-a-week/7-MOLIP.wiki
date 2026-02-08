@@ -26,7 +26,7 @@
 ### 포함 문서
 
 - `homeplanner-structural-improvement-measurement`
-- `homeplanner-profiler-overview`
+- `profiler-tooling-overview`
 - `homeplanner-rendering-profiler-analysis`
 - `editorplanner-measurement-spec` (작성 예정)
 - `performance-measurement-automation-guide`

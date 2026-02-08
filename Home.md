@@ -15,7 +15,7 @@
 
 - [성능 최적화 도구 가이드](성능최적화-도구-사용법)
 - [성능 자동화 시나리오 가이드](performance-measurement-automation-guide)
-- [Profiler 사용 가이드](homeplanner-profiler-overview)
+- [Profiler 사용 가이드](profiler-tooling-overview)
 - HAR 수집 가이드 (작성 예정)
 
 ## 02. 기능 문서
