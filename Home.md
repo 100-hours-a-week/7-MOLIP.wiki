@@ -27,6 +27,10 @@
 
 ## 03. 성능 & 품질
 
+이 섹션은 기능 구현과 분리된 관점에서, 성능/품질 상태를 측정하고 분석하고 개선한 기록을 다룬다.
+
+- [03. Performance & Quality 가이드](performance-and-quality-guide)
+
 ### 성능 측정
 
 - [HomePlanner 구조개선 전후 측정 기준](homeplanner-structural-improvement-measurement)

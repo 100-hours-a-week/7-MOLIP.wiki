@@ -21,14 +21,17 @@
 
 ### 03. 성능 & 품질
 
-- 성능 측정
+- [03. Performance & Quality 가이드](performance-and-quality-guide)
+- 03-1. Measurement & Observability
 - [HomePlanner 구조개선 전후 측정 기준](homeplanner-structural-improvement-measurement)
-- [HomePlanner 성능 최적화 보고서](homeplanner-performance-optimization)
-- [HomePlanner 성능 원인 분석 (Root Cause)](homeplanner-performance-root-cause-analysis)
-- [HomePlanner 성능 측정 자동화 트러블슈팅](homeplanner-perf-automation-troubleshooting)
 - [HomePlanner Profiler 처음 보는 사람용 개요](homeplanner-profiler-overview)
 - [HomePlanner 렌더링 프로파일 분석 (2026-02-07)](homeplanner-rendering-profiler-analysis)
-- 품질/트러블슈팅
+- 03-2. Analysis & Root Cause
+- [HomePlanner 성능 원인 분석 (Root Cause)](homeplanner-performance-root-cause-analysis)
+- 03-3. Optimization & Improvement
+- [HomePlanner 성능 최적화 보고서](homeplanner-performance-optimization)
+- 03-4. Troubleshooting & Automation
+- [HomePlanner 성능 측정 자동화 트러블슈팅](homeplanner-perf-automation-troubleshooting)
 - [HomePlanner Prefetch 취소 요청 트러블슈팅](homeplanner-prefetch-troubleshooting)
 
 ### 04. 회고 & 프로세스
