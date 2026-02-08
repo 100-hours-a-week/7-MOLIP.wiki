@@ -1,5 +1,9 @@
 # FSD 경계 규칙 (공통)
 
+## 참고 링크
+
+- [TIL: FSD 레이어 정의](https://github.com/100-hours-a-week/KTB_RAN_TIL/blob/main/React/Architecture/%EB%A0%88%EC%9D%B4%EC%96%B4.md)
+
 ## 문서 목적
 
 - 프로젝트 전반에서 `shared / entities / features / widgets / pages` 경계를 동일 기준으로 적용하기 위한 공통 규칙을 정의한다.
@@ -12,30 +16,64 @@
 
 ## 레이어 책임
 
-### shared
+### app
 
-- 도메인 의미가 없는 공용 유틸/인프라/저수준 UI
-- 비즈니스 규칙 포함 금지
+- 앱 전역 설정/초기화/Provider 구성
+- 런타임 공통 정책(로그/모니터링/전역 설정)
+- 비즈니스 유스케이스 구현 금지
+
+### pages
+
+- 라우팅 진입점
+- 페이지 단위 오케스트레이션(여러 widgets/features 조합)
+- 공통 재사용 목적이 없는 화면 전용 흐름
+
+### widgets
+
+- 재사용 가능한 화면 조합 블록
+- 엔티티/피처를 묶어서 UI 섹션 단위로 제공
+- 도메인 핵심 규칙 소유 금지
+
+### features
+
+- 사용자 행동/유스케이스 단위 흐름
+- 여러 entities를 조합한 비즈니스 상호작용
+- 단일 페이지 전용 흐름은 pages 우선
 
 ### entities
 
 - 도메인 데이터 모델, 쿼리, 정합성 규칙
 - 여러 feature에서 재사용되는 도메인 로직
+- 엔티티 간 직접 수평 참조는 원칙적으로 금지
 
-### features
+### shared
 
-- 사용자 행동/유스케이스 단위 흐름
-- entities를 조합해서 실제 기능 수행
+- 도메인 의미가 없는 공용 유틸/인프라/저수준 UI
+- 전역 헬퍼/공통 라이브러리 래퍼
+- 비즈니스 규칙 포함 금지
 
-### widgets
+## 의존성 참조 순서 규칙
 
-- 화면 조합/레이아웃 책임
-- 여러 feature/entities를 페이지에 맞게 묶는 계층
+레이어 참조는 상위 -> 하위 방향만 허용한다.
 
-### pages
+`app -> pages -> widgets -> features -> entities -> shared`
 
-- 라우팅 진입점
-- 위젯 조합과 페이지 단위 정책 적용
+### 허용/금지 요약
+
+- 허용: `pages -> features`, `features -> entities`, `entities -> shared`
+- 금지: `shared -> entities`, `entities -> features`, `features -> widgets`, `pages -> app`
+- 금지: 동일 레이어 내 수평 의존(예: `features/A -> features/B`)
+
+## 배치 기준 (판단 템플릿)
+
+아래 순서대로 판단한다.
+
+1. 도메인 모델/정합성인가? -> `entities`
+2. 사용자 행동(유스케이스)인가? -> `features`
+3. 화면 조합 블록인가? -> `widgets`
+4. 특정 페이지 전용 오케스트레이션인가? -> `pages`
+5. 앱 전역 설정/초기화인가? -> `app`
+6. 어느 도메인에도 속하지 않는 공용 도구인가? -> `shared`
 
 ## 경계 판단 기준
 
@@ -52,6 +90,16 @@
 - [ ] 도메인 정합성 규칙을 UI와 분리해야 하는가?
 - [ ] 특정 화면 흐름에 종속되지 않는가?
 - [ ] shared에 두었을 때 도메인 경계가 무너질 위험은 없는가?
+- [ ] 레이어 참조 순서(`app -> ... -> shared`)를 위반하지 않는가?
+- [ ] 동일 레이어 수평 의존을 만들지 않았는가?
+
+## PR 리뷰 체크포인트 (컨벤션 준수용)
+
+- [ ] 신규 파일이 본 문서의 배치 기준과 일치한다.
+- [ ] import 방향이 참조 순서 규칙을 위반하지 않는다.
+- [ ] 도메인 상태/store가 shared에 새로 추가되지 않았다.
+- [ ] 페이지 전용 로직을 features로 과승격하지 않았다.
+- [ ] 변경된 경계가 관련 문서(맵/리포트)에 반영되었다.
 
 ## store 위치 원칙 (요약)
 
@@ -66,4 +114,3 @@
 
 - HomePlanner 경계 적용 사례/이행 기록:
   - [HomePlanner FSD 경계 적용 사례](homeplanner-fsd-boundary-application)
-
