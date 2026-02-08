@@ -1,5 +1,7 @@
 # 03. Performance & Quality 가이드
 
+관련 공통 도구 가이드: `performance-tooling-guide`
+
 ## 목적
 
 이 섹션은 기능 구현과 분리된 관점에서, 서비스의 성능과 품질을 어떻게 관찰하고 분석하고 개선했는지를 기록한다.
@@ -27,9 +29,11 @@
 
 ### 포함 문서
 
-- `homeplanner-profiler-overview`
-- `homeplanner-rendering-profiler-analysis`
-- `homeplanner-structural-improvement-measurement`
+- `homeplanner-profiler-guide`
+- `homeplanner-rendering-analysis`
+- `homeplanner-measurement-spec`
+- `homeplanner-measurement-guide`
+- `homeplanner-measurement-results-log`
 
 ## 03-2. Analysis & Root Cause
 
@@ -43,7 +47,7 @@
 
 ### 포함 문서
 
-- `homeplanner-performance-root-cause-analysis`
+- `homeplanner-performance-analysis`
 
 ## 03-3. Optimization & Improvement
 
@@ -55,6 +59,7 @@
 
 ### 포함 문서
 
+- `homeplanner-performance-improvement-options`
 - `homeplanner-performance-optimization`
 
 ## 03-4. Troubleshooting & Automation

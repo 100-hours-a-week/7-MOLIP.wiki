@@ -2,51 +2,75 @@
 
 ## 00. 프로젝트 개요
 
-- [HomePlanner 이슈-문서 매핑](homeplanner-issue-map)
+- [HomePlanner 이슈-문서 매핑](homeplanner-issue-document-map)
 
 ## 01. 아키텍처 및 규칙
 
-- [HomePlanner FSD 경계/승격 정리](homeplanner-fsd-boundary)
-- [Home 도메인 타입 정의 정리](homeplanner-domain-type-definitions)
+- [Wiki 문서 구조/네이밍 컨벤션 정책](wiki-documentation-policy)
+- [HomePlanner FSD 경계/승격 정리](homeplanner-fsd-boundary-spec)
+- [FSD Store 위치 정책](fsd-store-placement-policy)
+- [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
+- [Home 도메인 타입 정의 정리](homeplanner-domain-type-spec)
 
-## 02. 기능별 문서
+## 01-1. 공통 가이드 & 도구
 
-### 기능 - 홈/플래너
+- [성능/품질 도구 사용 가이드](performance-tooling-guide)
+- [03. Performance & Quality 가이드](performance-and-quality-guide)
 
-- [HomePlanner API 리팩토링](homeplanner-api-refactor)
-- [HomePlanner 호출부/로그 정리 보고서](homeplanner-callsite-logs-refactor)
-- [HomePlanner 위젯화 PR 보고서](homeplanner-pr-172-report)
+## 02. 기능 문서 (페이지 단위 도메인)
 
-### 기능 - 채팅/스터디
+### HomePlannerPage
+
+- [HomePlanner API 리팩토링](homeplanner-api-overview)
+- [HomePlanner 호출부/로그 정리 계획](homeplanner-callsite-logs-spec)
+- [HomePlanner 호출부/로그 정리 실행 보고](homeplanner-callsite-logs-optimization)
+- [HomePlanner 위젯화 실행 보고](homeplanner-widgetization-optimization)
+- [HomePlanner 위젯화 아키텍처 의사결정(ADR)](homeplanner-widgetization-adr)
+- [HomePlanner 구조/의존성 맵](homeplanner-architecture-dependency-map)
+
+### EditorPlannerPage
 
 - (작성 예정)
 
-### 기능 - 인증
+### TaskBasketPage
+
+- (작성 예정)
+
+### ChatRoomPage
+
+- (작성 예정)
+
+### RetroPage
 
 - (작성 예정)
 
 ## 03. 성능 & 품질
 
-이 섹션은 기능 구현과 분리된 관점에서, 성능/품질 상태를 측정하고 분석하고 개선한 기록을 다룬다.
+### 03-1. Measurement & Observability
 
-- [03. Performance & Quality 가이드](performance-and-quality-guide)
+- [HomePlanner Profiler 사용 가이드](homeplanner-profiler-guide)
+- [HomePlanner 렌더링 프로파일 분석 (2026-02-07)](homeplanner-rendering-analysis)
+- [HomePlanner 측정 기준 (Core 시나리오)](homeplanner-measurement-spec)
+- [HomePlanner 측정 해설 (입문용)](homeplanner-measurement-guide)
+- [HomePlanner 실측 결과 누적 로그](homeplanner-measurement-results-log)
 
-### 성능 측정
+### 03-2. Analysis & Root Cause
 
-- [HomePlanner 구조개선 전후 측정 기준](homeplanner-structural-improvement-measurement)
-- [HomePlanner 성능 최적화 보고서 (#170 실행 기록)](homeplanner-performance-optimization)
-- [HomePlanner 성능 원인 분석 (Root Cause)](homeplanner-performance-root-cause-analysis)
-- [HomePlanner 성능 측정 자동화 트러블슈팅](homeplanner-perf-automation-troubleshooting)
-- [HomePlanner Profiler 처음 보는 사람용 개요](homeplanner-profiler-overview)
-- [HomePlanner 렌더링 프로파일 분석 (2026-02-07)](homeplanner-rendering-profiler-analysis)
+- [HomePlanner 성능 원인 분석](homeplanner-performance-analysis)
 
-### 품질/트러블슈팅
+### 03-3. Optimization & Improvement
+
+- [HomePlanner 성능 개선 대안](homeplanner-performance-improvement-options)
+- [HomePlanner 성능 최적화 실행 보고](homeplanner-performance-optimization)
+
+### 03-4. Troubleshooting & Automation
 
 - [HomePlanner Prefetch 취소 요청 트러블슈팅](homeplanner-prefetch-troubleshooting)
+- [HomePlanner 성능 측정 자동화 트러블슈팅](homeplanner-perf-automation-troubleshooting)
 
 ## 04. 회고 & 프로세스
 
-- [HomePlanner 문서 재정리 로그](homeplanner-doc-reorganization-log)
+- [HomePlanner 문서 재정리 로그](homeplanner-doc-reorganization-results-log)
 
 ## 99. Archive
 
