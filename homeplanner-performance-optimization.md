@@ -503,38 +503,54 @@ flowchart TD
 
 ## 반복 측정 자동화
 
-Profiler JSON + HAR 반복 저장 작업은 아래 스크립트로 자동화할 수 있다.
+현재 기준 자동화는 Playwright E2E(`tests/e2e/perf-homeplanner.spec.ts`)를 표준으로 사용한다.  
+측정 결과는 run 단위로 HAR + React Profiler JSON을 함께 저장한다.
 
-- 스크립트: `scripts/profile-capture-har-profiler.mjs`
-- npm 실행(React Profiler + 로그인): `pnpm profile:collect -- --url http://localhost:3000/home --label PR3after --profiler react --react-id HomePlanner --login-email "<EMAIL>" --login-password "<PASSWORD>" --runs 3 --record-ms 3000`
-- node 직접 실행(CPU): `node scripts/profile-capture-har-profiler.mjs --url http://localhost:3000 --label PR3after --profiler cpu --runs 3`
-- 날짜 이동 시나리오 포함: `pnpm profile:collect -- --url http://localhost:3000/home --profiler react --react-id HomePlanner --date-sequence 8,7,8,7,8 --step-delay-ms 700 --label PR3after --runs 3`
+### 표준 실행(E2E 기준)
 
-지원 옵션:
+```bash
+PROFILE_LOGIN_EMAIL="<EMAIL>" \
+PROFILE_LOGIN_PASSWORD="<PASSWORD>" \
+E2E_BASE_URL="http://localhost:3000" \
+PERF_LABEL="homeplanner-perf" \
+PERF_RUNS=3 \
+pnpm test:e2e tests/e2e/perf-homeplanner.spec.ts
+```
 
-- `--url <url>`: 측정 대상 URL (필수)
-- `--label <name>`: 파일명 라벨 suffix
-- `--runs <n>`: 반복 측정 횟수
-- `--record-ms <ms>`: 페이지 로드 후 추가 기록 시간
-- `--out-dir <path>`: 결과 저장 경로 (기본: `tmp/planner`)
-- `--profiler <cpu|react>`: 프로파일 종류 선택
-- `--react-id <id>`: React Profiler id 필터 (`react` 모드에서 사용, 기본: `HomePlanner`)
-- `--login-email <email>` / `--login-password <pw>`: 자동 로그인 계정
-- `--login-url <url>`: 로그인 페이지 URL (기본: 대상 origin + `/login`)
-- `--date-sequence <csv>`: 날짜 클릭 시퀀스 (`8,7,8,7,8`)
-- `--step-delay-ms <ms>`: 단계 클릭 후 대기 시간
-- `--headless`: 헤드리스 실행 (기본은 headed)
+### E2E 측정 시나리오(코드 고정)
 
-환경변수로도 로그인 정보 전달 가능:
+- 파일: `tests/e2e/perf-homeplanner.spec.ts`
+- 주간 이동: `next -> next -> prev -> prev`
+- 날짜 확인: `2026-02-09 -> 2026-02-10 -> 2026-02-09 -> 2026-02-10 -> 2026-02-09`
+- 각 단계마다 `/api/day-plan/schedule` 응답 + 홈 로딩 종료를 대기
 
-- `PROFILE_LOGIN_EMAIL`
-- `PROFILE_LOGIN_PASSWORD`
-- `E2E_EMAIL` / `E2E_PASSWORD` (기존 e2e 테스트와 동일 키, fallback 지원)
-- `PROFILE_DATE_SEQUENCE` (예: `8,7,8,7,8`)
+### React Profiler JSON 수집 방식
 
-출력 파일:
+- 파일: `src/features/home/ui/HomePlanner.tsx`
+- `Profiler id="HomePlanner"`에서 onRender 이벤트를 수집
+- `window.__MOLIP_PROFILE_CAPTURE__`가 켜진 경우 `window.__MOLIP_PROFILE_ENTRIES__`에 누적
+- E2E 종료 시 DevTools 포맷 유사 JSON(`dataForRoots[].commitData`)으로 저장
+
+### 주요 환경변수(E2E 측정)
+
+- `E2E_BASE_URL` (기본: `http://localhost:3000`)
+- `PERF_OUTPUT_DIR` (기본: `tmp/planner`)
+- `PERF_LABEL` (기본: `homeplanner-perf`)
+- `PERF_RUNS` (기본: `1`)
+- `PERF_RECORD_MS` (기본: `3000`)
+- `PERF_STEP_DELAY_MS` (기본: `700`)
+- `PERF_WAIT_TIMEOUT_MS` (기본: `15000`)
+- `PERF_REACT_ID` (기본: `HomePlanner`)
+- `PROFILE_LOGIN_EMAIL` / `PROFILE_LOGIN_PASSWORD`  
+  대체값: `E2E_EMAIL` / `E2E_PASSWORD`
+
+### 출력 파일(E2E)
 
 - `tmp/planner/network-<timestamp>-<label>-r<run>.har`
-- `tmp/planner/profiling-data.<timestamp>-<label>-r<run>.json` (`react` 모드)
-- `tmp/planner/cpu-profile-<timestamp>-<label>-r<run>.json` (`cpu` 모드)
+- `tmp/planner/profiling-data.<timestamp>-<label>-r<run>.json`
 - `tmp/planner/profile-manifest-<timestamp>-<label>.json`
+
+### 보조 수집 스크립트(선택)
+
+빠른 단발 측정은 `scripts/profile-capture-har-profiler.mjs`(`pnpm profile:collect`)로도 가능하다.  
+단, PR 비교 지표는 시나리오 고정이 쉬운 E2E 결과를 기준으로 기록한다.
