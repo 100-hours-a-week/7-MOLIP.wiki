@@ -20,8 +20,7 @@
   - [Profiler 사용 가이드](homeplanner-profiler-overview)
   - HAR 수집 가이드 (작성 예정)
 
-### 02. 기능 문서 (페이지 단위 도메인)
-
+### 02. 기능 문서
 - [Planner](planner-feature-index)
 - [Chat](chat-feature-index)
 - [Retro](retro-feature-index)
