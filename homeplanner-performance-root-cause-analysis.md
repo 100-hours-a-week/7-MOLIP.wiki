@@ -2,9 +2,10 @@
 
 ## 관련 이슈
 
-- Epic: #163 HomePlanner 구조 리팩토링
-- Primary: #191 성능 지표 측정(전/후)
-- Related: #170 HomePlanner API 정리 및 위젯화 준비
+- Epic: [#163 HomePlanner 구조 리팩토링](https://github.com/100-hours-a-week/7-team-temporary-fe/issues/161?issue=100-hours-a-week%7C7-team-temporary-fe%7C163)
+- Primary: [#170 HomePlanner API 정리 및 위젯화 준비](https://github.com/100-hours-a-week/7-team-temporary-fe/issues/170)
+- Related: [#191 성능 지표 측정(전/후)](https://github.com/100-hours-a-week/7-team-temporary-fe/issues/191)
+
 
 ## 문서 목적
 
