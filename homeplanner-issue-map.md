@@ -5,7 +5,7 @@
 ## Epic #163 (HomePlanner API 정리 및 위젯화 준비)
 
 - 공통 기준 문서: [homeplanner-fsd-boundary](homeplanner-fsd-boundary)
-- 공통 기준 문서(신규 규칙형): [homeplanner-fsd-boundary-spec](homeplanner-fsd-boundary-spec)
+- 도메인 적용 사례: [homeplanner-fsd-boundary-application](homeplanner-fsd-boundary-application)
 - 공통 기준 문서: [homeplanner-domain-type-definitions](homeplanner-domain-type-definitions)
 - 공통 기준 문서(신규 규칙형): [homeplanner-domain-type-spec](homeplanner-domain-type-spec)
 - 도메인/문서 구조 매핑: [homeplanner-issue-document-map](homeplanner-issue-document-map)
@@ -67,7 +67,7 @@
 - [homeplanner-domain-type-definitions](homeplanner-domain-type-definitions)
 - [homeplanner-domain-type-spec](homeplanner-domain-type-spec)
 - [homeplanner-fsd-boundary](homeplanner-fsd-boundary)
-- [homeplanner-fsd-boundary-spec](homeplanner-fsd-boundary-spec)
+- [homeplanner-fsd-boundary-application](homeplanner-fsd-boundary-application)
 - [homeplanner-issue-map](homeplanner-issue-map)
 - [homeplanner-issue-document-map](homeplanner-issue-document-map)
 - [homeplanner-measurement-guide](homeplanner-measurement-guide)

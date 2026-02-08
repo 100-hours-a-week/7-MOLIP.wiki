@@ -96,5 +96,5 @@ features/
 
 ## 관련 문서
 
-- [HomePlanner FSD 경계/승격 정리](homeplanner-fsd-boundary-spec)
+- [FSD 경계 규칙 (공통)](homeplanner-fsd-boundary)
 - [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)

@@ -62,4 +62,4 @@ shared/
 ## 관련 문서
 
 - [FSD Store 위치 정책](fsd-store-placement-policy)
-- [HomePlanner FSD 경계/승격 정리](homeplanner-fsd-boundary-spec)
+- [FSD 경계 규칙 (공통)](homeplanner-fsd-boundary)

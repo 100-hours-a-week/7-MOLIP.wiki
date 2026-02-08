@@ -7,7 +7,8 @@
 ## 01. 아키텍처 및 규칙
 
 - [Wiki 문서 구조/네이밍 컨벤션 정책](wiki-documentation-policy)
-- [HomePlanner FSD 경계/승격 정리](homeplanner-fsd-boundary-spec)
+- [FSD 경계 규칙 (공통)](homeplanner-fsd-boundary)
+- [HomePlanner FSD 경계 적용 사례](homeplanner-fsd-boundary-application)
 - [FSD Store 위치 정책](fsd-store-placement-policy)
 - [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
 - [Home 도메인 타입 정의 정리](homeplanner-domain-type-spec)

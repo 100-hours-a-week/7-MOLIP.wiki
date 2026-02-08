@@ -2,7 +2,8 @@
 
 ## Epic #163 (HomePlanner API 정리 및 위젯화 준비)
 
-- 공통 기준 문서: `homeplanner-fsd-boundary-spec.md`
+- 공통 기준 문서: `homeplanner-fsd-boundary.md`
+- HomePlanner 적용 사례: `homeplanner-fsd-boundary-application.md`
 - 공통 기준 문서: `fsd-store-placement-policy.md`
 - 공통 기준 문서: `auth-boundary-adapter-guide.md`
 - 공통 기준 문서: `homeplanner-domain-type-spec.md`
@@ -27,7 +28,8 @@
 - 대표 보고서: `homeplanner-widgetization-optimization.md`
 - 의사결정(ADR): `homeplanner-widgetization-adr.md`
 - 의존성 맵: `homeplanner-architecture-dependency-map.md`
-- 경계 기준: `homeplanner-fsd-boundary-spec.md`
+- 경계 기준(공통): `homeplanner-fsd-boundary.md`
+- 경계 적용(도메인): `homeplanner-fsd-boundary-application.md`
 - 타입 기준: `homeplanner-domain-type-spec.md`
 
 ## Sub #191 (성능 지표 측정 전/후)

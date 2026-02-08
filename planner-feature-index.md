@@ -5,6 +5,10 @@
 - Planner 도메인은 HomePlannerPage, EditorPlannerPage, TaskBasketPage를 포함한다.
 - 공통 상태/흐름은 Planner 도메인 관점에서 관리한다.
 
+## 공통 경계/설계 적용
+
+- [HomePlanner FSD 경계 적용 사례](homeplanner-fsd-boundary-application)
+
 ## 페이지 구성
 
 ### HomePlannerPage
