@@ -2,61 +2,76 @@
 
 ## 00. 프로젝트 개요
 
-- 서비스 정의 (작성 예정)
-- 기술 스택 (작성 예정)
-- [HomePlanner 이슈-문서 매핑](homeplanner-issue-map)
+- [HomePlanner 이슈-문서 매핑](homeplanner-issue-document-map)
 
 ## 01. 아키텍처 및 규칙
 
-- [FSD 경계 규칙](homeplanner-fsd-boundary)
-- 스토어 위치 정책 (작성 예정)
+- [Wiki 문서 구조/네이밍 컨벤션 정책](wiki-documentation-policy)
+- [HomePlanner FSD 경계/승격 정리](homeplanner-fsd-boundary-spec)
+- [FSD Store 위치 정책](fsd-store-placement-policy)
+- [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
+- [Home 도메인 타입 정의 정리](homeplanner-domain-type-spec)
 
 ## 01-1. 공통 가이드 & 도구
 
-- [성능 최적화 도구 가이드](성능최적화-도구-사용법)
-- [성능 자동화 시나리오 가이드](performance-measurement-automation-guide)
-- [Profiler 사용 가이드](profiler-tooling-overview)
-- HAR 수집 가이드 (작성 예정)
+- [성능/품질 도구 사용 가이드](performance-tooling-guide)
+- [03. Performance & Quality 가이드](performance-and-quality-guide)
 
-## 02. 기능 문서
+## 02. 기능 문서 (페이지 단위 도메인)
 
-- [Planner](planner-feature-index)
-- [Chat](chat-feature-index)
-- [Retro](retro-feature-index)
+### HomePlannerPage
+
+- [HomePlanner API 리팩토링](homeplanner-api-overview)
+- [HomePlanner 호출부/로그 정리 계획](homeplanner-callsite-logs-spec)
+- [HomePlanner 호출부/로그 정리 실행 보고](homeplanner-callsite-logs-optimization)
+- [HomePlanner 위젯화 실행 보고](homeplanner-widgetization-optimization)
+- [HomePlanner 위젯화 아키텍처 의사결정(ADR)](homeplanner-widgetization-adr)
+- [HomePlanner 구조/의존성 맵](homeplanner-architecture-dependency-map)
+
+### EditorPlannerPage
+
+- (작성 예정)
+
+### TaskBasketPage
+
+- (작성 예정)
+
+### ChatRoomPage
+
+- (작성 예정)
+
+### RetroPage
+
+- (작성 예정)
 
 ## 03. 성능 & 품질
 
-- [03. Performance & Quality 가이드](performance-and-quality-guide)
+### 03-1. Measurement & Observability
 
-### 03-1. 측정 & 관찰
+- [HomePlanner Profiler 사용 가이드](homeplanner-profiler-guide)
+- [HomePlanner 렌더링 프로파일 분석 (2026-02-07)](homeplanner-rendering-analysis)
+- [HomePlanner 측정 기준 (Core 시나리오)](homeplanner-measurement-spec)
+- [HomePlanner 측정 해설 (입문용)](homeplanner-measurement-guide)
+- [HomePlanner 실측 결과 누적 로그](homeplanner-measurement-results-log)
 
-- [Planner](planner-performance-index)
-- [Chat](chat-performance-index)
+### 03-2. Analysis & Root Cause
 
-### 03-2. 원인 분석
+- [HomePlanner 성능 원인 분석](homeplanner-performance-analysis)
 
-- [Planner](planner-performance-index)
-- [Chat](chat-performance-index)
+### 03-3. Optimization & Improvement
 
-### 03-3. 최적화 & 개선
+- [HomePlanner 성능 개선 대안](homeplanner-performance-improvement-options)
+- [HomePlanner 성능 최적화 실행 보고](homeplanner-performance-optimization)
 
-- [Planner](planner-performance-index)
-- [Chat](chat-performance-index)
+### 03-4. Troubleshooting & Automation
 
-### 03-4. 트러블슈팅 & 자동화
-
-- [Planner](planner-performance-index)
-- [Chat](chat-performance-index)
-- [공통 자동화 이슈](performance-automation-troubleshooting)
+- [HomePlanner Prefetch 취소 요청 트러블슈팅](homeplanner-prefetch-troubleshooting)
+- [HomePlanner 성능 측정 자동화 트러블슈팅](homeplanner-perf-automation-troubleshooting)
 
 ## 04. 회고 & 프로세스
 
-- [리팩토링 회고](구조-리팩토링)
-- [문서 재구성 로그](homeplanner-doc-reorganization-log)
+- [HomePlanner 문서 재정리 로그](homeplanner-doc-reorganization-results-log)
 
 ## 99. Archive
 
-- Archive Index (작성 예정)
-- [HomePlanner-Rendering-Profiler-Analysis-2026-02-07](HomePlanner-Rendering-Profiler-Analysis-2026-02-07)
-- [useHomePlanner.ts](useHomePlanner.ts)
-- [HomePage-스택-복귀-리프레시-패턴-정리](HomePage-스택-복귀-리프레시-패턴-정리)
+- (정리 예정)

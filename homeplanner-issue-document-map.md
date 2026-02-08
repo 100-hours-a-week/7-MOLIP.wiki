@@ -14,7 +14,7 @@
 - 대표 보고서: `homeplanner-performance-optimization.md`
 - 설계/리팩토링: `homeplanner-api-overview.md`
 - 트러블슈팅: `homeplanner-prefetch-troubleshooting.md`
-- 자동측정 연계(공통): `performance-automation-troubleshooting.md`
+- 자동측정 연계: `homeplanner-perf-automation-troubleshooting.md`
 
 ## Sub #171 (HomePlanner 호출부/로그 정리)
 
@@ -37,8 +37,7 @@
 - 실측 결과: `homeplanner-measurement-results-log.md`
 - 원인 분석: `homeplanner-performance-analysis.md`
 - 개선 대안: `homeplanner-performance-improvement-options.md`
-- 자동화/운영(공통): `performance-automation-troubleshooting.md`
-- 자동화 시나리오 가이드(공통): `performance-measurement-automation-guide.md`
-- Profiler 가이드(공통): `profiler-tooling-overview.md`
+- 자동화/운영: `homeplanner-perf-automation-troubleshooting.md`
+- Profiler 가이드: `homeplanner-profiler-guide.md`
 - 사례 분석: `homeplanner-rendering-analysis.md`
 - 네트워크 이슈 연계: `homeplanner-prefetch-troubleshooting.md`

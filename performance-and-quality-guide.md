@@ -1,4 +1,6 @@
-# Performance & Quality 가이드
+# 03. Performance & Quality 가이드
+
+관련 공통 도구 가이드: `performance-tooling-guide`
 
 ## 목적
 
@@ -15,7 +17,9 @@
 - 개선: 무엇을 바꾸었는가
 - 트러블슈팅: 과정에서 어떤 시행착오가 있었는가
 
-## 03-1. 측정 & 관찰
+이 기준은 향후 `chat`, `study`, `auth` 등 다른 도메인의 성능 문서가 추가되어도 구조가 깨지지 않도록 설계되었다.
+
+## 03-1. Measurement & Observability
 
 성능 문제를 판단하기 전, 어떤 도구와 기준으로 상태를 관찰했는지를 기록한다.
 
@@ -25,13 +29,13 @@
 
 ### 포함 문서
 
-- `homeplanner-structural-improvement-measurement`
-- `profiler-tooling-overview`
-- `homeplanner-rendering-profiler-analysis`
-- `editorplanner-measurement-spec` (작성 예정)
-- `performance-measurement-automation-guide`
+- `homeplanner-profiler-guide`
+- `homeplanner-rendering-analysis`
+- `homeplanner-measurement-spec`
+- `homeplanner-measurement-guide`
+- `homeplanner-measurement-results-log`
 
-## 03-2. 원인 분석
+## 03-2. Analysis & Root Cause
 
 측정 결과를 바탕으로 성능 저하의 원인을 구조적으로 분석한다.
 
@@ -39,12 +43,13 @@
 - 상태 흐름 문제
 - 아키텍처적 병목
 
+이 섹션은 해결책을 나열하지 않는다. 문제의 본질을 명확히 하는 데 목적이 있다.
+
 ### 포함 문서
 
-- `homeplanner-performance-root-cause-analysis`
-- `editorplanner-analysis` (작성 예정)
+- `homeplanner-performance-analysis`
 
-## 03-3. 최적화 & 개선
+## 03-3. Optimization & Improvement
 
 분석 결과를 바탕으로 실제로 적용한 개선 사항과 그 결과를 정리한다.
 
@@ -54,11 +59,10 @@
 
 ### 포함 문서
 
+- `homeplanner-performance-improvement-options`
 - `homeplanner-performance-optimization`
-- `editorplanner-improvement-options` (작성 예정)
-- `editorplanner-optimization` (작성 예정)
 
-## 03-4. 트러블슈팅 & 자동화
+## 03-4. Troubleshooting & Automation
 
 성능 측정 및 개선 과정에서 발생한 도구, 환경, 자동화 관련 문제와 해결 기록을 다룬다.
 
@@ -68,15 +72,14 @@
 
 ### 포함 문서
 
-- `performance-automation-troubleshooting`
+- `homeplanner-perf-automation-troubleshooting`
 - `homeplanner-prefetch-troubleshooting`
-- `editorplanner-troubleshooting` (작성 예정)
 
 ## 문서 활용 가이드
 
 권장 읽기 순서:
 
-1. `03-1 측정 & 관찰`에서 측정 기준을 먼저 확인
-2. `03-2 원인 분석`에서 원인 구조를 해석
-3. `03-3 최적화 & 개선`에서 실제 적용 변경과 결과 확인
-4. `03-4 트러블슈팅 & 자동화`에서 운영 이슈/재발 방지 확인
+1. `03-1 Measurement`에서 측정 기준을 먼저 확인
+2. `03-2 Analysis`에서 원인 구조를 해석
+3. `03-3 Optimization`에서 실제 적용 변경과 결과 확인
+4. `03-4 Troubleshooting`에서 운영 이슈/재발 방지 확인
