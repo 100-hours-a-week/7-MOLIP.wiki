@@ -61,6 +61,7 @@
 
 - `homeplanner-performance-improvement-options`
 - `homeplanner-performance-optimization`
+- `homeplanner-performance-completion-review`
 
 ## 03-4. Troubleshooting & Automation
 

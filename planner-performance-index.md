@@ -17,6 +17,7 @@
 
 - [HomePlanner 최적화 실행 결과](homeplanner-performance-optimization)
 - HomePlanner 개선 옵션 정리 (작성 예정)
+- [HomePlanner 성능 작업 완료 판정 리뷰](homeplanner-performance-completion-review)
 - EditorPlanner 개선 옵션 (작성 예정)
 - EditorPlanner 최적화 결과 (작성 예정)
 
