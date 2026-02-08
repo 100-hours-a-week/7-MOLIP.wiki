@@ -1,5 +1,10 @@
 # HomePlanner API 리팩토링(EPIC-2 / sub-epic2-1)
 
+## 관련 이슈
+
+- Epic: #163 HomePlanner 구조 리팩토링
+- Sub: #170 HomePlanner API 정리 및 위젯화 준비
+
 ## 목적
 
 - `HomePlanner`의 props 계약을 실제 사용 기준으로 최소화한다.
@@ -11,6 +16,7 @@
 ## 관련 문서
 
 - [HomePlanner FSD 경계/승격 정리](./homeplanner-fsd-boundary.md)
+- [HomePlanner 호출부/로그 정리 보고서 (Issue #171)](./homeplanner-callsite-logs-refactor.md)
 
 ---
 
@@ -47,7 +53,7 @@ flowchart TB
   HomePage -->|"props: onOpenPlannerEdit, refreshKey"| HomePlanner
   HomePlanner -->|"local state + queries"| LocalState["UI 내부 로컬 상태/쿼리"]
   HomePlanner -->|"direct apiFetch"| SharedApi["shared/api"]
-  HomePlanner -->|"task mapper"| TaskMapper["features/home/model/taskMappers.ts"]
+  HomePlanner -->|"task mapper"| TaskMapper["entities/day-plan/model/taskMappers.ts"]
   HomePlanner -->|"unused prop"| DeadProp["onOpenPlannerEdit (dead)"]
 ```
 
@@ -61,7 +67,7 @@ flowchart TB
   UseHomePlanner -->|"week prefetch"| WeekQueries["useQueries(dayPlanSchedule(date,1,1))"]
   UseHomePlanner -->|"current schedule"| UseCurrent["useCurrentScheduleQuery"]
   UseCurrent -->|"api"| FetchCurrent["fetchCurrentSchedule (dayPlan.api.ts)"]
-  UseHomePlanner -->|"mapper"| TaskMapper["features/home/model/taskMappers.ts"]
+  UseHomePlanner -->|"mapper"| TaskMapper["entities/day-plan/model/taskMappers.ts"]
   UseHomePlanner -->|"completionOverrides (local)"| Completion["Map<number, boolean>"]
   HomePlanner -->|"render only"| HomePlanner
 ```
@@ -79,8 +85,8 @@ flowchart TB
 
 - 기존: `HomePlanner` UI에서 `apiFetch(Endpoint.SCHEDULE.BASE, ...)` 직접 호출
 - 변경:
-  - `src/features/home/api/dayPlan.api.ts`에 `fetchCurrentSchedule` 추가
-  - `src/features/home/model/useCurrentScheduleQuery.ts`에서 `homeQueryKeys.currentSchedule()`로 조회
+- `src/entities/day-plan/api/dayPlan.api.ts`에 `fetchCurrentSchedule` 이동
+- `src/entities/day-plan/model/useCurrentScheduleQuery.ts`에서 `dayPlanQueryKeys.currentSchedule()`로 조회
   - `useHomePlanner`가 해당 훅을 사용하고, UI는 결과만 렌더
 
 ### 3) UI → model로 책임 이동
@@ -95,9 +101,9 @@ flowchart TB
 - `src/pages/home/HomePage.tsx`
 - `src/features/home/ui/HomePlanner.tsx`
 - `src/features/home/model/useHomePlanner.ts`
-- `src/features/home/model/useCurrentScheduleQuery.ts`
-- `src/features/home/api/dayPlan.api.ts`
-- `src/features/home/api/index.ts`
+- `src/entities/day-plan/model/useCurrentScheduleQuery.ts`
+- `src/entities/day-plan/api/dayPlan.api.ts`
+- `src/entities/day-plan/api/index.ts`
 
 ---
 

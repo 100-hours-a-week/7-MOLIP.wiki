@@ -1,6 +1,17 @@
-### FE Refactoring Index
+### Wiki Index
 
-- [구조 리팩토링](https://github.com/100-hours-a-week/7-team-temporary-fe/wiki/%EA%B5%AC%EC%A1%B0-%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81)
-- [성능 최적화 리팩토링]()
+- [Home](Home)
 
----
+### HomePlanner
+
+- [HomePlanner 이슈-문서 매핑](homeplanner-issue-map)
+- [HomePlanner API 리팩토링( Issue #170 )](homeplanner-api-refactor)
+- [HomePlanner 호출부/로그 정리 (Issue #171)](homeplanner-callsite-logs-refactor)
+- [HomePlanner 위젯화 PR 보고서 (Issue #172)](homeplanner-pr-172-report)
+- [HomePlanner 성능 최적화 보고서 (Issue #170)](homeplanner-performance-optimization)
+- [HomePlanner 구조개선 전후 측정 기준 (Issue #191)](homeplanner-structural-improvement-measurement)
+- [HomePlanner Prefetch 취소 요청 트러블슈팅](homeplanner-prefetch-troubleshooting)
+- [HomePlanner FSD 경계/승격 정리](homeplanner-fsd-boundary)
+- [Home 도메인 타입 정의 정리](homeplanner-domain-type-definitions)
+- [HomePlanner Profiler 처음 보는 사람용 개요](homeplanner-profiler-overview)
+- [HomePlanner 렌더링 프로파일 분석 (2026-02-07)](homeplanner-rendering-profiler-analysis)
