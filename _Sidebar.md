@@ -28,23 +28,8 @@
 ### 03. 성능 & 품질
 
 - [성능 & 품질 가이드](performance-and-quality-guide)
-
-- 측정 & 관찰
-  - [Planner](planner-performance-index)
-  - [Chat](chat-performance-index)
-
-- 원인 분석
-  - [Planner](planner-performance-index)
-  - [Chat](chat-performance-index)
-
-- 최적화 & 개선
-  - [Planner](planner-performance-index)
-  - [Chat](chat-performance-index)
-
-- 트러블슈팅 & 자동화
-  - [Planner](planner-performance-index)
-  - [Chat](chat-performance-index)
-  - [공통 자동화 이슈](performance-automation-troubleshooting)
+- [Planner](planner-performance-index)
+- [Chat](chat-performance-index)
 
 ### 04. 회고 & 프로세스
 
