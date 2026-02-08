@@ -1,4 +1,4 @@
-# HomePlanner 성능 최적화 보고서 (Issue #170)
+# HomePlanner 성능 최적화 보고서
 
 ## 관련 이슈
 
