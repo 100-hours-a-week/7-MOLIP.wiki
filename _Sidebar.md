@@ -12,6 +12,7 @@
 
 - [FSD 경계 규칙](homeplanner-fsd-boundary)
 - 스토어 위치 정책 (작성 예정)
+- [도메인 허브 문서 템플릿](domain-feature-hub-template)
 - [Issue 진행 과정 문서화 컨벤션](issue-to-wiki-convention)
 - [PR 진행 과정 문서화 컨벤션](pr-to-wiki-convention)
 

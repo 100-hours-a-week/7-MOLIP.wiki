@@ -1,30 +1,88 @@
-# Planner 기능 문서
+# Planner 도메인 허브 문서
 
-## 도메인 개요
+> 이 문서는 **Planner 도메인 단일 진입점(Hub)** 이다.  
+> Planner 관련 기능, 구조 기준, 구조 변경 결과, 페이지별 문서를 한 곳에서 탐색할 수 있도록 구성한다.
 
-- Planner 도메인은 HomePlannerPage, EditorPlannerPage, TaskBasketPage를 포함한다.
-- 공통 상태/흐름은 Planner 도메인 관점에서 관리한다.
+---
 
-## 공통 경계/설계 적용
+## 1. 도메인 개요 (WHAT)
 
-- [HomePlanner FSD 경계 적용 사례](homeplanner-fsd-boundary-application)
+- Planner 도메인은 일정 계획, 편집, 실행 흐름을 담당한다.
+- 포함 페이지:
+  - HomePlannerPage
+  - EditorPlannerPage
+  - TaskBasketPage
+- 여러 페이지에서 공통으로 사용되는 상태/흐름은 Planner 도메인 관점에서 관리한다.
 
-## 페이지 구성
+관련 문서
+- 도메인 개요 상세: (작성 예정)
 
-### HomePlannerPage
+---
 
-- 개요 (작성 예정)
-- 기능/상태 규격 (작성 예정)
-- [API 리팩토링](homeplanner-api-refactor)
-- [호출부/로그 정리](homeplanner-callsite-logs-refactor)
-- [위젯화 PR 보고서](homeplanner-pr-172-report)
+## 2. 구조 기준 및 설계 원칙 (WHY / RULE)
 
-### EditorPlannerPage
+> Planner 도메인의 구조적 기준과 설계 원칙 문서들이다.  
+> 기능 설명이나 변경 이력은 포함하지 않는다.
 
-- 개요 (작성 예정)
-- 기능/상태 규격 (작성 예정)
+- Planner 도메인 구조 기준: (작성 예정)
+- 의존성/레이어 구조 맵: [homeplanner-architecture-dependency-map](homeplanner-architecture-dependency-map)
+- 도메인 타입 및 계약 정의: [homeplanner-domain-type-spec](homeplanner-domain-type-spec)
+- FSD 경계 적용 사례: [homeplanner-fsd-boundary-application](homeplanner-fsd-boundary-application)
 
-### TaskBasketPage
+---
 
-- 개요 (작성 예정)
-- 기능/상태 규격 (작성 예정)
+## 3. 현재 구조 상태 (Architecture Snapshot)
+
+> Planner 도메인의 현재 구조를 한 눈에 파악하기 위한 문서들이다.
+
+- Planner 전체 구조 맵: [homeplanner-architecture-dependency-map](homeplanner-architecture-dependency-map)
+- 도메인 타입/계약 정의: [homeplanner-domain-type-spec](homeplanner-domain-type-spec)
+- 페이지별 구조 스냅샷:
+  - HomePlanner 구조 스냅샷: (작성 예정)
+  - EditorPlanner 구조 스냅샷: (작성 예정)
+  - TaskBasket 구조 스냅샷: (작성 예정)
+
+---
+
+## 4. 페이지별 기능 문서 (HOW)
+
+### 4.1 HomePlannerPage
+
+- 페이지 개요: (작성 예정)
+- 기능/상태 규격: (작성 예정)
+- 변경 이력 문서:
+  - API 리팩토링: [homeplanner-api-overview](homeplanner-api-overview)
+  - 호출부/로그 정리: [homeplanner-callsite-logs-optimization](homeplanner-callsite-logs-optimization)
+  - 위젯화 PR 보고서: [homeplanner-widgetization-optimization](homeplanner-widgetization-optimization)
+  - 위젯화 ADR: [homeplanner-widgetization-adr](homeplanner-widgetization-adr)
+  - 레거시 보고서: [homeplanner-pr-172-report](homeplanner-pr-172-report)
+
+### 4.2 EditorPlannerPage
+
+- 페이지 개요: (작성 예정)
+- 기능/상태 규격: (작성 예정)
+
+### 4.3 TaskBasketPage
+
+- 페이지 개요: (작성 예정)
+- 기능/상태 규격: (작성 예정)
+
+---
+
+## 5. 문서 운영 규칙
+
+- 본 문서는 허브 역할만 수행하며 상세 설명을 직접 작성하지 않는다.
+- 구조 기준이 변경되면 기준 문서(구조/타입/FSD 적용)를 먼저 수정한다.
+- 구조 리팩토링은 구조 스냅샷 또는 변경 이력 문서로 분리한다.
+- 성능 측정/최적화 문서는 `03. 성능 & 품질` 섹션 문서를 링크로만 연결한다.
+
+---
+
+## 6. 문서 성격 요약
+
+- 문서 유형: 도메인 허브
+- 주요 목적: Planner 도메인 문서 탐색 경로 제공
+- 포함하지 않는 내용:
+  - 성능 수치
+  - 구현 상세 코드
+  - PR diff 설명
