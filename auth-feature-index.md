@@ -72,6 +72,16 @@
 - [Thin BFF 후속 확장 범위 (API 목록)](thin-bff-api-expansion-scope)
 - [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
 
+### 4.5 Thin BFF 이슈 증빙 묶음
+
+- Epic: [#200](https://github.com/100-hours-a-week/7-team-temporary-fe/issues/200)
+- Task: [#203](https://github.com/100-hours-a-week/7-team-temporary-fe/issues/203)
+- 증빙 문서:
+  - [Thin BFF 관측/배포/롤백 운영 가이드](thin-bff-observability-rollout-guide)
+  - [Thin BFF 후속 확장 범위 (API 목록)](thin-bff-api-expansion-scope)
+  - [Thin BFF V2 대체 증빙 리포트](thin-bff-v2-evidence)
+  - [Thin BFF 이슈 Close 매핑표](thin-bff-issue-close-mapping)
+
 ---
 
 ## 5. 문서 운영 규칙
