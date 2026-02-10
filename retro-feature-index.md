@@ -18,18 +18,22 @@
 
 ## 2. 구조 기준 및 설계 원칙 (WHY / RULE)
 
-- Retro 도메인 구조 기준: (작성 예정)
-- 의존성/레이어 구조 맵: (작성 예정)
+- FSD 경계 규칙 (공통): [homeplanner-fsd-boundary](homeplanner-fsd-boundary)
+- FSD Store 위치 정책: [fsd-store-placement-policy](fsd-store-placement-policy)
+- 인증 경계 어댑터 규칙: [auth-boundary-adapter-guide](auth-boundary-adapter-guide)
+- 로그인/리프레시 구조: [auth-login-refresh-structure](auth-login-refresh-structure)
+- Thin BFF 프록시 구조: [thin-bff-proxy-structure](thin-bff-proxy-structure)
+- 의존성/레이어 구조 맵: [retro-architecture-map](retro-architecture-map)
 - 도메인 타입 및 계약 정의: (작성 예정)
 
 ---
 
 ## 3. 현재 구조 상태 (Architecture Snapshot)
 
-- Retro 전체 구조 맵: (작성 예정)
+- Retro 전체 구조 맵: [retro-architecture-map](retro-architecture-map)
 - 도메인 타입/계약 정의: (작성 예정)
 - 페이지별 구조 스냅샷:
-  - Retro 구조 스냅샷: (작성 예정)
+  - Retro 구조 스냅샷: [retro-architecture-map](retro-architecture-map)
 
 ---
 
