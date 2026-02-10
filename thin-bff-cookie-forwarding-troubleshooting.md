@@ -1,11 +1,9 @@
-# Thin BFF 쿠키 전달 트러블슈팅 (개선 조치)
+# Thin BFF 쿠키 전달 트러블슈팅 (개선 조치 + 실제 전송 캡처)
 
 ## 문서 목적
 
 이 문서는 cross-site 인증 쿠키 누락 이슈에 대해,
-원인 분석이 아닌 **개선 조치(구조 변경 방향)** 만 기록한다.
-
-문제 발생 배경과 상세 원인 분석은 ADR 문서를 기준으로 한다.
+개선 조치와 실제 요청 전송 근거를 함께 기록한다.
 
 ## 개선 조치 요약
 
@@ -19,9 +17,65 @@ cross-site 컨텍스트에서는 브라우저 보안 정책(SameSite)으로 인�
 
 - 브라우저 -> FE(BFF) -> Backend 경유 구조를 기본 경로로 사용한다.
 - BFF는 인증에 필요한 쿠키/헤더 전달 규칙을 중앙에서 관리한다.
-- 이 문서는 개선 방향과 운영 원칙만 다루며, 원인 분석은 다루지 않는다.
+
+## 실제 전송 캡처 (2026-02-10, 민감정보 마스킹)
+
+아래는 `PUT /api/bff/token` 요청에서 실제로 관측된 헤더 예시다.
+핵심은 `Cookie` 헤더에 `refreshToken`과 `deviceId`가 포함되어 전송된다는 점이다.
+
+```http
+PUT /api/bff/token HTTP/1.1
+Accept: */*
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7
+Connection: keep-alive
+Content-Length: 0
+Content-Type: application/json
+Cookie: Idea-a4d0000f=<redacted>; ph__<posthog>=<redacted>; __next_hmr_refresh_hash__=10; refreshToken=<redacted>; deviceId=c9446093-43e8-4271-9b28-cc7b1e98887e
+Host: localhost:3000
+Origin: http://localhost:3000
+Referer: http://localhost:3000/home
+Sec-Fetch-Dest: empty
+Sec-Fetch-Mode: cors
+Sec-Fetch-Site: same-origin
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
+sec-ch-ua: "Not(A:Brand";v="8", "Chromium";v="144", "Google Chrome";v="144"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "macOS"
+```
+
+## BFF 전달 근거 (코드)
+
+- `cookie` 헤더는 BFF allowlist에 포함됨: `app/api/bff/_lib.ts:8`
+- 브라우저 헤더를 allowlist 기준으로 업스트림에 전달: `app/api/bff/_lib.ts:56`
+- 실제 업스트림 fetch에 전달 헤더 사용: `app/api/bff/[...path]/route.ts:18`
+
+즉, 위 캡처처럼 `Cookie`가 프론트 요청에 존재한다면,
+BFF 계층은 이를 업스트림으로 전달하도록 구현되어 있다.
+
+## 401 반복 발생 시 해석 가이드
+
+`PUT /api/bff/token`에서 401이 반복될 때는 아래 순서로 분류한다.
+
+1. 쿠키 전달 누락 여부
+- 네트워크 캡처에서 `Cookie: refreshToken=...` 존재 확인
+
+2. 업스트림 토큰 검증 실패 여부
+- BFF 경유 호출과 업스트림 직접 호출이 동일 401이면, 백엔드 검증 단계 이슈 가능성이 높음
+
+3. 백엔드 검증 조건 불일치
+- `deviceId`, `jti`, 토큰 버전(`tv`), 재사용 감지 정책, 서버측 블랙리스트/회전 정책 확인 필요
+
+## 백엔드 협업 시 전달할 최소 정보
+
+- 발생 시각(타임존 포함)
+- 요청 경로/메서드 (`PUT /api/bff/token`)
+- 마스킹된 요청 헤더 캡처 (`Cookie`, `deviceId` 포함)
+- BFF 경유/업스트림 직접 호출 비교 결과
+- 응답 본문 (`UNAUTHORIZED` 메시지 등)
 
 ## 참고 링크
 
-- ADR-002 (원인 분석/도입 판단):  
-  https://github.com/100-hours-a-week/7-team-temporary-wiki/wiki/ADR%E2%80%90002:-%EC%9D%B8%EC%A6%9D-%EC%84%B8%EC%85%98-%EC%9C%A0%EC%A7%80-%EB%AC%B8%EC%A0%9C%EC%97%90-%EB%8C%80%ED%95%9C-BFF(%EB%8B%A8%EC%88%9C-%ED%94%84%EB%A1%9D%EC%8B%9C)-%EB%8F%84%EC%9E%85-%EC%97%AC%EB%B6%80
+- [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
+- [Thin BFF 프록시 구조](thin-bff-proxy-structure)
+- [Thin BFF 관측/배포/롤백 운영 가이드](thin-bff-observability-rollout-guide)
