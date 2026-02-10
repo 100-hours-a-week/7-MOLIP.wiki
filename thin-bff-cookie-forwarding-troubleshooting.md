@@ -102,6 +102,31 @@ BFF 계층은 이를 업스트림으로 전달하도록 구현되어 있다.
 - `PUT /api/bff/token`이 중복으로 동시에 다발 호출되는지 Network 탭에서 확인
 - 재현 시 BFF 로그(`app/api/bff/[...path]/route.ts`)에서 `requestHasRefreshToken`, `responseSetCookieCount`를 함께 확인
 
+### 개선 사항 (Single Flight 제어 원칙)
+
+아래 항목은 401 + refresh 꼬임 이슈 재발 방지를 위한 운영 기준이다.
+
+1. 같은 목적의 refresh 요청은 항상 1회만 실행한다.
+- 동시에 여러 API가 401을 받아도 refresh 네트워크 요청은 단일 Promise로 공유한다.
+
+2. refresh 중복 호출을 금지한다.
+- 첫 호출이 `refreshPromise`를 생성하면, 후속 호출은 새 요청을 보내지 않고 join 한다.
+
+3. retry는 refresh 완료 이후에만 실행한다.
+- refresh 성공 전 원요청 재시도를 금지해 이전 RT/AT 상태로 재요청이 나가지 않도록 한다.
+
+4. refresh 실패 결과는 대기 중인 요청에 동일하게 전파한다.
+- 일부 요청만 성공/실패로 갈라지지 않도록 실패 상태를 일관 처리한다.
+
+5. 쿠키 기반 + RT rotation 환경에서는 single-flight를 필수 규칙으로 본다.
+- HttpOnly 쿠키 + Set-Cookie 회전 정책에서 중복 refresh는 이전 RT 재사용으로 즉시 401을 유발할 수 있다.
+
+6. 점검 체크리스트를 고정 운영한다.
+- interceptor/서비스 레이어에서 refresh Promise 공유 여부
+- refresh 실패 시 대기 요청 전체 실패 전파 여부
+- 동시 상황에서 refresh 네트워크 요청이 1회만 발생하는지
+- Network 탭에서 refresh 중복 요청 존재 여부
+
 ## 실제 시도 로그 (5회 반복 테스트)
 
 테스트 일시: 2026-02-10  
