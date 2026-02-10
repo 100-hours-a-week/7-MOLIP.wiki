@@ -66,8 +66,10 @@
 - [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
 - [Auth 리다이렉트/재발급 제어 정책](auth-redirect-control-policy)
 - [Thin BFF 프록시 구조](thin-bff-proxy-structure)
+- [Thin BFF 관측/배포/롤백 운영 가이드](thin-bff-observability-rollout-guide)
 - [Thin BFF V2 대체 증빙 리포트](thin-bff-v2-evidence)
 - [Thin BFF 이슈 Close 매핑표](thin-bff-issue-close-mapping)
+- [Thin BFF 후속 확장 범위 (API 목록)](thin-bff-api-expansion-scope)
 - [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
 
 ---
