@@ -29,6 +29,7 @@
 
 ## 02. 기능 문서
 
+- [Auth](auth-feature-index)
 - [Planner](planner-feature-index)
 - [Chat](chat-feature-index)
 - [Retro](retro-feature-index)

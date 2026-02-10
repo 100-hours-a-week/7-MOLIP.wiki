@@ -75,6 +75,7 @@
 
 - `homeplanner-perf-automation-troubleshooting`
 - `homeplanner-prefetch-troubleshooting`
+- `thin-bff-cookie-forwarding-troubleshooting`
 
 ## 문서 활용 가이드
 

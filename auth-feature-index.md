@@ -1,0 +1,80 @@
+# Auth 도메인 허브 문서
+
+> 이 문서는 **Auth 도메인 단일 진입점(Hub)** 이다.  
+> Auth 관련 기능, 구조 기준, 인증 흐름 문서를 한 곳에서 탐색할 수 있도록 구성한다.
+
+---
+
+## 1. 도메인 개요 (WHAT)
+
+- Auth 도메인은 로그인/회원가입/로그아웃/토큰 재발급/세션 복원 흐름을 담당한다.
+- 포함 페이지/기능:
+  - Login
+  - Signup
+  - AuthRouteWatcher(보호 라우트 진입 제어)
+  - App bootstrap 기반 세션 복원
+
+관련 문서
+- 도메인 개요 상세: [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
+
+---
+
+## 2. 구조 기준 및 설계 원칙 (WHY / RULE)
+
+> Auth 도메인의 구조/경계/전달 규칙 문서만 연결한다.
+
+- Auth 경계/레이어 기준: [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
+- 인증 프록시 아키텍처: [Thin BFF 프록시 구조](thin-bff-proxy-structure)
+- 쿠키 전달 운영 원칙: [Thin BFF 쿠키 전달 트러블슈팅](thin-bff-cookie-forwarding-troubleshooting)
+- 토큰 수명/새로고침 원리: [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
+- 공통 레이어 규칙: [FSD 경계 규칙 (공통)](homeplanner-fsd-boundary)
+- 공통 스토어 배치 규칙: [FSD Store 위치 정책](fsd-store-placement-policy)
+
+---
+
+## 3. 현재 구조 상태 (Architecture Snapshot)
+
+> 현재 인증 경로와 세션 복원 흐름을 빠르게 파악하는 스냅샷 문서만 연결한다.
+
+- 로그인/리프레시 전체 시퀀스: [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
+- 프록시 라우팅/헤더 전달: [Thin BFF 프록시 구조](thin-bff-proxy-structure)
+- 쿠키 Path/전송 오류 점검: [Thin BFF 쿠키 전달 트러블슈팅](thin-bff-cookie-forwarding-troubleshooting)
+
+---
+
+## 4. 페이지별 기능 문서 (HOW)
+
+### 4.1 Login
+
+- 로그인 + RT 쿠키 발급 흐름: [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
+- 프록시 경유 구조: [Thin BFF 프록시 구조](thin-bff-proxy-structure)
+
+### 4.2 Signup
+
+- 페이지 개요: (작성 예정)
+- 기능/상태 규격: (작성 예정)
+
+### 4.3 Session Restore / Guard
+
+- 앱 시작 시 세션 복원: [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
+- 경계/스토어 책임 기준: [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
+- AT 휘발 동작 원리: [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
+
+---
+
+## 5. 문서 운영 규칙
+
+- 본 문서는 허브 역할만 수행하며 상세 구현은 개별 문서에서 관리한다.
+- Auth 경계/프록시 규칙 변경 시 먼저 `WHY / RULE` 섹션 문서를 갱신한다.
+- 인증 실패/복원 실패 사례는 트러블슈팅 문서로 분리하고 본 문서에서는 링크만 유지한다.
+
+---
+
+## 6. 문서 성격 요약
+
+- 문서 유형: 도메인 허브
+- 주요 목적: Auth 도메인 문서 탐색 경로 제공
+- 포함하지 않는 내용:
+  - 성능 수치
+  - 구현 상세 코드
+  - PR diff 설명
