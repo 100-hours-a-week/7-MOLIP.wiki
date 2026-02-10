@@ -87,7 +87,7 @@ BFF 계층은 이를 업스트림으로 전달하도록 구현되어 있다.
 
 ### 조치
 
-- `AuthService.refresh()` 자체에 single-flight를 적용해, 동시에 refresh 요청이 와도 네트워크 호출은 1회만 수행하도록 변경했다.
+- `AuthService.refresh()` 자체에 [single-flight](https://github.com/happy7yong/RAN_TIL/blob/main/React/Architecture/Single-Flight.md)를 적용해, 동시에 refresh 요청이 와도 네트워크 호출은 1회만 수행하도록 변경했다.
 - 진행 중인 refresh가 있으면 후속 호출은 같은 Promise에 join 하도록 통일했다.
 
 코드 근거:
