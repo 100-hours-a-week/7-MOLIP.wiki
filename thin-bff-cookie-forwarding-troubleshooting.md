@@ -111,6 +111,58 @@ Content-Type: application/json
 - 동일 쿠키로 업스트림 직접 호출도 5회 모두 401이므로, 핵심 원인은 프론트/BFF 전달 이전의 백엔드 토큰 검증 단계일 가능성이 높다.
 - BFF 경유 1회 503은 인프라/업스트림 일시 장애 가능성이 있는 별도 신호로 분리해서 관찰한다.
 
+## 추가 재검증 로그 (2026-02-10 08:01 UTC)
+
+동일한 테스트 쿠키(마스킹)로 `curl`을 다시 실행해,
+`HTTP 상태 + 응답 Set-Cookie 존재 여부`를 함께 확인했다.
+
+### A. BFF 경유 호출 (`PUT http://localhost:3000/api/bff/token`) 5회
+
+| 회차 | HTTP | Set-Cookie 개수 | 비고 |
+|---|---:|---:|---|
+| 1 | 401 | 0 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 2 | 401 | 0 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 3 | 401 | 0 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 4 | 401 | 0 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 5 | 401 | 0 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+
+대표 응답:
+
+```http
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+```
+
+```json
+{"status":"UNAUTHORIZED","message":"유효하지 않은 토큰입니다.","data":null}
+```
+
+### B. 업스트림 직접 호출 (`PUT https://stg.molip.today/api/token`) 5회
+
+| 회차 | HTTP | Set-Cookie 개수 | 비고 |
+|---|---:|---:|---|
+| 1 | 401 | 0 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 2 | 401 | 0 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 3 | 401 | 0 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 4 | 401 | 0 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 5 | 401 | 0 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+
+대표 응답:
+
+```http
+HTTP/1.1 401
+Content-Type: application/json
+```
+
+```json
+{"status":"UNAUTHORIZED","message":"유효하지 않은 토큰입니다.","data":null}
+```
+
+### 추가 재검증 결론
+
+- 이번 재검증에서는 BFF/업스트림 모두 5회 연속 401이며, 응답 `Set-Cookie`도 0건이었다.
+- 즉, 이 케이스에서는 서버가 RT 회전 발급(`Set-Cookie`)을 수행하지 않았고, 재발급 요청이 백엔드 토큰 검증 단계에서 거부된 상태로 해석된다.
+
 ## 401 반복 발생 시 해석 가이드
 
 `PUT /api/bff/token`에서 401이 반복될 때는 아래 순서로 분류한다.
