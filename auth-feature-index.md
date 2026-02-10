@@ -60,6 +60,16 @@
 - 경계/스토어 책임 기준: [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
 - AT 휘발 동작 원리: [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
 
+### 4.4 Auth/BFF 상세 설계·운영 문서
+
+- [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
+- [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
+- [Auth 리다이렉트/재발급 제어 정책](auth-redirect-control-policy)
+- [Thin BFF 프록시 구조](thin-bff-proxy-structure)
+- [Thin BFF V2 대체 증빙 리포트](thin-bff-v2-evidence)
+- [Thin BFF 이슈 Close 매핑표](thin-bff-issue-close-mapping)
+- [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
+
 ---
 
 ## 5. 문서 운영 규칙
