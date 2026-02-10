@@ -53,7 +53,14 @@ sec-ch-ua-platform: "macOS"
 즉, 위 캡처처럼 `Cookie`가 프론트 요청에 존재한다면,
 BFF 계층은 이를 업스트림으로 전달하도록 구현되어 있다.
 
-## 실제 시도 로그 (5회 반복 테스트)
+## 실제 시도 1차 로그 (3회 영상)
+
+https://github.com/user-attachments/assets/0f45b83b-eebd-4db6-be61-41f771bf60cc
+
+
+
+
+## 실제 시도 2차 로그 (5회 반복 테스트)
 
 테스트 일시: 2026-02-10  
 동일한 `refreshToken + deviceId` 쿠키로 아래 두 경로를 각각 5회 호출했다.
