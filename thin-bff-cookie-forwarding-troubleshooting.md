@@ -53,6 +53,53 @@ sec-ch-ua-platform: "macOS"
 즉, 위 캡처처럼 `Cookie`가 프론트 요청에 존재한다면,
 BFF 계층은 이를 업스트림으로 전달하도록 구현되어 있다.
 
+## 실제 시도 로그 (5회 반복 테스트)
+
+테스트 일시: 2026-02-10  
+동일한 `refreshToken + deviceId` 쿠키로 아래 두 경로를 각각 5회 호출했다.
+
+### A. BFF 경유 호출 (`PUT http://localhost:3000/api/bff/token`)
+
+| 회차 | HTTP | time_total(s) | 응답 요약 |
+|---|---:|---:|---|
+| 1 | 401 | 0.311940 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 2 | 401 | 0.309019 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 3 | 401 | 0.249416 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 4 | 401 | 0.246737 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 5 | 503 | 0.244032 | nginx `Service Temporarily Unavailable` HTML |
+
+원문(대표):
+```json
+{"status":"UNAUTHORIZED","message":"유효하지 않은 토큰입니다.","data":null}
+```
+
+### B. 업스트림 직접 호출 (`PUT https://stg.molip.today/api/token`)
+
+| 회차 | HTTP | time_total(s) | 응답 요약 |
+|---|---:|---:|---|
+| 1 | 401 | 0.042199 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 2 | 401 | 0.039864 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 3 | 401 | 0.037044 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 4 | 401 | 0.037690 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+| 5 | 401 | 0.045390 | `UNAUTHORIZED: 유효하지 않은 토큰입니다.` |
+
+원문 헤더/본문(대표):
+```http
+HTTP/1.1 401
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 10 Feb 2026 07:09:07 GMT
+Content-Type: application/json
+```
+
+```json
+{"status":"UNAUTHORIZED","message":"유효하지 않은 토큰입니다.","data":null}
+```
+
+### 로그 기반 결론
+
+- 동일 쿠키로 업스트림 직접 호출도 5회 모두 401이므로, 핵심 원인은 프론트/BFF 전달 이전의 백엔드 토큰 검증 단계일 가능성이 높다.
+- BFF 경유 1회 503은 인프라/업스트림 일시 장애 가능성이 있는 별도 신호로 분리해서 관찰한다.
+
 ## 401 반복 발생 시 해석 가이드
 
 `PUT /api/bff/token`에서 401이 반복될 때는 아래 순서로 분류한다.
