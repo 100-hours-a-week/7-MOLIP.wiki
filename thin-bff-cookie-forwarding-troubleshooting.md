@@ -72,6 +72,36 @@ sec-ch-ua-platform: "macOS"
 즉, 위 캡처처럼 `Cookie`가 프론트 요청에 존재한다면,
 BFF 계층은 이를 업스트림으로 전달하도록 구현되어 있다.
 
+## 추가 트러블슈팅: RT 갱신 직후 이전 RT가 다시 전송되는 레이스
+
+### 현상
+
+- 브라우저 저장소에는 RT가 갱신된 것이 확인되는데, 다음 `PUT /api/bff/token` 요청에서 이전 RT가 섞여 전송되는 케이스가 간헐적으로 발생했다.
+- 결과적으로 refresh 401이 간헐적으로 반복되거나, 업스트림 상태에 따라 503과 섞여 보일 수 있었다.
+
+### 원인
+
+- refresh 재발급이 동시에 여러 경로에서 트리거될 수 있었다.
+- 예: 앱 부트스트랩 refresh(`app/providers.tsx`)와 보호 API의 401 재시도 refresh(`refreshAndRetry`)가 겹치는 경우.
+- RT 회전 정책에서는 먼저 성공한 요청이 RT를 갱신하고, 뒤늦은 요청은 이전 RT로 검증되어 401이 날 수 있다.
+
+### 조치
+
+- `AuthService.refresh()` 자체에 single-flight를 적용해, 동시에 refresh 요청이 와도 네트워크 호출은 1회만 수행하도록 변경했다.
+- 진행 중인 refresh가 있으면 후속 호출은 같은 Promise에 join 하도록 통일했다.
+
+코드 근거:
+
+- single-flight 적용: `src/shared/auth/auth.service.ts:15`
+- in-flight 합류 로그: `src/shared/auth/auth.service.ts:37`
+- 부트스트랩 refresh 호출 지점: `app/providers.tsx:52`
+
+### 확인 포인트
+
+- 동시 요청 상황에서 콘솔에 `refresh start` 1회 + `refresh join in-flight request` 로그가 출력되는지 확인
+- `PUT /api/bff/token`이 중복으로 동시에 다발 호출되는지 Network 탭에서 확인
+- 재현 시 BFF 로그(`app/api/bff/[...path]/route.ts`)에서 `requestHasRefreshToken`, `responseSetCookieCount`를 함께 확인
+
 ## 실제 시도 로그 (5회 반복 테스트)
 
 테스트 일시: 2026-02-10  
