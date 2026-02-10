@@ -10,6 +10,10 @@
 
 - [FSD 경계 규칙](homeplanner-fsd-boundary)
 - 스토어 위치 정책 (작성 예정)
+- [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
+- [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
+- [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
+- [Thin BFF 프록시 구조](thin-bff-proxy-structure)
 - [도메인 허브 문서 템플릿](domain-feature-hub-template)
 - [Issue 진행 과정 문서화 컨벤션](issue-to-wiki-convention)
 - [PR 진행 과정 문서화 컨벤션](pr-to-wiki-convention)
