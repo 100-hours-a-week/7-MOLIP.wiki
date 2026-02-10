@@ -19,6 +19,7 @@
 - Refresh Token(RT): 브라우저 HttpOnly 쿠키로 저장
 - 브라우저는 백엔드를 직접 호출하지 않고 `/api/bff/**`만 호출
 - BFF는 인증 판단 없이 전달만 수행
+- refresh 요청은 프론트에서 single-flight로 직렬화해 동시 다발 재발급을 막는다
 
 ## 구성 요소
 
@@ -93,20 +94,34 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant C as "API Call (authRequired)"
-    participant R as "AuthService.refreshAndRetry"
-    participant F as "BFF"
-    participant U as "Backend"
+    participant C1 as "Request A"
+    participant C2 as "Request B"
+    participant R as "AuthService.refresh()"
+    participant S as "shared refreshPromise"
+    participant F as "BFF (/api/bff/token)"
+    participant U as "Backend (/token)"
 
-    C->>U: "보호 API 요청"
-    U-->>C: "401 Unauthorized"
-    C->>R: "401 전달"
-    R->>F: "PUT /api/bff/token (refresh)"
+    C1->>R: "401 후 refresh 호출"
+    R->>S: "in-flight promise 생성"
+    R->>F: "PUT /api/bff/token (1회)"
+    C2->>R: "거의 동시에 refresh 호출"
+    R->>S: "기존 promise 합류(join)"
     F->>U: "PUT /token"
-    U-->>R: "200 + new accessToken"
-    R->>U: "원래 요청 재시도"
-    U-->>R: "200 Success"
+    U-->>F: "200 + new accessToken"
+    F-->>R: "200 + new accessToken"
+    R-->>S: "resolve"
+    S-->>C1: "결과 공유"
+    S-->>C2: "결과 공유"
+    C1->>U: "원요청 재시도"
+    C2->>U: "원요청 재시도"
 ```
+
+설명:
+
+- `refreshAndRetry`는 401 시 `AuthService.refresh()`를 호출한다.
+- `AuthService.refresh()`는 내부 `refreshPromise`를 공유해 동시에 여러 요청이 와도 refresh 네트워크 호출은 1회만 보낸다.
+- 이 방식으로 RT 회전 시점의 레이스(이전 RT로 추가 refresh 요청이 나가는 문제)를 줄인다.
+- refresh 실패 시 `clearAuth()` 후 에러를 전파하고, 가드가 최종 라우팅을 담당한다.
 
 ## 왜 refreshToken을 저장하지 않는가
 
