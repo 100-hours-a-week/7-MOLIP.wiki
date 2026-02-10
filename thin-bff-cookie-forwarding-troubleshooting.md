@@ -87,7 +87,7 @@ BFF 계층은 이를 업스트림으로 전달하도록 구현되어 있다.
 
 ### 조치
 
-- `AuthService.refresh()` 자체에 [single-flight](https://github.com/happy7yong/RAN_TIL/blob/main/React/Architecture/Single-Flight.md)를 적용해, 동시에 refresh 요청이 와도 네트워크 호출은 1회만 수행하도록 변경했다.
+- `AuthService.refresh()` 자체에 single-flight를 적용해, 동시에 refresh 요청이 와도 네트워크 호출은 1회만 수행하도록 변경했다.
 - 진행 중인 refresh가 있으면 후속 호출은 같은 Promise에 join 하도록 통일했다.
 
 코드 근거:
@@ -102,30 +102,193 @@ BFF 계층은 이를 업스트림으로 전달하도록 구현되어 있다.
 - `PUT /api/bff/token`이 중복으로 동시에 다발 호출되는지 Network 탭에서 확인
 - 재현 시 BFF 로그(`app/api/bff/[...path]/route.ts`)에서 `requestHasRefreshToken`, `responseSetCookieCount`를 함께 확인
 
-### 개선 사항 (Single Flight 제어 원칙)
+### 개선 사항 (Single Flight 제어 상세)
 
-아래 항목은 401 + refresh 꼬임 이슈 재발 방지를 위한 운영 기준이다.
+좋은 정리 가져왔고, 지금 문장은 **“싱글 플라이트가 무엇인지”는 맞게 쓰여 있는데
+“그래서 뭐가 어떻게 개선되는지”가 추상적**이라 헷갈릴 수 있는 상태입니다.
+아래에서 **정의 -> 지금 구조에 대입 -> 실제로 무엇이 달라졌는지** 순서로 정확히 풀었습니다.
 
-1. 같은 목적의 refresh 요청은 항상 1회만 실행한다.
-- 동시에 여러 API가 401을 받아도 refresh 네트워크 요청은 단일 Promise로 공유한다.
+### 1. 싱글 플라이트의 정확한 정의
 
-2. refresh 중복 호출을 금지한다.
-- 첫 호출이 `refreshPromise`를 생성하면, 후속 호출은 새 요청을 보내지 않고 join 한다.
+**싱글 플라이트(single-flight)** 는 단순히 “중복 호출 방지”가 아닙니다.
+정확한 정의는 다음과 같습니다.
 
-3. retry는 refresh 완료 이후에만 실행한다.
-- refresh 성공 전 원요청 재시도를 금지해 이전 RT/AT 상태로 재요청이 나가지 않도록 한다.
+> **같은 목적의 비동기 작업이 동시에 여러 번 트리거될 수 있는 구조에서
+> 실제 실행은 1번만 하고,
+> 나머지는 그 실행 결과(Promise)에 합류(join)시키는 동시성 제어 패턴**
 
-4. refresh 실패 결과는 대기 중인 요청에 동일하게 전파한다.
-- 일부 요청만 성공/실패로 갈라지지 않도록 실패 상태를 일관 처리한다.
+핵심 키워드는 3개입니다.
 
-5. 쿠키 기반 + RT rotation 환경에서는 single-flight를 필수 규칙으로 본다.
-- HttpOnly 쿠키 + Set-Cookie 회전 정책에서 중복 refresh는 이전 RT 재사용으로 즉시 401을 유발할 수 있다.
+- **동시성(concurrency)**
+- **합류(join)**
+- **결과 공유**
 
-6. 점검 체크리스트를 고정 운영한다.
-- interceptor/서비스 레이어에서 refresh Promise 공유 여부
-- refresh 실패 시 대기 요청 전체 실패 전파 여부
-- 동시 상황에서 refresh 네트워크 요청이 1회만 발생하는지
-- Network 탭에서 refresh 중복 요청 존재 여부
+“막는다”가 아니라 **“하나로 수렴시킨다”** 입니다.
+
+### 2. 싱글 플라이트가 없을 때의 구조 (문제 상태)
+
+지금 문제를 일반화하면 이 상태입니다.
+
+```text
+시점 T0
+- bootstrap refresh 발생
+- API A -> 401
+- API B -> 401
+```
+
+싱글 플라이트가 없으면:
+
+```text
+bootstrap -> refresh #1
+API A 401 -> refresh #2
+API B 401 -> refresh #3
+```
+
+이때 벌어지는 일:
+
+- refresh token 동시 사용
+- rotation 기반이면 일부 요청 즉시 무효
+- Set-Cookie 경쟁
+- 성공/실패 비결정성
+- 401 -> retry -> refresh -> 401 루프
+
+**즉, 문제의 본질은 “중복 호출”이 아니라
+“동시에 여러 refresh가 실행되는 것”입니다.**
+
+### 3. 싱글 플라이트의 핵심 메커니즘
+
+`refreshPromise`가 바로 싱글 플라이트의 구현체입니다.
+
+구조를 개념적으로 쓰면 이렇습니다.
+
+```ts
+let refreshPromise: Promise<void> | null = null;
+
+export function refreshToken() {
+  if (!refreshPromise) {
+    refreshPromise = actualRefreshRequest()
+      .finally(() => {
+        refreshPromise = null;
+      });
+  }
+
+  return refreshPromise;
+}
+```
+
+이 코드가 보장하는 것:
+
+1. **이미 refresh 중이면**
+   - 새 네트워크 요청을 보내지 않음
+2. 대신
+   - 기존 refresh Promise를 그대로 반환
+3. 호출자들은
+   - “각자 refresh를 보냈다고 생각하지만”
+   - 실제로는 **하나의 결과를 기다림**
+
+이게 “합류(join)”입니다.
+
+### 4. 현재 설명을 싱글 플라이트 관점에서 해석
+
+> 설계상 중복 가능 경로는 있음
+>
+> - 부트스트랩 refresh
+> - 401 후 refresh
+
+이 말은 **트리거 지점이 여러 개**라는 뜻이지,
+싱글 플라이트 위반이 아닙니다.
+
+싱글 플라이트는 **“트리거 수”를 줄이는 게 아니라
+“동시에 실행되는 수”를 1로 제한**합니다.
+
+> 같은 시점 겹침: 중복 호출 아님(합류)
+
+이 문장이 싱글 플라이트의 핵심 효과입니다.
+
+실제 흐름은 이렇게 됩니다.
+
+```text
+T0: bootstrap -> refreshToken()
+    refreshPromise 생성, 네트워크 요청 1회
+
+T0+e: API A 401 -> refreshToken()
+    refreshPromise 이미 있음 -> 합류
+
+T0+e: API B 401 -> refreshToken()
+    refreshPromise 이미 있음 -> 합류
+```
+
+**네트워크 refresh는 1번**
+**await 하는 consumer는 여러 개**
+
+> 다른 시점(부트스트랩 완료 후 나중 401): 별도 refresh 1회는 정상
+
+이건 오히려 **정상적인 인증 수명 관리**입니다.
+
+- 토큰은 시간 지나면 만료됨
+- 그때 refresh 1회 다시 발생
+- 싱글 플라이트는 “영원히 1번”이 아니라
+  **“동시에 1번”만 보장**
+
+### 5. 그래서 “어떻게 개선되는가”를 한 문장으로
+
+싱글 플라이트로 개선되는 건 이겁니다.
+
+> **401이 여러 개 터져도
+> refresh token은 동시에 한 번만 사용되고
+> 쿠키 갱신과 retry 타이밍이 단일 직렬 흐름으로 수렴된다**
+
+즉:
+
+| 항목 | 싱글 플라이트 없음 | 싱글 플라이트 있음 |
+| --- | --- | --- |
+| refresh 네트워크 | 여러 개 | 항상 1개 |
+| refresh token 사용 | 경쟁 | 단일 |
+| Set-Cookie | 충돌 가능 | 직렬 |
+| retry 시점 | 제각각 | refresh 완료 이후 |
+| 결과 | 비결정적 | 결정적 |
+
+### 6. 현재 구조에서 여전히 주의해야 할 포인트 (중요)
+
+싱글 플라이트가 있어도 아래는 막아주지 않습니다.
+
+1) 탭 간 공유 X
+
+- `refreshPromise`는 메모리 변수
+- 탭마다 별도
+- 여러 탭 열면 refresh 경쟁 가능
+
+2) StrictMode 개발 로그 X
+
+- effect 2회 실행
+- 실제 네트워크는 1번이어도 로그는 2번처럼 보임
+
+3) refresh 실패 시 처리
+
+- 실패한 refresh를 기다리던 요청들
+- **전부 동시에 실패 처리해야 함**
+- 일부만 retry하면 또 꼬임
+
+### 7. 결론 (정확한 의미 정리)
+
+> 싱글 플라이트란
+> **“여러 곳에서 refresh를 호출할 수는 있지만,
+> 같은 시점에는 반드시 하나의 refresh만 실행되게 하고
+> 나머지는 그 결과에 합류시키는 설계”**다.
+
+그리고 이 설명은:
+
+- 개념적으로도 맞고
+- 구현 의도도 정확하고
+- 지금 겪는 401 꼬임 문제를 **정면으로 해결하는 패턴**
+
+입니다.
+
+다음으로 이어갈 체크 포인트:
+
+- “refresh 실패 시 대기 중이던 요청을 어떻게 종료시키는 게 맞는가”
+- “멀티 탭까지 고려한 싱글 플라이트는 어떻게 설계하는가”
+- “BFF 단에서 싱글 플라이트를 보완해야 하는가”
 
 ## 실제 시도 로그 (5회 반복 테스트)
 
