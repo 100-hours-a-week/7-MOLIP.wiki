@@ -123,6 +123,100 @@ sequenceDiagram
 - 이 방식으로 RT 회전 시점의 레이스(이전 RT로 추가 refresh 요청이 나가는 문제)를 줄인다.
 - refresh 실패 시 `clearAuth()` 후 에러를 전파하고, 가드가 최종 라우팅을 담당한다.
 
+## 4) 전체 인증 플로우 (로그인/새로고침/401 재시도/로그아웃)
+
+```mermaid
+sequenceDiagram
+    participant U as "User"
+    participant B as "Browser"
+    participant M as "Middleware"
+    participant P as "Providers"
+    participant G as "AuthRouteWatcher"
+    participant A as "AuthService"
+    participant F as "BFF (/api/bff/*)"
+    participant S as "Backend (/token, protected APIs)"
+    participant Z as "Auth Store (Zustand)"
+
+    rect rgb(240,248,255)
+    Note over U,Z: "1) 로그인"
+    U->>B: "로그인 제출"
+    B->>F: "POST /api/bff/token"
+    F->>S: "POST /token"
+    S-->>F: "200 + accessToken + Set-Cookie(refreshToken)"
+    F-->>B: "200 + accessToken + Set-Cookie(refreshToken)"
+    B->>Z: "setAuthenticated(accessToken)"
+    G-->>B: "공개경로 + AT 있음 -> 홈 이동"
+    end
+
+    rect rgb(245,255,245)
+    Note over U,Z: "2) 새로고침/앱 재진입"
+    B->>M: "보호경로 요청"
+    alt "refreshToken 쿠키 없음"
+        M-->>B: "/login 리다이렉트"
+    else "refreshToken 쿠키 있음"
+        M-->>B: "통과"
+        B->>P: "앱 부트스트랩 시작"
+        P->>A: "refresh() 1회 시도"
+        A->>F: "PUT /api/bff/token (credentials include)"
+        F->>S: "PUT /token (RT 쿠키 검증)"
+        alt "재발급 성공"
+            S-->>F: "200 + new accessToken (+ Set-Cookie rotated RT)"
+            F-->>A: "200"
+            A->>Z: "setAuthenticated(new accessToken)"
+            P->>Z: "isAuthChecking=false"
+            G-->>B: "보호페이지 유지"
+        else "재발급 실패 (401/503 등)"
+            S-->>F: "401/503"
+            F-->>A: "error"
+            A->>Z: "clearAuth()"
+            P->>Z: "isAuthChecking=false"
+            G-->>B: "보호경로 + AT 없음 -> /login 이동"
+        end
+    end
+    end
+
+    rect rgb(255,248,240)
+    Note over U,Z: "3) 보호 API 호출 중 401"
+    par "Request A"
+        B->>F: "보호 API 호출 A"
+        F->>S: "A 전달"
+        S-->>B: "401 (ApiError)"
+        B->>A: "refreshAndRetry(A)"
+    and "Request B"
+        B->>F: "보호 API 호출 B"
+        F->>S: "B 전달"
+        S-->>B: "401 (ApiError)"
+        B->>A: "refreshAndRetry(B)"
+    end
+    A->>A: "single-flight(refreshPromise) 체크"
+    A->>F: "PUT /api/bff/token (실제 1회)"
+    F->>S: "PUT /token"
+    S-->>F: "200 + new accessToken"
+    F-->>A: "200"
+    A-->>B: "A/B 모두 refresh 결과 공유"
+    B->>F: "원요청 A/B 각각 1회 재시도"
+    F->>S: "재시도 전달"
+    alt "재시도 성공"
+        S-->>B: "200"
+    else "재시도도 401"
+        S-->>B: "401"
+        A->>Z: "clearAuth()"
+        G-->>B: "/login 이동"
+    end
+    end
+
+    rect rgb(255,245,245)
+    Note over U,Z: "4) 로그아웃"
+    U->>B: "로그아웃 클릭"
+    B->>A: "logout()"
+    A->>F: "DELETE /api/bff/token"
+    F->>S: "DELETE /token"
+    S-->>F: "200/204 (또는 에러)"
+    A->>Z: "clearAuth() (finally)"
+    G-->>B: "보호경로면 /login 이동"
+    end
+```
+
 ## 왜 refreshToken을 저장하지 않는가
 
 - RT는 `HttpOnly` 쿠키라 JS에서 접근/저장이 불가능하다.
