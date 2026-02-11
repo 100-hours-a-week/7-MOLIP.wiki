@@ -25,7 +25,7 @@
 
 - Auth 경계/레이어 기준: [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
 - 인증 프록시 아키텍처: [Thin BFF 프록시 구조](thin-bff-proxy-structure)
-- 쿠키 전달 운영 원칙: [Thin BFF 쿠키 전달 트러블슈팅](thin-bff-cookie-forwarding-troubleshooting)
+- 쿠키 전달 운영 원칙: [Proxy 쿠키 전달 트러블슈팅](proxy-cookie-forwarding-troubleshooting)
 - 토큰 수명/새로고침 원리: [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
 - 공통 레이어 규칙: [FSD 경계 규칙 (공통)](homeplanner-fsd-boundary)
 - 공통 스토어 배치 규칙: [FSD Store 위치 정책](fsd-store-placement-policy)
@@ -38,7 +38,7 @@
 
 - 로그인/리프레시 전체 시퀀스: [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
 - 프록시 라우팅/헤더 전달: [Thin BFF 프록시 구조](thin-bff-proxy-structure)
-- 쿠키 Path/전송 오류 점검: [Thin BFF 쿠키 전달 트러블슈팅](thin-bff-cookie-forwarding-troubleshooting)
+- 쿠키 Path/전송 오류 점검: [Proxy 쿠키 전달 트러블슈팅](proxy-cookie-forwarding-troubleshooting)
 
 ---
 
@@ -88,7 +88,7 @@
 
 > Auth 기능 구현/운영 중 실제로 발생한 이슈와 대응 기록을 모아둔다.
 
-- 쿠키 전달/재발급 이슈: [Thin BFF 쿠키 전달 트러블슈팅](thin-bff-cookie-forwarding-troubleshooting)
+- 쿠키 전달/재발급 이슈: [Proxy 쿠키 전달 트러블슈팅](proxy-cookie-forwarding-troubleshooting)
 - 새로고침 후 AT 휘발 원인 분석: [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
 - 리다이렉트/재시도 제어 기준: [Auth 리다이렉트/재발급 제어 정책](auth-redirect-control-policy)
 

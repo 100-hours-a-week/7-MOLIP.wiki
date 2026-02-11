@@ -33,7 +33,7 @@ Related PRs:
 |---|---|---|
 | 헤더 화이트리스트 정의 | 충족 | `app/api/bff/_lib.ts:3` |
 | `Set-Cookie` 전달 정책 | 충족 | `app/api/bff/_lib.ts:75` |
-| 쿠키 누락/차단 시 분류 규칙 | 충족 | [thin-bff-cookie-forwarding-troubleshooting](thin-bff-cookie-forwarding-troubleshooting) |
+| 쿠키 누락/차단 시 분류 규칙 | 충족 | [proxy-cookie-forwarding-troubleshooting](proxy-cookie-forwarding-troubleshooting) |
 | 공통 유틸/API 준비 | 충족 | `app/api/bff/_lib.ts:56`, `app/api/bff/[...path]/route.ts:18` |
 | 단위/통합 테스트 | 예외 | 테스트 제외 합의 링크 필요 |
 
@@ -67,7 +67,7 @@ Related PRs:
 | DoD 항목 | 상태 | 근거 |
 |---|---|---|
 | 서브이슈 3개 완료 | 부분 충족 | #201, #202 완료 / #203 close 대기 |
-| 쿠키 이슈 해결 근거 | 충족 | [thin-bff-cookie-forwarding-troubleshooting](thin-bff-cookie-forwarding-troubleshooting) |
+| 쿠키 이슈 해결 근거 | 충족 | [proxy-cookie-forwarding-troubleshooting](proxy-cookie-forwarding-troubleshooting) |
 | 성능/장애 영향 문서화 | 충족 | [thin-bff-v2-evidence](thin-bff-v2-evidence), [thin-bff-observability-rollout-guide](thin-bff-observability-rollout-guide) |
 | 후속 확장 범위 제시 | 충족 | [thin-bff-api-expansion-scope](thin-bff-api-expansion-scope) |
 

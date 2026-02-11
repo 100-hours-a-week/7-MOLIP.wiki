@@ -40,6 +40,7 @@
 
 - [리팩토링 회고](구조-리팩토링)
 - [문서 재구성 로그](homeplanner-doc-reorganization-log)
+- [이슈 자동화를 만들게 된 배경과 문제정의](issue-automation-origin-story)
 
 ## 99. Archive
 

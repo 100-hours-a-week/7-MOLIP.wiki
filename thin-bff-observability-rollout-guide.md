@@ -168,6 +168,6 @@ Related PRs:
 ## 8. 관련 문서
 
 - [thin-bff-proxy-structure](thin-bff-proxy-structure)
-- [thin-bff-cookie-forwarding-troubleshooting](thin-bff-cookie-forwarding-troubleshooting)
+- [proxy-cookie-forwarding-troubleshooting](proxy-cookie-forwarding-troubleshooting)
 - [auth-login-refresh-structure](auth-login-refresh-structure)
 - [thin-bff-v2-evidence](thin-bff-v2-evidence)

@@ -81,7 +81,7 @@ curl -i -X PUT https://stg.molip.today/api/token \
 ## 5. 운영 문서 근거
 
 - 아키텍처: [thin-bff-proxy-structure](thin-bff-proxy-structure)
-- 쿠키 전달 트러블슈팅: [thin-bff-cookie-forwarding-troubleshooting](thin-bff-cookie-forwarding-troubleshooting)
+- 쿠키 전달 트러블슈팅: [proxy-cookie-forwarding-troubleshooting](proxy-cookie-forwarding-troubleshooting)
 - 로그인/토큰 갱신 흐름: [auth-login-refresh-structure](auth-login-refresh-structure)
 - 인증 리다이렉트 정책: [auth-redirect-control-policy](auth-redirect-control-policy)
 - 관측/배포/롤백 가이드: [thin-bff-observability-rollout-guide](thin-bff-observability-rollout-guide)

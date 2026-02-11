@@ -18,6 +18,8 @@
 - `Troubleshooting & Automation`
 
 3. 상위 사이드바 구조는 고정하고, 확장은 문서 추가로만 수행한다.
+4. Epic 이슈는 최소 1개 이상의 위키 문서(설계/아키텍처/운영 기준 중 하나)를 반드시 남긴다.
+5. Epic 종료 전, 이슈 본문 또는 댓글에 해당 위키 문서 링크를 명시해야 한다.
 
 ## `_Sidebar.md` 권장 구조 예시
 
@@ -125,6 +127,7 @@
 5. 보조 문서(`map`, `guide`, `adr`)는 상위 문서 아래 들여쓰기 배치
 6. `docs/wiki/README.md`와 이슈-문서 매핑(`homeplanner-issue-document-map.md`) 동시 갱신
 7. Wiki 동기화 전에 dry-run으로 변경 파일 확인
+8. Epic 이슈라면 설계/아키텍처 위키 문서 최소 1건 작성 및 링크 확인
 
 ## 실제 반영 절차 (docs/wiki -> GitHub Wiki)
 
