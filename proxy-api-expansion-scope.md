@@ -1,8 +1,8 @@
-# Thin BFF 후속 확장 범위 (API 목록)
+# Proxy 후속 확장 범위 (API 목록)
 
 ---
 Domain: Auth
-Page: Thin BFF
+Page: Proxy
 Category: 아키텍처 및 규칙 / 확장 계획
 Related Issues:
 - #200
@@ -13,7 +13,7 @@ Related PRs:
 
 ## 1. 목적
 
-- Thin BFF 1차 적용(인증 중심) 이후, 후속으로 프록시 안정화/확장할 API 범위를 명확히 제시한다.
+- Proxy 1차 적용(인증 중심) 이후, 후속으로 프록시 안정화/확장할 API 범위를 명확히 제시한다.
 - 이 문서는 `#200` 완료 기준의 "후속 확장 범위(API 목록)" 증빙 문서다.
 
 ## 2. 현재 1차 적용 상태
@@ -75,6 +75,6 @@ Related PRs:
 
 ## 7. 관련 문서
 
-- [thin-bff-observability-rollout-guide](thin-bff-observability-rollout-guide)
-- [thin-bff-v2-evidence](thin-bff-v2-evidence)
-- [thin-bff-issue-close-mapping](thin-bff-issue-close-mapping)
+- [proxy-observability-rollout-guide](proxy-observability-rollout-guide)
+- [proxy-v2-evidence](proxy-v2-evidence)
+- [proxy-issue-close-mapping](proxy-issue-close-mapping)

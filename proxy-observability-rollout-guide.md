@@ -1,8 +1,8 @@
-# Thin BFF 관측/배포/롤백 운영 가이드
+# Proxy 관측/배포/롤백 운영 가이드
 
 ---
 Domain: Auth
-Page: Thin BFF
+Page: Proxy
 Category: 아키텍처 및 규칙 / 운영 가이드
 Related Issues:
 - #203
@@ -13,7 +13,7 @@ Related PRs:
 
 ## 1. 목적
 
-- Thin BFF 운영 중 장애를 빠르게 탐지하고, 원인 파악 후 안전하게 롤백하기 위한 공통 실행 문서를 정의한다.
+- Proxy 운영 중 장애를 빠르게 탐지하고, 원인 파악 후 안전하게 롤백하기 위한 공통 실행 문서를 정의한다.
 - 운영자/개발자가 같은 기준으로 사용할 로그 필드 표준과 모니터링 지표를 명시한다.
 
 ## 2. 적용 범위
@@ -167,7 +167,7 @@ Related PRs:
 
 ## 8. 관련 문서
 
-- [thin-bff-proxy-structure](thin-bff-proxy-structure)
+- [proxy-structure](proxy-structure)
 - [proxy-cookie-forwarding-troubleshooting](proxy-cookie-forwarding-troubleshooting)
 - [auth-login-refresh-structure](auth-login-refresh-structure)
-- [thin-bff-v2-evidence](thin-bff-v2-evidence)
+- [proxy-v2-evidence](proxy-v2-evidence)

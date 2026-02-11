@@ -24,7 +24,7 @@
 > Auth 도메인의 구조/경계/전달 규칙 문서만 연결한다.
 
 - Auth 경계/레이어 기준: [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
-- 인증 프록시 아키텍처: [Thin BFF 프록시 구조](thin-bff-proxy-structure)
+- 인증 프록시 아키텍처: [프록시 구조](proxy-structure)
 - 쿠키 전달 운영 원칙: [Proxy 쿠키 전달 트러블슈팅](proxy-cookie-forwarding-troubleshooting)
 - 토큰 수명/새로고침 원리: [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
 - 공통 레이어 규칙: [FSD 경계 규칙 (공통)](homeplanner-fsd-boundary)
@@ -37,7 +37,7 @@
 > 현재 인증 경로와 세션 복원 흐름을 빠르게 파악하는 스냅샷 문서만 연결한다.
 
 - 로그인/리프레시 전체 시퀀스: [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
-- 프록시 라우팅/헤더 전달: [Thin BFF 프록시 구조](thin-bff-proxy-structure)
+- 프록시 라우팅/헤더 전달: [프록시 구조](proxy-structure)
 - 쿠키 Path/전송 오류 점검: [Proxy 쿠키 전달 트러블슈팅](proxy-cookie-forwarding-troubleshooting)
 
 ---
@@ -47,7 +47,7 @@
 ### 4.1 Login
 
 - 로그인 + RT 쿠키 발급 흐름: [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
-- 프록시 경유 구조: [Thin BFF 프록시 구조](thin-bff-proxy-structure)
+- 프록시 경유 구조: [프록시 구조](proxy-structure)
 
 ### 4.2 Signup
 
@@ -65,22 +65,22 @@
 - [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
 - [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
 - [Auth 리다이렉트/재발급 제어 정책](auth-redirect-control-policy)
-- [Thin BFF 프록시 구조](thin-bff-proxy-structure)
-- [Thin BFF 관측/배포/롤백 운영 가이드](thin-bff-observability-rollout-guide)
-- [Thin BFF V2 대체 증빙 리포트](thin-bff-v2-evidence)
-- [Thin BFF 이슈 Close 매핑표](thin-bff-issue-close-mapping)
-- [Thin BFF 후속 확장 범위 (API 목록)](thin-bff-api-expansion-scope)
+- [프록시 구조](proxy-structure)
+- [Proxy 관측/배포/롤백 운영 가이드](proxy-observability-rollout-guide)
+- [Proxy V2 대체 증빙 리포트](proxy-v2-evidence)
+- [Proxy 이슈 Close 매핑표](proxy-issue-close-mapping)
+- [Proxy 후속 확장 범위 (API 목록)](proxy-api-expansion-scope)
 - [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
 
-### 4.5 Thin BFF 이슈 증빙 묶음
+### 4.5 Proxy 이슈 증빙 묶음
 
 - Epic: [#200](https://github.com/100-hours-a-week/7-team-temporary-fe/issues/200)
 - Task: [#203](https://github.com/100-hours-a-week/7-team-temporary-fe/issues/203)
 - 증빙 문서:
-  - [Thin BFF 관측/배포/롤백 운영 가이드](thin-bff-observability-rollout-guide)
-  - [Thin BFF 후속 확장 범위 (API 목록)](thin-bff-api-expansion-scope)
-  - [Thin BFF V2 대체 증빙 리포트](thin-bff-v2-evidence)
-  - [Thin BFF 이슈 Close 매핑표](thin-bff-issue-close-mapping)
+  - [Proxy 관측/배포/롤백 운영 가이드](proxy-observability-rollout-guide)
+  - [Proxy 후속 확장 범위 (API 목록)](proxy-api-expansion-scope)
+  - [Proxy V2 대체 증빙 리포트](proxy-v2-evidence)
+  - [Proxy 이슈 Close 매핑표](proxy-issue-close-mapping)
 
 ---
 

@@ -1,8 +1,8 @@
-# Thin BFF V2 대체 증빙 리포트
+# Proxy V2 대체 증빙 리포트
 
 ---
 Domain: Auth
-Page: Thin BFF
+Page: Proxy
 Category: 아키텍처 및 규칙 / 증빙
 Related Issues:
 - #199
@@ -16,7 +16,7 @@ Related PRs:
 
 ## 1. 목적
 
-- Thin BFF V2 범위(#199~#203)의 산출물을 테스트 코드 없이 검증하기 위한 대체 증빙 문서다.
+- Proxy V2 범위(#199~#203)의 산출물을 테스트 코드 없이 검증하기 위한 대체 증빙 문서다.
 - Cloud 팀과의 합의에 따라 자동화 테스트(단위/통합) 항목은 예외로 처리하고, 구현 근거 + 수동 검증 로그로 대체한다.
 
 ## 2. 테스트 제외 합의
@@ -80,12 +80,12 @@ curl -i -X PUT https://stg.molip.today/api/token \
 
 ## 5. 운영 문서 근거
 
-- 아키텍처: [thin-bff-proxy-structure](thin-bff-proxy-structure)
+- 아키텍처: [proxy-structure](proxy-structure)
 - 쿠키 전달 트러블슈팅: [proxy-cookie-forwarding-troubleshooting](proxy-cookie-forwarding-troubleshooting)
 - 로그인/토큰 갱신 흐름: [auth-login-refresh-structure](auth-login-refresh-structure)
 - 인증 리다이렉트 정책: [auth-redirect-control-policy](auth-redirect-control-policy)
-- 관측/배포/롤백 가이드: [thin-bff-observability-rollout-guide](thin-bff-observability-rollout-guide)
-- 후속 확장 범위(API 목록): [thin-bff-api-expansion-scope](thin-bff-api-expansion-scope)
+- 관측/배포/롤백 가이드: [proxy-observability-rollout-guide](proxy-observability-rollout-guide)
+- 후속 확장 범위(API 목록): [proxy-api-expansion-scope](proxy-api-expansion-scope)
 
 ## 6. 잔여 리스크
 

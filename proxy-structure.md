@@ -1,4 +1,4 @@
-# Thin BFF Proxy Structure
+# Proxy Structure
 
 ## 요약
 

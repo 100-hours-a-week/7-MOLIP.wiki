@@ -95,6 +95,6 @@
 - [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
 - [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
 - [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
-- [Thin BFF 프록시 구조](thin-bff-proxy-structure)
+- [프록시 구조](proxy-structure)
 - [FSD 경계 규칙 (공통)](homeplanner-fsd-boundary)
 - [FSD Store 위치 정책](fsd-store-placement-policy)

@@ -22,7 +22,7 @@
 - FSD Store 위치 정책: [fsd-store-placement-policy](fsd-store-placement-policy)
 - 인증 경계 어댑터 규칙: [auth-boundary-adapter-guide](auth-boundary-adapter-guide)
 - 로그인/리프레시 구조: [auth-login-refresh-structure](auth-login-refresh-structure)
-- Thin BFF 프록시 구조: [thin-bff-proxy-structure](thin-bff-proxy-structure)
+- 프록시 구조: [proxy-structure](proxy-structure)
 - 의존성/레이어 구조 맵: [retro-architecture-map](retro-architecture-map)
 - 도메인 타입 및 계약 정의: (작성 예정)
 

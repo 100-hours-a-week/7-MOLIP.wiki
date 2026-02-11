@@ -7,8 +7,8 @@
 
 ## 관련 이슈 (BFF)
 
-- Root Epic: `epic-7-frontend-thin-bff-root` ([V2] Frontend Thin BFF 도입)
-- Sub Epic: `epic-7-1-thin-bff-foundation` ([V2] Thin BFF 기반/경계 설계 및 1차 적용)
+- Root Epic: `epic-7-frontend-proxy-root` ([V2] Frontend Proxy 도입)
+- Sub Epic: `epic-7-1-proxy-foundation` ([V2] Proxy 기반/경계 설계 및 1차 적용)
 - Task: `sub-epic7-1-1-cookie-header-forwarding`
 - Task: `sub-epic7-1-2-auth-api-proxy-migration`
 - Task: `sub-epic7-1-3-observability-rollout-guide`
