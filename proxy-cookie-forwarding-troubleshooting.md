@@ -104,3 +104,4 @@ Cookie: ...; refreshToken=<redacted>; deviceId=<redacted>
 - [로그인/토큰 갱신 구조 (프록시 + 쿠키)](auth-login-refresh-structure)
 - [프록시 구조](proxy-structure)
 - [프록시 관측/배포/롤백 운영 가이드](proxy-observability-rollout-guide)
+- [Single Flight TIL](https://github.com/100-hours-a-week/KTB_RAN_TIL/blob/main/React/Architecture/Single-Flight.md)
