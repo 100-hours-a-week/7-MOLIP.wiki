@@ -12,6 +12,7 @@
   - RetroPage
 
 관련 문서
+
 - 도메인 개요 상세: (작성 예정)
 
 ---
@@ -31,6 +32,8 @@
 ## 3. 현재 구조 상태 (Architecture Snapshot)
 
 - Retro 전체 구조 맵: [retro-architecture-map](retro-architecture-map)
+- 레이어 배치 근거:
+  - [RetroSectionTabs widget 배치 근거](retro-section-tabs-widget-placement)
 - 도메인 타입/계약 정의: (작성 예정)
 - 페이지별 구조 스냅샷:
   - Retro 구조 스냅샷: [retro-architecture-map](retro-architecture-map)

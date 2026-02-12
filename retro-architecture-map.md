@@ -1,83 +1,179 @@
 # Retro 구조/의존성 맵
 
-기준 시점: 2026-02-10
+기준 시점: 2026-02-12
+
+Mermaid Live: 아래 `mermaid` 블록은 `https://mermaid.live`에 그대로 붙여 넣어 확인할 수 있다.
 
 ## 목적
 
-- Retro 도메인의 현재 FSD 레이어 구성과 의존성 경로를 고정한다.
-- 회고 작성 스택의 조립 지점(`pages`)과 실행 로직(`features`) 경계를 명확히 한다.
+- 현재 구현 기준으로 Retro 조회/작성 구조를 FSD 레이어 관점에서 고정한다.
+- `RetroPage`(조회)와 `RetroWriteStackPage`(생성)의 리프 트리까지 추적 가능하게 만든다.
+- API 미구현 구간에서 mock 사용 지점을 명확히 표시한다.
 
-## 구조 다이어그램 (레이어 기준)
+## A. 회고 피드 페이지 (바텀 네비 진입: `RetroPage`)
 
-```mermaid
-flowchart TD
-  subgraph App_Pages
-    A["AppShellPage (Tab: retro)"]
-    B["HomePage (FAB: 회고 작성)"]
-    C["RetroPage"]
-    D["RetroWriteStackPage (pages/retro/ui)"]
-  end
-
-  subgraph Widgets
-    W1["useStackPage (push / setHeaderContent)"]
-  end
-
-  subgraph Feature_Retro
-    F1["RetroWriteForm"]
-    F2["useRetroCreateForm (RHF)"]
-    F3["useRetroCreateMutation"]
-    F4["toRetroCreateRequestDto (dtoFn)"]
-    F5["retroCreateFormSchema"]
-  end
-
-  subgraph Entity_Retro
-    E1["RETRO_VISIBILITY / RETRO_VISIBILITY_LABEL"]
-    E2["RetroCreateResponseDto"]
-  end
-
-  subgraph Shared
-    S1["formatYmdDate / parseDateInput"]
-    S2["ActionButton / PrimaryButton / FixedActionBar / HorizontalImageAlbum"]
-    S3["Endpoint.RETRO.BASE"]
-    S4["useApiMutation / apiFetch"]
-    S5["useToast / useMutationErrorEffect"]
-  end
-
-  A --> C
-  B --> W1
-  W1 --> D
-  D --> W1
-  D --> S1
-  D --> F1
-
-  F1 --> E1
-  F1 --> F2
-  F1 --> F3
-  F1 --> S2
-  F1 --> S5
-
-  F2 --> F5
-  F3 --> F4
-  F3 --> E2
-  F3 --> S3
-  F3 --> S4
-```
-
-## 회고 생성 요청 파이프라인 (Form Model -> DTO)
+### A-1) 레이어 구조
 
 ```mermaid
 flowchart LR
-  A["User Input"]
-  B["RetroCreateFormModel\nreflectionImageIds, content, visibility"]
-  C["toRetroCreateRequestDto (dtoFn)"]
-  D["RetroCreateRequestDto\nreflectionImageIds, content"]
-  E["useApiMutation\nPOST /reflections"]
-  F["RetroCreateResponseDto"]
+  subgraph P["Pages"]
+    P1["pages/retro/RetroPage.tsx"]
+  end
 
-  A --> B --> C --> D --> E --> F
+  subgraph W["Widgets"]
+    W1["widgets/retro-feed/ui/RetroFeed.tsx"]
+    W2["widgets/retro-feed/ui/RetroSectionTabs.tsx"]
+  end
+
+  subgraph F["Features"]
+    F1["features/retro/model/useRetroSection.ts"]
+    F2["features/retro/ui/RetroListItemCard.tsx"]
+  end
+
+  subgraph E["Entities"]
+    E1["entities/retro/model/list.ts"]
+    E2["entities/retro/model/mock.ts"]
+    E3["entities/retro/ui/RetroCardView.tsx"]
+    E4["entities/retro/ui/RetroContentText.tsx"]
+  end
+
+  subgraph S["Shared"]
+    S1["shared/ui/button/MoreButton.tsx"]
+    S2["shared/ui/image/HorizontalImageAlbum.tsx"]
+    S3["shared/ui/icon/Icon.tsx"]
+    S4["shared/ui/bottom-sheet/MoreActionSheet.tsx"]
+    S5["shared/ui/bottom-sheet/BottomSheet.tsx"]
+  end
+
+  P1 --> W1
+  W1 --> W2
+  W1 --> F1
+  W1 --> F2
+  W2 --> E1
+  F1 --> E1
+  F1 --> E2
+  F2 --> E3
+  F2 --> S4
+  E3 --> E4
+  E3 --> S1
+  E3 --> S2
+  E3 --> S3
+  S4 --> S5
 ```
 
-## 현재 상태 메모
+### A-2) 리프 트리 (파일 단위)
 
-- 회고 이미지는 현재 로컬 미리보기 중심이며, 업로드 완료 후 `reflectionImageIds` 매핑은 TODO 상태다.
-- `USERS / REFLECTIONS` 공통 이미지 업로드(프리사인 URL 발급, 조회 URL 발급, PUT 업로드)는 shared 레이어로 분리 예정이다.
+```mermaid
+flowchart TD
+  A["RetroPage.tsx"]
+  A --> B["RetroFeed.tsx"]
+
+  B --> C["useRetroSection.ts"]
+  B --> D["RetroSectionTabs.tsx"]
+  B --> E["RetroListItemCard.tsx"]
+
+  C --> C1["RETRO_SECTION (list.ts)"]
+  C --> C2["MY_PAGE_RETRO_MOCKS (mock.ts)"]
+  C --> C3["EXPLORE_RETRO_MOCKS (mock.ts)"]
+
+  D --> D1["RETRO_SECTION (list.ts)"]
+
+  E --> E1["RetroCardView.tsx"]
+  E --> E2["MoreActionSheet.tsx"]
+
+  E1 --> E11["RetroContentText.tsx"]
+  E1 --> E12["MoreButton.tsx"]
+  E1 --> E13["HorizontalImageAlbum.tsx"]
+  E1 --> E14["Icon.tsx"]
+
+  E2 --> E21["BottomSheet.tsx"]
+```
+
+## B. 회고 생성 페이지 (`RetroWriteStackPage`)
+
+### B-1) 레이어 구조
+
+```mermaid
+flowchart LR
+  subgraph P["Pages"]
+    P1["pages/retro/ui/RetroWriteStackPage.tsx"]
+  end
+
+  subgraph W["Widgets"]
+    W1["widgets/stack/useStackPage"]
+  end
+
+  subgraph F["Features"]
+    F1["features/retro/ui/RetroWriteForm.tsx"]
+    F2["features/retro/model/useRetroCreateForm.ts"]
+    F3["features/retro/model/useRetroCreateMutation.ts"]
+    F4["features/retro/model/schema.ts"]
+    F5["features/retro/model/dto.ts"]
+    F6["features/retro/model/types.ts"]
+  end
+
+  subgraph E["Entities"]
+    E1["entities/retro/model/types.ts"]
+  end
+
+  subgraph S["Shared"]
+    S1["shared/lib/formatYmdDate, parseDateInput"]
+    S2["shared/api/uploadImageAndResolveViewUrl"]
+    S3["shared/query/useApiMutation, useMutationErrorEffect"]
+    S4["shared/ui/button/PrimaryButton, FixedActionBar"]
+    S5["shared/ui/retro/RetroContentField, RetroVisibilityToggle"]
+    S6["shared/ui/image/HorizontalImageAlbum"]
+    S7["shared/ui/toast/useToast"]
+    S8["shared/api/Endpoint.RETRO.BASE"]
+  end
+
+  P1 --> W1
+  P1 --> S1
+  P1 --> F1
+  F1 --> F2
+  F1 --> F3
+  F1 --> S2
+  F1 --> S3
+  F1 --> S4
+  F1 --> S5
+  F1 --> S6
+  F1 --> S7
+  F2 --> F4
+  F2 --> F6
+  F3 --> F5
+  F3 --> S3
+  F3 --> S8
+  F3 --> E1
+```
+
+### B-2) 리프 트리 (파일 단위)
+
+```mermaid
+flowchart TD
+  A["RetroWriteStackPage.tsx"]
+  A --> A1["useStackPage (header 설정)"]
+  A --> A2["formatYmdDate / parseDateInput"]
+  A --> B["RetroWriteForm.tsx"]
+
+  B --> B1["useRetroCreateForm.ts"]
+  B --> B2["useRetroCreateMutation.ts"]
+  B --> B3["uploadImageAndResolveViewUrl"]
+  B --> B4["useToast / useMutationErrorEffect"]
+  B --> B5["RetroContentField.tsx"]
+  B --> B6["RetroVisibilityToggle.tsx"]
+  B --> B7["HorizontalImageAlbum.tsx"]
+  B --> B8["PrimaryButton / FixedActionBar"]
+
+  B1 --> C1["schema.ts"]
+  B1 --> C2["types.ts"]
+
+  B2 --> D1["dto.ts"]
+  B2 --> D2["useApiMutation"]
+  B2 --> D3["Endpoint.RETRO.BASE"]
+  B2 --> D4["entities/retro/model/types.ts"]
+```
+
+## 5) Mock 사용 상태와 전환 포인트
+
+- 조회 목록은 현재 `features/retro/model/useRetroSection.ts`에서 `MY_PAGE_RETRO_MOCKS`, `EXPLORE_RETRO_MOCKS`를 선택해 사용한다.
+- API 연동 시 교체 대상은 `useRetroSection` 내부 데이터 소스이며, UI 계층(`RetroFeed`, `RetroListItemCard`, `RetroCardView`)은 동일 인터페이스(`RetroListItem`)를 유지하면 변경을 최소화할 수 있다.
