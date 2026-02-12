@@ -31,7 +31,13 @@ flowchart LR
   end
 
   subgraph E["Entities"]
-    E1["entities/retro/model/list.ts (RetroCoreItem / MyRetroCardVM / PublicRetroCardVM)"]
+    subgraph EM["entities/retro/model/list.ts"]
+      E1a["RetroCoreItem"]
+      E1b["MyRetroCardVM"]
+      E1c["PublicRetroCardVM"]
+      E1b -->|"extends"| E1a
+      E1c -->|"extends"| E1a
+    end
     E2["entities/retro/model/mock.ts"]
     E3["entities/retro/ui/RetroCardView.tsx"]
     E4["entities/retro/ui/RetroContentText.tsx"]
@@ -49,10 +55,12 @@ flowchart LR
   W1 --> W2
   W1 --> F1
   W1 --> F2
-  W2 --> E1
-  F1 --> E1
+  W2 --> E1a
+  F1 --> E1b
+  F1 --> E1c
   F1 --> E2
-  F2 --> E1
+  F2 --> E1b
+  F2 --> E1c
   F2 --> E3
   F2 --> S4
   E3 --> E4
