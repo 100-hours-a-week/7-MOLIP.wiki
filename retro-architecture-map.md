@@ -31,14 +31,14 @@ flowchart LR
   end
 
   subgraph E["Entities"]
-    E1["entities/retro/model/list.ts"]
+    E1["entities/retro/model/list.ts (RetroCoreItem / MyRetroCardVM / PublicRetroCardVM)"]
     E2["entities/retro/model/mock.ts"]
     E3["entities/retro/ui/RetroCardView.tsx"]
     E4["entities/retro/ui/RetroContentText.tsx"]
   end
 
   subgraph S["Shared"]
-    S1["shared/ui/button/MoreButton.tsx"]
+    S1["shared/ui/button/MoreButton.tsx + IconButton.tsx"]
     S2["shared/ui/image/HorizontalImageAlbum.tsx"]
     S3["shared/ui/icon/Icon.tsx"]
     S4["shared/ui/bottom-sheet/MoreActionSheet.tsx"]
@@ -52,6 +52,7 @@ flowchart LR
   W2 --> E1
   F1 --> E1
   F1 --> E2
+  F2 --> E1
   F2 --> E3
   F2 --> S4
   E3 --> E4
@@ -70,23 +71,27 @@ flowchart TD
 
   B --> C["useRetroSection.ts"]
   B --> D["RetroSectionTabs.tsx"]
-  B --> E["RetroListItemCard.tsx"]
+  B --> E["retros.map -> RetroListItemCard.tsx (vm prop)"]
 
   C --> C1["RETRO_SECTION (list.ts)"]
   C --> C2["MY_PAGE_RETRO_MOCKS (mock.ts)"]
   C --> C3["EXPLORE_RETRO_MOCKS (mock.ts)"]
+  C --> C4["retros: (MyRetroCardVM | PublicRetroCardVM)[]"]
 
-  D --> D1["RETRO_SECTION (list.ts)"]
+  D --> D1["RETRO_SECTION.MY_PAGE / EXPLORE"]
 
-  E --> E1["RetroCardView.tsx"]
-  E --> E2["MoreActionSheet.tsx"]
+  E --> E1["vm.isMine 기반 분기 + like optimistic state"]
+  E --> E2["RetroCardView.tsx"]
+  E --> E3["MoreActionSheet.tsx"]
 
-  E1 --> E11["RetroContentText.tsx"]
-  E1 --> E12["MoreButton.tsx"]
-  E1 --> E13["HorizontalImageAlbum.tsx"]
-  E1 --> E14["Icon.tsx"]
+  E2 --> E21["RetroContentText.tsx"]
+  E2 --> E22["MoreButton.tsx"]
+  E2 --> E23["HorizontalImageAlbum.tsx"]
+  E2 --> E24["Icon.tsx"]
 
-  E2 --> E21["BottomSheet.tsx"]
+  E3 --> E31["BottomSheet.tsx"]
+  E3 --> E32["공유하기 (always)"]
+  E3 --> E33["수정/삭제 (isMine=true only)"]
 ```
 
 ## B. 회고 생성 페이지 (`RetroWriteStackPage`)
@@ -176,4 +181,4 @@ flowchart TD
 ## 5) Mock 사용 상태와 전환 포인트
 
 - 조회 목록은 현재 `features/retro/model/useRetroSection.ts`에서 `MY_PAGE_RETRO_MOCKS`, `EXPLORE_RETRO_MOCKS`를 선택해 사용한다.
-- API 연동 시 교체 대상은 `useRetroSection` 내부 데이터 소스이며, UI 계층(`RetroFeed`, `RetroListItemCard`, `RetroCardView`)은 동일 인터페이스(`RetroListItem`)를 유지하면 변경을 최소화할 수 있다.
+- API 연동 시 교체 대상은 `useRetroSection` 내부 데이터 소스이며, UI 계층(`RetroFeed`, `RetroListItemCard`, `RetroCardView`)은 동일 VM 유니온(`MyRetroCardVM | PublicRetroCardVM`) 계약을 유지하면 변경을 최소화할 수 있다.
