@@ -15,6 +15,7 @@
 - 여러 페이지에서 공통으로 사용되는 상태/흐름은 Planner 도메인 관점에서 관리한다.
 
 관련 문서
+
 - 도메인 개요 상세: (작성 예정)
 
 ---
@@ -36,9 +37,10 @@
 > Planner 도메인의 현재 구조를 한 눈에 파악하기 위한 문서들이다.
 
 - Planner 전체 구조 맵: [homeplanner-architecture-dependency-map](homeplanner-architecture-dependency-map)
+- Planner 구현 구조 맵(최신): [planner-architecture-map](planner-architecture-map)
 - 도메인 타입/계약 정의: [homeplanner-domain-type-spec](homeplanner-domain-type-spec)
 - 페이지별 구조 스냅샷:
-  - HomePlanner 구조 스냅샷: (작성 예정)
+  - HomePlanner 구조 스냅샷: [planner-architecture-map](planner-architecture-map)
   - EditorPlanner 구조 스냅샷: (작성 예정)
   - TaskBasket 구조 스냅샷: (작성 예정)
 
