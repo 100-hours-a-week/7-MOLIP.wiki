@@ -70,6 +70,7 @@
 - [Proxy V2 대체 증빙 리포트](proxy-v2-evidence)
 - [Proxy 이슈 Close 매핑표](proxy-issue-close-mapping)
 - [Proxy 후속 확장 범위 (API 목록)](proxy-api-expansion-scope)
+- [Auth refresh 200 직후 후속 요청 401 레이스 트러블슈팅](auth-refresh-200-followup-401-race-troubleshooting)
 - [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
 
 ### 4.5 Proxy 이슈 증빙 묶음
@@ -89,6 +90,7 @@
 > Auth 기능 구현/운영 중 실제로 발생한 이슈와 대응 기록을 모아둔다.
 
 - 쿠키 전달/재발급 이슈: [Proxy 쿠키 전달 트러블슈팅](proxy-cookie-forwarding-troubleshooting)
+- refresh 성공 직후 후속 요청 401 레이스: [Auth refresh 200 직후 후속 요청 401 레이스 트러블슈팅](auth-refresh-200-followup-401-race-troubleshooting)
 - 새로고침 후 AT 휘발 원인 분석: [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
 - 리다이렉트/재시도 제어 기준: [Auth 리다이렉트/재발급 제어 정책](auth-redirect-control-policy)
 
