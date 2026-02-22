@@ -25,7 +25,7 @@
 - 로그인/리프레시 구조: [auth-login-refresh-structure](auth-login-refresh-structure)
 - 프록시 구조: [proxy-structure](proxy-structure)
 - 의존성/레이어 구조 맵: [retro-architecture-map](retro-architecture-map)
-- Public 페이지 ISR+무한스크롤 설계: [retro-public-isr-csr-infinite-scroll-design](retro-public-isr-csr-infinite-scroll-design)
+- Public 페이지 ISR+무한스크롤 트러블슈팅: [retro-public-isr-csr-infinite-scroll-design](retro-public-isr-csr-infinite-scroll-design)
 - 도메인 타입 및 계약 정의: (작성 예정)
 
 ---
@@ -38,7 +38,7 @@
 - 도메인 타입/계약 정의: (작성 예정)
 - 페이지별 구조 스냅샷:
   - Retro 구조 스냅샷: [retro-architecture-map](retro-architecture-map)
-  - Public 페이지 하이브리드 설계: [retro-public-isr-csr-infinite-scroll-design](retro-public-isr-csr-infinite-scroll-design)
+  - Public 페이지 하이브리드 트러블슈팅: [retro-public-isr-csr-infinite-scroll-design](retro-public-isr-csr-infinite-scroll-design)
 
 ---
 
