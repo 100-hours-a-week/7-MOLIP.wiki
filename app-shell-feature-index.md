@@ -32,7 +32,8 @@
 
 ## 3. 현재 구조 상태 (Architecture Snapshot)
 
-- AppShell 구조 스냅샷: (작성 예정)
+- AppShell 구조 스냅샷:
+  - [AppShell 구조도 및 마운트 정책 (현재 코드 기준)](app-shell-architecture-map)
 - 탭 마운트 정책 이슈/원인 분석:
   - [AppShell 비활성 탭 선요청 트러블슈팅](app-shell-inactive-tab-network-calls-troubleshooting)
 
@@ -45,6 +46,7 @@
 - 페이지 개요: (작성 예정)
 - 기능/상태 규격: (작성 예정)
 - 변경/운영 이슈:
+  - [AppShell 구조도 및 마운트 정책 (현재 코드 기준)](app-shell-architecture-map)
   - [AppShell 비활성 탭 선요청 트러블슈팅](app-shell-inactive-tab-network-calls-troubleshooting)
 
 ---
