@@ -99,14 +99,107 @@
   - QueryClient 기본 옵션에 `retry` 명시가 없고, 500 에러 구간에서 동일 요청이 반복 관측된다.  
     `app/providers.tsx:22-27`
 
-## 5. 결론 및 설계 결정
+## 5. 결론 및 설계 결정 (개선 방안 상세)
 
 - 결론: 문제의 본질은 **코드 로딩 방식**이 아니라 **마운트 정책**이다.
-- 설계 결정:
-  1. 탭 페이지는 “숨김”이 아니라 “비활성 시 언마운트”를 기본 정책으로 한다.
-  2. 쿼리 훅은 구조적 방어선으로 `enabled`를 활성 탭 기준으로 한 번 더 제한한다.
-  3. `fcm-tokens`는 전역 정책이므로 탭 이슈와 분리해 관리한다.
-  4. `lazy/dynamic`은 번들 최적화 수단으로 병행 가능하지만, 본 이슈의 1차 해결책으로 사용하지 않는다.
+- 개선 방향: “탭 렌더 정책”과 “쿼리 실행 정책”을 동시에 고쳐 단일 실패 지점을 없앤다.
+
+### 5.1 개선 1: TabScope 기본 정책을 언마운트로 전환
+
+- 적용 목적:
+  - 비활성 탭 컴포넌트가 렌더 트리에 남아 마운트 훅이 실행되는 문제를 구조적으로 차단한다.
+- 적용 전:
+  - `isActive ? "block" : "hidden"`로 표시만 제어했고, children은 계속 마운트 상태였다.
+- 적용 후:
+  - `keepMounted=false`를 기본값으로 두고, 비활성 탭은 `return null`로 언마운트한다.
+  - 필요 시에만 `keepMounted=true`로 이전 동작을 선택할 수 있게 했다.
+- 반영 코드:
+  - `src/widgets/tab-stack/ui/TabScope.tsx:10`
+  - `src/widgets/tab-stack/ui/TabScope.tsx:17`
+  - `src/widgets/tab-stack/ui/TabScope.tsx:21`
+
+### 5.2 개선 2: AppShell에서 activeTab 기반 enabled 전달
+
+- 적용 목적:
+  - 탭 마운트 정책 변경과 별개로, 데이터 요청도 탭 활성 여부를 명시적으로 따르도록 만든다.
+- 적용 방식:
+  - `AppShellContent`에서 `activeTab`을 읽어 각 페이지에 `enabled`를 내려준다.
+  - `HomePage enabled={activeTab === "home"}`
+  - `RetroPage enabled={activeTab === "retro"}`
+  - `ProfilePage enabled={activeTab === "profile"}`
+- 반영 코드:
+  - `src/pages/app-shell/AppShellPage.tsx:69`
+  - `src/pages/app-shell/AppShellPage.tsx:80`
+  - `src/pages/app-shell/AppShellPage.tsx:86`
+  - `src/pages/app-shell/AppShellPage.tsx:92`
+
+### 5.3 개선 3: Home 조회 파이프라인 enabled 전파
+
+- 적용 목적:
+  - Home 도메인 내부의 다중 쿼리(`schedule`, `period`, `current`)를 한 번에 제어한다.
+- 적용 방식:
+  1. `HomePage`가 `enabled`를 `HomePlanner`로 전달
+  2. `HomePlanner`가 `useHomePlanner({ enabled })` 호출
+  3. `useHomePlannerQueries`가 하위 3개 쿼리에 `enabled`를 전달
+  4. 무한 스크롤 트리거도 `enabled`로 비활성 탭에서 동작하지 않도록 제한
+- 반영 코드:
+  - `src/pages/home/HomePage.tsx:8`
+  - `src/widgets/home-planner/ui/HomePlanner.tsx:12`
+  - `src/features/home/model/useHomePlanner.ts:43`
+  - `src/features/home/model/useHomePlanner.ts:139`
+  - `src/features/home/model/useHomePlannerQueries.ts:7`
+  - `src/features/home/model/useHomePlannerQueries.ts:44`
+  - `src/features/home/model/useHomePlannerQueries.ts:57`
+
+### 5.4 개선 4: Retro 조회 파이프라인 enabled 전파
+
+- 적용 목적:
+  - 회고 탭의 기본 MY_PAGE 조회가 비활성 탭에서 실행되는 것을 차단한다.
+- 적용 방식:
+  1. `RetroPage` -> `RetroFeed`로 `enabled` 전달
+  2. `useRetroSection(RETRO_SECTION.MY_PAGE, { enabled })`로 훅 옵션 전달
+  3. 훅 내부에서 `my/public` 쿼리 각각 `enabled && 섹션조건`으로 실행 제한
+  4. `loadMore`도 `enabled`일 때만 동작하도록 가드 추가
+- 반영 코드:
+  - `src/pages/retro/RetroPage.tsx:3`
+  - `src/widgets/retro-feed/ui/RetroFeed.tsx:8`
+  - `src/widgets/retro-feed/ui/RetroFeed.tsx:24`
+  - `src/features/retro/model/useRetroSection.ts:17`
+  - `src/features/retro/model/useRetroSection.ts:28`
+  - `src/features/retro/model/useRetroSection.ts:41`
+  - `src/features/retro/model/useRetroSection.ts:48`
+  - `src/features/retro/model/useRetroSection.ts:77`
+
+### 5.5 개선 5: Profile 조회 훅 enabled 가드 추가
+
+- 적용 목적:
+  - 프로필 탭 비활성 상태에서 `useMyProfileQuery()` 선호출을 막는다.
+- 적용 방식:
+  - `ProfilePage` props에 `enabled`를 추가하고 `useMyProfileQuery({ enabled })`로 변경
+- 반영 코드:
+  - `src/pages/profile/ProfilePage.tsx:16`
+  - `src/pages/profile/ProfilePage.tsx:20`
+  - `src/pages/profile/ProfilePage.tsx:22`
+
+### 5.6 개선 6: FCM 토큰 등록은 전역 정책으로 유지
+
+- 적용 목적:
+  - 탭 정책 이슈와 전역 세션 정책을 분리해 책임 경계를 명확히 유지한다.
+- 적용 방식:
+  - `Providers`의 FCM auto-register effect는 유지하고, 탭 정책과 무관함을 코드 주석으로 명시했다.
+- 반영 코드:
+  - `app/providers.tsx:90`
+
+### 5.7 적용 후 기대 동작
+
+- 앱 진입 직후:
+  - 활성 탭의 쿼리만 실행
+  - 비활성 탭 쿼리는 마운트/enabled 이중 가드로 차단
+- 탭 전환 시:
+  - 이전 탭은 언마운트
+  - 새 활성 탭만 마운트 및 쿼리 실행
+- 전역 정책:
+  - `fcm-tokens`는 accessToken/권한 조건 만족 시 전역에서만 실행
 
 ## 6. 리스크 및 고려사항
 
