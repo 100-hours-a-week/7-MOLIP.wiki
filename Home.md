@@ -27,6 +27,7 @@
 
 - [Auth](auth-feature-index)
 - [Planner](planner-feature-index)
+- [AppShell](app-shell-feature-index)
 - [Chat](chat-feature-index)
 - [Retro](retro-feature-index)
 
