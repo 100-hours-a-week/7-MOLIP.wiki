@@ -31,6 +31,7 @@ flowchart LR
 ```
 
 참고: 상세 의존성/레이어 맵은 아래 `A-3) API 연결 확장 맵`을 기준으로 본다.
+Public 페이지 ISR+무한스크롤 하이브리드 설계는 [retro-public-isr-csr-infinite-scroll-design](retro-public-isr-csr-infinite-scroll-design) 참고.
 
 ### A-1) 레이어 구조
 
@@ -241,4 +242,5 @@ flowchart TD
 - 조회 목록은 `features/retro/model/useRetroSection.ts`에서 탭 기준으로 분기한다.
 - `MY_PAGE`는 `useMyRetrosQuery -> fetchMyRetros -> /reflections/me` API를 사용한다.
 - `EXPLORE`는 `usePublicRetrosQuery -> fetchPublicRetros -> /reflections?isOpen=true` API를 사용한다.
-- 현재 mock은 `app/(public)/retro/public/page.tsx`의 공개 페이지(ISR 샘플)에서만 남아 있다.
+- `app/(public)/retro/public/page.tsx`는 서버 컴포넌트 + `revalidate=60`(ISR)로 공개 회고 API를 1페이지 조회한다.
+- Public 페이지의 2페이지 이후 무한 스크롤은 하이브리드 구조(초기 ISR + 이후 CSR)로 확장 예정이다.
