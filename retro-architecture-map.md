@@ -8,7 +8,7 @@ Mermaid Live: 아래 `mermaid` 블록은 `https://mermaid.live`에 그대로 붙
 
 - 현재 구현 기준으로 Retro 조회/작성 구조를 FSD 레이어 관점에서 고정한다.
 - `RetroPage`(조회)와 `RetroWriteStackPage`(생성)의 리프 트리까지 추적 가능하게 만든다.
-- 조회 기준으로 `MY_PAGE`(API), `EXPLORE`(mock) 경계를 명확히 표시한다.
+- 조회 기준으로 `MY_PAGE`/`EXPLORE` 탭의 API 연결 흐름을 명확히 표시한다.
 
 ## A. 회고 피드 페이지 (바텀 네비 진입: `RetroPage`)
 
@@ -18,14 +18,16 @@ Mermaid Live: 아래 `mermaid` 블록은 `https://mermaid.live`에 그대로 붙
 flowchart LR
   A["RetroPage / RetroFeed"] --> B["useRetroSection"]
   B -->|"MY_PAGE"| C["useMyRetrosQuery"]
-  B -->|"EXPLORE"| D["EXPLORE_RETRO_MOCKS"]
+  B -->|"EXPLORE"| D["usePublicRetrosQuery"]
   C --> E["fetchMyRetros"]
-  E --> F["AuthService.refreshAndRetry + apiFetch"]
-  F --> G["/api/bff/reflections/me?page&size"]
-  G --> H["Backend GET /reflections/me"]
-  H --> I["toMyRetroListModel -> MyRetroCardVM[]"]
+  D --> F["fetchPublicRetros"]
+  E --> G["GET /reflections/me?page&size"]
+  F --> H["GET /reflections?isOpen=true&page&size"]
+  G --> I["toMyRetroListModel"]
+  H --> J["toPublicRetroListModel"]
   I --> B
-  B --> J["useInfiniteScrollTrigger(loadMore)"]
+  J --> B
+  B --> K["useInfiniteScrollTrigger(loadMore)"]
 ```
 
 참고: 상세 의존성/레이어 맵은 아래 `A-3) API 연결 확장 맵`을 기준으로 본다.
@@ -101,7 +103,7 @@ flowchart TD
 
   C --> C1["RETRO_SECTION (list.ts)"]
   C --> C2["useMyRetrosQuery.ts (MY_PAGE)"]
-  C --> C3["EXPLORE_RETRO_MOCKS (EXPLORE)"]
+  C --> C3["usePublicRetrosQuery.ts (EXPLORE)"]
   C --> C4["currentPage + hasMore + loadMore"]
   C --> C5["retros: (MyRetroCardVM | PublicRetroCardVM)[]"]
 
@@ -124,70 +126,31 @@ flowchart TD
 ### A-3) API 연결 확장 맵 (현재 코드 기준)
 
 ```mermaid
-flowchart LR
-  subgraph P["Pages / Widgets"]
-    P1["pages/retro/RetroPage.tsx"]
-    P2["widgets/retro-feed/ui/RetroFeed.tsx"]
-    P3["shared/hooks/useInfiniteScrollTrigger.ts"]
-  end
+flowchart TD
+  A["RetroPage.tsx"] --> B["RetroFeed.tsx"]
+  B --> C["useRetroSection.ts"]
+  B --> D["useInfiniteScrollTrigger(loadMore)"]
 
-  subgraph F["Features"]
-    F1["features/retro/model/useRetroSection.ts"]
-  end
+  C --> E1["MY_PAGE: useMyRetrosQuery(page,size)"]
+  C --> E2["EXPLORE: usePublicRetrosQuery(isOpen=true,page,size)"]
 
-  subgraph E["Entities (Query -> Mapper -> VM)"]
-    E1["entities/retro/model/useMyRetrosQuery.ts"]
-    E2["entities/retro/model/queryKeys.ts"]
-    E3["@tanstack/react-query useQuery"]
-    E4["entities/retro/api/retro.api.ts fetchMyRetros"]
-    E5["entities/retro/model/mappers.ts toMyRetroListModel"]
-    E6["entities/retro/model/list.ts MyRetroCardVM"]
-    E7["entities/retro/model/mock.ts EXPLORE_RETRO_MOCKS"]
-  end
+  E1 --> F1["fetchMyRetros -> GET /reflections/me"]
+  E2 --> F2["fetchPublicRetros -> GET /reflections?isOpen=true"]
 
-  subgraph S["Shared / Auth / API"]
-    S1["shared/api/endpoints.ts Endpoint.RETRO.ME"]
-    S2["shared/api/apiFetch"]
-    S3["shared/auth/auth.service.ts AuthService.refreshAndRetry"]
-  end
+  F1 --> G1["toMyRetroListModel -> MyRetroCardVM[]"]
+  F2 --> G2["toPublicRetroListModel -> PublicRetroCardVM[]"]
 
-  subgraph B["Next API Proxy"]
-    B1["app/api/bff/[...path]/route.ts (legacy)"]
-    B2["app/api/_proxy/route-handler.ts"]
-    B3["app/api/bff/_lib.ts getProxyTarget('legacy' -> task target)"]
-  end
-
-  subgraph U["Backend"]
-    U1["GET /reflections/me?page&size"]
-    U2["Response DTO: MyRetroListResponseDto"]
-  end
-
-  P1 --> P2
-  P2 --> P3
-  P2 --> F1
-  F1 -->|"MY_PAGE"| E1
-  F1 -->|"EXPLORE"| E7
-  E1 --> E2
-  E1 --> E3
-  E3 --> E4
-  E4 --> S3
-  E4 --> S1
-  S3 --> S2
-  S2 -->|"default: /api/bff/reflections/me"| B1
-  B1 --> B2
-  B2 --> B3
-  B3 --> U1
-  U1 --> U2
-  U2 --> E5
-  E5 --> E6
-  E6 --> F1
-  F1 -->|"page merge + dedupe(id)"| P2
+  G1 --> H["useRetroSection에서 page 누적/중복제거(id)"]
+  G2 --> H
+  H --> B
 ```
 
 참고:
-- `MY_PAGE` 탭은 API를 사용하고, `EXPLORE` 탭은 현재 mock(`EXPLORE_RETRO_MOCKS`)을 사용한다.
-- `Endpoint.RETRO.ME`는 `NEXT_PUBLIC_API_BASE_URL` 기준으로 생성되며, 미설정 시 기본값은 `/api/bff/reflections/me`다.
-- 인증 실패(401) 시 `AuthService.refreshAndRetry`가 토큰 갱신 후 동일 요청을 1회 재시도한다.
+- `MY_PAGE`/`EXPLORE` 탭 모두 API를 사용한다.
+- 기본 프록시 경로는 `Endpoint.RETRO.BASE = /api/task/reflections`이며 실제 호출은 다음과 같다.
+  - MY_PAGE: `/api/task/reflections/me?page&size`
+  - EXPLORE: `/api/task/reflections?isOpen=true&page&size`
+- MY_PAGE는 인증 요청이며, 401 발생 시 `AuthService.refreshAndRetry`로 1회 재시도한다.
 
 ## B. 회고 생성 페이지 (`RetroWriteStackPage`)
 
@@ -277,5 +240,5 @@ flowchart TD
 
 - 조회 목록은 `features/retro/model/useRetroSection.ts`에서 탭 기준으로 분기한다.
 - `MY_PAGE`는 `useMyRetrosQuery -> fetchMyRetros -> /reflections/me` API를 사용한다.
-- `EXPLORE`는 현재 `EXPLORE_RETRO_MOCKS`를 사용한다.
-- `EXPLORE` API 연동 시 교체 대상은 `useRetroSection`의 explore 분기 데이터 소스이며, UI 계층(`RetroFeed`, `RetroListItemCard`, `RetroCardView`)은 `MyRetroCardVM | PublicRetroCardVM` 계약을 유지하면 변경을 최소화할 수 있다.
+- `EXPLORE`는 `usePublicRetrosQuery -> fetchPublicRetros -> /reflections?isOpen=true` API를 사용한다.
+- 현재 mock은 `app/(public)/retro/public/page.tsx`의 공개 페이지(ISR 샘플)에서만 남아 있다.
