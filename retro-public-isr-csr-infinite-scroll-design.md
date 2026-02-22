@@ -57,7 +57,69 @@ Public 회고 페이지에서 다음 두 요구가 동시에 필요했다.
 
 ---
 
-## 4. 설계 결정 (Decision)
+## 4. 경계 기반 이해 (핵심 설명)
+
+핵심은 페이지 루트가 서버인지 여부다.
+
+1. `app/(public)/retro/public/page.tsx`가 서버 컴포넌트이고 `revalidate=60`이 있으면 ISR 대상 유지
+2. 자식인 `RetroPublicFeed`가 `use client`여도 ISR 자체는 깨지지 않음
+3. `page.tsx`에서 초기 데이터(page=1)를 fetch해서 props로 넘기면 초기 HTML/SEO 유지
+4. 클라이언트는 hydration 후 page=2부터 무한스크롤(CSR)만 담당
+
+되는 이유는 경계(boundary)가 다르기 때문이다.
+
+- ISR은 `app` 라우트 세그먼트(`page.tsx`)의 서버 렌더/캐시 정책
+- `use client`는 해당 컴포넌트 이하를 브라우저에서 실행한다는 경계 표시
+
+즉,
+
+1. `page.tsx`(서버)에서 `revalidate=60` + data fetch로 초기 HTML 생성
+2. 결과를 클라이언트 컴포넌트(`RetroPublicFeed`)에 props 전달
+3. hydration 이후 클라이언트가 추가 동작(무한스크롤) 수행
+
+한 줄 요약:
+
+- 서버가 첫 화면을 만들고 캐시한다(ISR)
+- 클라이언트는 그 화면 위에서 이후 행동만 담당한다(CSR)
+- 둘은 충돌이 아니라 역할 분담이다.
+
+### 전체 구조 (시각화)
+
+```text
+app/(public)/retro/public/page.tsx   <- Server Component (ISR 적용)
+  |- fetch(page=1)                    <- 서버 실행
+  |- <RetroPublicFeed initialList={...} />
+        ^ "use client"                <- 브라우저 상호작용
+```
+
+### 요청 시 실제 동작
+
+```text
+[요청]
+  -> [Next 서버] page.tsx 실행
+  -> fetch(page=1)
+  -> HTML 생성 + revalidate=60 캐시
+  -> 브라우저 전달
+  -> hydration
+  -> RetroPublicFeed가 page=2부터 추가 fetch
+```
+
+---
+
+## 5. ISR이 깨지는 경우 (예외 조건)
+
+1. `page.tsx` 자체를 `use client`로 바꾸는 경우
+- 서버 렌더 경계가 사라져 ISR 대상에서 벗어남
+
+2. `dynamic = "force-dynamic"`으로 강제 dynamic 처리하는 경우
+- 매 요청 서버 실행, 캐시 기반 ISR 아님
+
+3. `fetch(..., { cache: "no-store" })` 등으로 no-store를 강제한 경우
+- 해당 데이터는 캐시를 사용하지 않음
+
+---
+
+## 6. 설계 결정 (Decision)
 
 하이브리드 구조를 채택한다.
 
@@ -65,14 +127,14 @@ Public 회고 페이지에서 다음 두 요구가 동시에 필요했다.
   - `revalidate=60`
   - `fetchPublicRetros(page=1,size=10)`
   - 초기 목록을 props로 전달
-- 클라이언트(`RetroPublicFeedClient` 예정)
+- 클라이언트(`RetroPublicFeed`)
   - `useInfiniteScrollTrigger`
   - `usePublicRetrosQuery(page=2,3...)`
   - id 기준 병합/중복 제거
 
 ---
 
-## 5. To-Be 구조
+## 7. To-Be 구조
 
 ```mermaid
 flowchart TD
@@ -90,7 +152,7 @@ flowchart TD
 
 ---
 
-## 6. 기술 근거 (Objective references)
+## 8. 기술 근거 (Objective references)
 
 - Next.js ISR:  
   https://nextjs.org/docs/app/building-your-application/data-fetching/incremental-static-regeneration
@@ -101,7 +163,7 @@ flowchart TD
 
 ---
 
-## 7. 핵심 리스크와 대응
+## 9. 핵심 리스크와 대응
 
 1. 정렬 변경 리스크
 - 위험: page 1과 page 2의 경계가 어긋나 중복/누락 발생
@@ -121,19 +183,18 @@ flowchart TD
 
 ---
 
-## 8. 구현 체크리스트
+## 10. 구현 체크리스트
 
-- [ ] `RetroPublicFeedClient` 분리 (`"use client"`)
-- [ ] `initialRetros` props 기반 초기 상태 세팅
-- [ ] `useInfiniteScrollTrigger` 연결
-- [ ] `usePublicRetrosQuery`로 2페이지부터 조회
-- [ ] id 병합(dedupe) 로직 적용
-- [ ] empty/loading/error 정책 일관화
+- [x] `RetroPublicFeed`를 클라이언트 컴포넌트로 사용 (`"use client"`)
+- [x] `initialList` props 기반 초기 상태 세팅
+- [x] `useInfiniteScrollTrigger` 연결
+- [x] `usePublicRetrosQuery`로 2페이지부터 조회
+- [x] id 병합(dedupe) 로직 적용
+- [x] empty/loading/error 정책 일관화
 
 ---
 
-## 9. 현재 상태 (As-Is)
+## 11. 현재 상태 (As-Is)
 
-- 서버: Public 페이지는 `revalidate=60` + page=1 API 조회 적용됨
-- 클라이언트: Public 페이지 무한 스크롤은 아직 미적용
-
+- 서버: `page.tsx`에서 `revalidate=60` + page=1 API 조회 적용
+- 클라이언트: `RetroPublicFeed`에서 page=2부터 무한 스크롤(CSR) 적용
