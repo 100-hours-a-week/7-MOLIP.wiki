@@ -1,6 +1,6 @@
 # PR 진행 과정 문서화 컨벤션
 
-*(PR -> Wiki 기록 규칙)*
+_(PR -> Wiki 기록 규칙)_
 
 ## 목적
 
@@ -51,6 +51,7 @@
 - [ ] 기타 (설명 필요)
 
 영향 도메인:
+
 - [ ] Planner
 - [ ] Chat
 - [ ] Retro
@@ -106,8 +107,7 @@
 - [ ] 주요 시나리오 동작 확인
 - [ ] 성능 관련 변경 시 측정 결과 확인
 
-검증 방법 요약:
--
+## 검증 방법 요약:
 
 ---
 
@@ -178,6 +178,7 @@
 
 ```md
 ## 결과 문서
+
 - 측정 & 관찰: wiki/homeplanner-measurement-spec
 - 원인 분석: wiki/homeplanner-performance-analysis
 - 개선 옵션: wiki/homeplanner-performance-improvement-options
@@ -194,9 +195,9 @@ Domain: Planner
 Page: HomePlanner
 Category: 성능 & 품질 / 최적화 & 개선
 Related Issues:
-- #161
+  -  #161
 Related PRs:
-- #172
+  -  #172
 ---
 ```
 
@@ -215,4 +216,3 @@ Related PRs:
 - **PR은 변경을 위한 단위**
 - **Wiki는 지식을 남기기 위한 단위**
 - PR은 문서 작성의 계기이며, 문서 구조를 결정하는 기준은 `도메인 + 행위`다.
-

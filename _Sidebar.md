@@ -26,6 +26,7 @@
   - HAR 수집 가이드 (작성 예정)
 
 ### 02. 기능 문서
+
 - [Auth](auth-feature-index)
 - [Planner](planner-feature-index)
 - [Chat](chat-feature-index)

@@ -21,12 +21,12 @@
 
 > 이 store가 **“무엇”에 대한 상태인가?**
 
-| 레이어 | 의미 |
-| --- | --- |
-| shared | 도메인 의미가 없는 순수 도구 |
-| entities | 특정 도메인의 상태와 규칙 |
-| features | 유스케이스 단위 상태 |
-| widgets/pages | 조합만 담당 |
+| 레이어        | 의미                         |
+| ------------- | ---------------------------- |
+| shared        | 도메인 의미가 없는 순수 도구 |
+| entities      | 특정 도메인의 상태와 규칙    |
+| features      | 유스케이스 단위 상태         |
+| widgets/pages | 조합만 담당                  |
 
 ### shared store 허용 조건
 
@@ -41,12 +41,19 @@
 
 ```ts
 // shared/store/useModalStore.ts
-{ isOpen: boolean; open(); close(); }
+{
+  isOpen: boolean;
+  open();
+  close();
+}
 ```
 
 ```ts
 // shared/store/useViewportStore.ts
-{ width: number; height: number; }
+{
+  width: number;
+  height: number;
+}
 ```
 
 ### “여러 곳에서 쓰이니까 shared”가 위험한 이유

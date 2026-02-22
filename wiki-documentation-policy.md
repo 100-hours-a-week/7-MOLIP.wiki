@@ -9,9 +9,11 @@
 ## 핵심 원칙
 
 1. 도메인은 기능 묶음이 아니라 페이지 단위다.
+
 - 예: `HomePlannerPage`, `EditorPlannerPage`, `TaskBasketPage`, `ChatRoomPage`, `RetroPage`
 
 2. 성능/품질 문서는 도메인 폴더가 아니라 행위 기준으로 분류한다.
+
 - `Measurement & Observability`
 - `Analysis & Root Cause`
 - `Optimization & Improvement`
@@ -25,20 +27,25 @@
 
 ```md
 ### Wiki Index
+
 - [Home](Home)
 
 ### 00. 프로젝트 개요
+
 - [서비스 정의](service-overview)
 - [기술 스택](tech-stack)
 
 ### 01. 아키텍처 및 규칙
+
 - [FSD 경계 규칙](fsd-boundary-policy)
 - [스토어 위치 정책](store-placement-policy)
 
 ### 01-1. 공통 가이드 & 도구
+
 - [성능/품질 도구 가이드](performance-tooling-guide)
 
 ### 02. 기능 문서 (페이지 단위 도메인)
+
 - HomePlannerPage
   - [개요](homeplanner-overview)
   - [기능/상태 규격](homeplanner-spec)
@@ -56,28 +63,35 @@
   - [기능/상태 규격](retropage-spec)
 
 ### 03. 성능 & 품질
+
 #### 03-1. Measurement & Observability
+
 - [HomePlanner 측정 기준](homeplanner-measurement-spec)
   - [HomePlanner 측정 결과 로그](homeplanner-results-log)
 - [EditorPlanner 측정 기준](editorplanner-measurement-spec)
 
 #### 03-2. Analysis & Root Cause
+
 - [HomePlanner 원인 분석](homeplanner-analysis)
   - [HomePlanner 구조/의존성 맵](homeplanner-map)
 
 #### 03-3. Optimization & Improvement
+
 - [HomePlanner 개선 옵션](homeplanner-improvement-options)
 - [HomePlanner 최적화 결과](homeplanner-optimization)
 
 #### 03-4. Troubleshooting & Automation
+
 - [HomePlanner 트러블슈팅](homeplanner-troubleshooting)
   - [HomePlanner 자동화 트러블슈팅](homeplanner-perf-automation-troubleshooting)
 
 ### 04. 회고 & 프로세스
+
 - [리팩토링 회고](refactor-retrospective)
 - [문서 재구성 로그](doc-reorganization-log)
 
 ### 99. Archive
+
 - [Archive Index](archive-index)
 ```
 
@@ -86,19 +100,19 @@
 - 성능/품질 문서는 prefix로 페이지 도메인을 구분한다.
 - 예: `homeplanner-*`, `editorplanner-*`, `taskbasket-*`, `chatroom-*`, `retropage-*`
 
-| suffix | 책임 | 포함 금지 항목 |
-| --- | --- | --- |
-| `*-overview.md` | 페이지/도메인 개요 | 원인 분석, 성능 수치 결과 |
-| `*-spec.md` | 고정 기준/규격/계약 | 실행 결과, 누적 로그 |
-| `*-analysis.md` | 원인 분석 | 적용 결과, PR 결과 보고 |
-| `*-improvement-options.md` | 개선안 후보/트레이드오프 | 실제 적용 결과 |
-| `*-optimization.md` | 실제 적용 변경 + 전/후 결과 | 옵션 비교만 있는 문서 |
-| `*-results-log.md` | 회차별 결과 누적 로그 | 원인 해석, 결론 |
-| `*-troubleshooting.md` | 단일 이슈 해결 기록 | 전사 전략/정책 |
-| `*-adr.md` | 아키텍처 의사결정 기록 | 실행 결과/성능 수치 보고 |
-| `*-policy.md` | 공통 정책/규칙 문서 | 특정 PR 결과 |
-| `*-map.md` | 구조/의존성/레이어 다이어그램 | 회고, 수치 해석 |
-| `*-guide.md` | 도구/운영/읽는 법 가이드 | 정책 확정, 결과 결론 |
+| suffix                     | 책임                          | 포함 금지 항목            |
+| -------------------------- | ----------------------------- | ------------------------- |
+| `*-overview.md`            | 페이지/도메인 개요            | 원인 분석, 성능 수치 결과 |
+| `*-spec.md`                | 고정 기준/규격/계약           | 실행 결과, 누적 로그      |
+| `*-analysis.md`            | 원인 분석                     | 적용 결과, PR 결과 보고   |
+| `*-improvement-options.md` | 개선안 후보/트레이드오프      | 실제 적용 결과            |
+| `*-optimization.md`        | 실제 적용 변경 + 전/후 결과   | 옵션 비교만 있는 문서     |
+| `*-results-log.md`         | 회차별 결과 누적 로그         | 원인 해석, 결론           |
+| `*-troubleshooting.md`     | 단일 이슈 해결 기록           | 전사 전략/정책            |
+| `*-adr.md`                 | 아키텍처 의사결정 기록        | 실행 결과/성능 수치 보고  |
+| `*-policy.md`              | 공통 정책/규칙 문서           | 특정 PR 결과              |
+| `*-map.md`                 | 구조/의존성/레이어 다이어그램 | 회고, 수치 해석           |
+| `*-guide.md`               | 도구/운영/읽는 법 가이드      | 정책 확정, 결과 결론      |
 
 ## 분리/개명 규칙
 
@@ -133,8 +147,10 @@
 
 1. `docs/wiki` 문서 수정/추가
 2. 인덱스/매핑 문서 갱신
+
 - `docs/wiki/README.md`
 - `docs/wiki/homeplanner-issue-document-map.md`
+
 3. dry-run 확인
 
 ```bash

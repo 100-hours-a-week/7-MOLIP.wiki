@@ -1,6 +1,6 @@
 # 이슈 진행 과정 문서화 컨벤션
 
-*(Issue -> Wiki 기록 규칙)*
+_(Issue -> Wiki 기록 규칙)_
 
 ## 목적
 
@@ -60,6 +60,7 @@
 
 ```md
 ## 문서화 계획
+
 - [ ] Planner / 측정 & 관찰 문서 갱신
 - [ ] Planner / 원인 분석 문서 추가
 - [ ] Planner / 최적화 결과 문서 추가
@@ -90,6 +91,7 @@
 
 ```md
 ## 관련 이슈
+
 - #161
 ```
 
@@ -118,6 +120,7 @@
 
 ```md
 ## 분석 배경
+
 - 본 분석은 #161 이슈 대응 과정에서 수행되었다.
 ```
 
@@ -165,9 +168,11 @@
 
 ```md
 ## 관련 PR
+
 - #172
 
 ## 관련 이슈
+
 - #161
 ```
 
@@ -204,6 +209,7 @@ Issue를 종료하기 전, 아래 조건을 만족해야 한다.
 
 ```md
 ## 결과 문서
+
 - 측정 & 관찰: wiki/Planner-측정-관찰
 - 원인 분석: wiki/homeplanner-performance-analysis
 - 개선 옵션: wiki/homeplanner-improvement-options
@@ -220,9 +226,9 @@ Domain: Planner
 Page: HomePlanner
 Category: 성능 & 품질 / 원인 분석
 Related Issues:
-- #161
+  -  #161
 Related PRs:
-- #172
+  -  #172
 ---
 ```
 

@@ -15,6 +15,7 @@
   - App bootstrap 기반 세션 복원
 
 관련 문서
+
 - 도메인 개요 상세: [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
 
 ---
@@ -62,6 +63,7 @@
 
 ### 4.4 Auth/BFF 상세 설계·운영 문서
 
+- [Auth/BFF 완전 쉽게 이해하기 (task/chat 분리)](auth-bff-easy-guide)
 - [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
 - [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
 - [Auth 리다이렉트/재발급 제어 정책](auth-redirect-control-policy)
@@ -95,6 +97,7 @@
 - 리다이렉트/재시도 제어 기준: [Auth 리다이렉트/재발급 제어 정책](auth-redirect-control-policy)
 
 운영 원칙:
+
 - 트러블슈팅 상세는 개별 문서에 작성하고, 허브에는 링크와 요약만 유지한다.
 - 증상/원인/재현/조치가 분리된 문서만 여기에 추가한다.
 

@@ -15,6 +15,7 @@
 - 공통으로 사용되는 상태/흐름 관리 원칙
 
 관련 문서
+
 - 도메인 개요 상세: `[domain]-overview.md`
 
 ---
@@ -47,6 +48,7 @@
 ## 4. 페이지별 기능 문서 (HOW)
 
 ### 4.1 [PageA]
+
 - 페이지 개요: `[domain]-pages-[pageA]-overview.md`
 - 기능/상태 규격: `[domain]-pages-[pageA]-spec.md`
 - 변경 이력:
@@ -54,10 +56,12 @@
   - `[domain]-[pageA]-optimization.md`
 
 ### 4.2 [PageB]
+
 - 페이지 개요: `[domain]-pages-[pageB]-overview.md`
 - 기능/상태 규격: `[domain]-pages-[pageB]-spec.md`
 
 ### 4.3 [PageC]
+
 - 페이지 개요: `[domain]-pages-[pageC]-overview.md`
 - 기능/상태 규격: `[domain]-pages-[pageC]-spec.md`
 
@@ -72,6 +76,7 @@
 - 운영 대응 가이드: `[domain]-rollout-troubleshooting.md`
 
 운영 원칙:
+
 - 허브에는 링크와 한 줄 요약만 두고, 상세 분석/로그는 개별 트러블슈팅 문서에 작성한다.
 - 증상/원인/재현/조치가 구분된 문서만 트러블슈팅 섹션에 연결한다.
 

@@ -17,15 +17,19 @@ HomePlanner 성능 개선을 진행하면서 before/after를 수동으로 측정
 수동 측정 방식의 핵심 문제는 아래 4가지였다.
 
 1. 시나리오 편차
+
 - 날짜 클릭 순서, 클릭 간격, 주 이동 횟수가 매번 달라짐
 
 2. 계측 누락
+
 - Profiler JSON만 저장하거나 HAR만 저장하는 경우가 발생
 
 3. 비교 불가능성
+
 - 같은 PR인데도 서로 다른 시나리오/환경으로 측정되어 before/after 비교가 왜곡됨
 
 4. 재실행 비용
+
 - 동일 절차를 반복 수행하는 데 시간이 많이 들고 실수 가능성이 높음
 
 ## 목표
@@ -97,26 +101,33 @@ pnpm test:e2e tests/e2e/perf-homeplanner.spec.ts
 아래 3종을 한 세트로 사용한다.
 
 1. HAR
+
 - `tmp/planner/network-<timestamp>-<label>-r<run>.har`
 
 2. React Profiler JSON
+
 - `tmp/planner/profiling-data.<timestamp>-<label>-r<run>.json`
 
 3. 실행 매니페스트
+
 - `tmp/planner/profile-manifest-<timestamp>-<label>.json`
 
 ## 개선 효과
 
 1. 재현성 확보
+
 - 측정자에 관계없이 같은 시나리오를 반복 실행 가능
 
 2. 해석 정확도 향상
+
 - 동일 run 기준으로 렌더(commit)와 네트워크를 교차 검증 가능
 
 3. PR 비교 품질 향상
+
 - before/after에 대해 `commit_count`, `p95/max`, 중복 요청 수를 같은 조건으로 비교 가능
 
 4. 운영 비용 절감
+
 - 수동 측정 대비 누락/실수 감소, 재측정 속도 개선
 
 ## 운영 규칙

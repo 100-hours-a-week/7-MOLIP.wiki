@@ -1,6 +1,6 @@
 # 성능 최적화 표준 진행 프로세스
 
-*(Performance Optimization Playbook)*
+_(Performance Optimization Playbook)_
 
 ## 목적
 
@@ -39,7 +39,7 @@
 
 ---
 
-## 실행 체크 10단계 
+## 실행 체크 10단계
 
 1. 이슈에 도메인/페이지/가설 1개를 고정한다.
 2. 측정 기준(`*-measurement-spec.md`)을 먼저 작성한다.
@@ -77,6 +77,7 @@
 
 ```md
 Scope:
+
 - Domain: Planner
 - Page: HomePlanner
 - Type: 구조 리팩토링 + 성능 최적화
@@ -104,10 +105,12 @@ Scope:
 
 ```md
 ## 시나리오
+
 - 홈 페이지 최초 진입
 - DayPlan 카드 50개 렌더
 
 ## 측정 구간
+
 - T0: route transition start
 - T1: 마지막 카드 paint 완료
 ```
@@ -159,6 +162,7 @@ Scope:
 
 ```md
 ## Before
+
 - 평균: 420ms
 - p95: 610ms
 - max: 780ms
@@ -256,6 +260,7 @@ PR-2: 메모이제이션 적용
 
 ```md
 ## After (PR-2 적용 후)
+
 - 평균: 260ms
 - p95: 340ms
 ```
@@ -271,6 +276,7 @@ PR-2: 메모이제이션 적용
 
 ```md
 ## 결과 문서
+
 - 측정 & 관찰: wiki/Planner-측정-관찰
 - 원인 분석: wiki/planner-performance-analysis
 - 개선 옵션: wiki/planner-improvement-options

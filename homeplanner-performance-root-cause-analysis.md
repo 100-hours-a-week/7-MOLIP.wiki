@@ -6,7 +6,6 @@
 - Primary: [#170 HomePlanner API 정리 및 위젯화 준비](https://github.com/100-hours-a-week/7-team-temporary-fe/issues/170)
 - Related: [#191 성능 지표 측정(전/후)](https://github.com/100-hours-a-week/7-team-temporary-fe/issues/191)
 
-
 ## 문서 목적
 
 - 성능 저하를 커밋/렌더/네트워크 관점에서 분리해 원인을 설명한다.

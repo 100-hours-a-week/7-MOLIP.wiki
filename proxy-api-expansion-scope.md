@@ -1,14 +1,17 @@
 # Proxy 후속 확장 범위 (API 목록)
 
 ---
+
 Domain: Auth
 Page: Proxy
 Category: 아키텍처 및 규칙 / 확장 계획
 Related Issues:
+
 - #200
 - #199
-Related PRs:
+  Related PRs:
 - (작성 예정)
+
 ---
 
 ## 1. 목적
@@ -28,15 +31,15 @@ Related PRs:
 
 ## 3. 후속 확장 대상 API 목록
 
-| 우선순위 | 도메인 | API 그룹 | 대표 경로 | 목표 |
-|---|---|---|---|---|
-| P1 | User | 사용자 정보/프로필 | `/users`, `/users/image`, `/users/nickname`, `/users/password` | 사용자 계정 플로우 안정화 |
-| P1 | Terms | 약관 조회/동의 | `/terms`, `/terms-sign`, `/terms-sign/{id}` | 회원가입/온보딩 경로 정합성 확보 |
-| P1 | Notifications | 알림 | `/notifications`, `/fcm-tokens` | 로그인 이후 핵심 사용자 플로우 안정화 |
-| P2 | Planner | Day Plan | `/day-plan/**` | 대용량 호출 구간의 프록시 성능 확인 |
-| P2 | Planner | Schedule | `/schedule/**` | 수정/이동/자식 일정 흐름 회귀 방지 |
-| P3 | Issue | 이슈 등록 | `/issue` | 운영성 기능 전환 마무리 |
-| P3 | Images | 이미지 처리 | `/images`, `/images/{imageKey}` | presigned URL/조회 경로 점검 |
+| 우선순위 | 도메인        | API 그룹           | 대표 경로                                                      | 목표                                  |
+| -------- | ------------- | ------------------ | -------------------------------------------------------------- | ------------------------------------- |
+| P1       | User          | 사용자 정보/프로필 | `/users`, `/users/image`, `/users/nickname`, `/users/password` | 사용자 계정 플로우 안정화             |
+| P1       | Terms         | 약관 조회/동의     | `/terms`, `/terms-sign`, `/terms-sign/{id}`                    | 회원가입/온보딩 경로 정합성 확보      |
+| P1       | Notifications | 알림               | `/notifications`, `/fcm-tokens`                                | 로그인 이후 핵심 사용자 플로우 안정화 |
+| P2       | Planner       | Day Plan           | `/day-plan/**`                                                 | 대용량 호출 구간의 프록시 성능 확인   |
+| P2       | Planner       | Schedule           | `/schedule/**`                                                 | 수정/이동/자식 일정 흐름 회귀 방지    |
+| P3       | Issue         | 이슈 등록          | `/issue`                                                       | 운영성 기능 전환 마무리               |
+| P3       | Images        | 이미지 처리        | `/images`, `/images/{imageKey}`                                | presigned URL/조회 경로 점검          |
 
 ## 4. 웨이브별 전환 계획
 

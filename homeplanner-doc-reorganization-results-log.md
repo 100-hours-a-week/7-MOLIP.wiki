@@ -23,6 +23,7 @@
   - 아래 섹션을 신규 문서로 분리
 
 분리된 신규 문서:
+
 - `homeplanner-performance-analysis.md`
   - `현재 상황 요약`
   - `문제 분석`

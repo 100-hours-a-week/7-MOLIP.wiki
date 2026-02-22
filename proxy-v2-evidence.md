@@ -1,17 +1,20 @@
 # Proxy V2 대체 증빙 리포트
 
 ---
+
 Domain: Auth
 Page: Proxy
 Category: 아키텍처 및 규칙 / 증빙
 Related Issues:
+
 - #199
 - #200
 - #201
 - #202
 - #203
-Related PRs:
+  Related PRs:
 - (작성 예정)
+
 ---
 
 ## 1. 목적
@@ -28,20 +31,20 @@ Related PRs:
 
 ## 3. 구현 근거 (코드 증빙)
 
-| 항목 | 근거 파일 |
-|---|---|
-| 업스트림 URL 조합 (`API_PROXY_TARGET`) | `app/api/bff/_lib.ts:40` |
-| 요청 헤더 allowlist 전달 | `app/api/bff/_lib.ts:3` |
-| 응답 hop-by-hop 제거 + `Set-Cookie` 보존 | `app/api/bff/_lib.ts:75` |
-| 공통 프록시 라우트 핸들러 | `app/api/bff/[...path]/route.ts:18` |
-| 프록시 실패 시 502 fallback | `app/api/bff/[...path]/route.ts:42` |
-| FE API 기본 경로를 `/api/bff`로 고정 | `src/shared/api/endpoints.ts:1` |
-| refresh 요청 시 쿠키 포함 (`credentials: include`) | `src/shared/auth/auth.service.ts:19` |
-| 401 처리 책임을 `AuthService`로 집중 | `src/shared/auth/auth.service.ts:44` |
-| `apiFetch`에서 하드 리다이렉트 제거 | `src/shared/api/apiFetch.ts:79` |
-| 미들웨어 보호 경로 1차 차단(쿠키 기준) | `middleware.ts:5` |
-| 앱 시작 시 refresh 1회 부트스트랩 | `app/providers.tsx:50` |
-| 클라이언트 라우트 가드 단일화 | `src/features/auth/guard/ui/AuthRouteWatcher.tsx:16` |
+| 항목                                               | 근거 파일                                            |
+| -------------------------------------------------- | ---------------------------------------------------- |
+| 업스트림 URL 조합 (`API_PROXY_TARGET`)             | `app/api/bff/_lib.ts:40`                             |
+| 요청 헤더 allowlist 전달                           | `app/api/bff/_lib.ts:3`                              |
+| 응답 hop-by-hop 제거 + `Set-Cookie` 보존           | `app/api/bff/_lib.ts:75`                             |
+| 공통 프록시 라우트 핸들러                          | `app/api/bff/[...path]/route.ts:18`                  |
+| 프록시 실패 시 502 fallback                        | `app/api/bff/[...path]/route.ts:42`                  |
+| FE API 기본 경로를 `/api/bff`로 고정               | `src/shared/api/endpoints.ts:1`                      |
+| refresh 요청 시 쿠키 포함 (`credentials: include`) | `src/shared/auth/auth.service.ts:19`                 |
+| 401 처리 책임을 `AuthService`로 집중               | `src/shared/auth/auth.service.ts:44`                 |
+| `apiFetch`에서 하드 리다이렉트 제거                | `src/shared/api/apiFetch.ts:79`                      |
+| 미들웨어 보호 경로 1차 차단(쿠키 기준)             | `middleware.ts:5`                                    |
+| 앱 시작 시 refresh 1회 부트스트랩                  | `app/providers.tsx:50`                               |
+| 클라이언트 라우트 가드 단일화                      | `src/features/auth/guard/ui/AuthRouteWatcher.tsx:16` |
 
 ## 4. 수동 검증 로그 (대체 검증)
 
@@ -50,11 +53,13 @@ Related PRs:
 ### 4.1 프록시 경유 refresh 호출 응답 확인
 
 - 실행 명령:
+
 ```bash
 curl -i -X PUT http://localhost:3000/api/bff/token \
   -H 'Content-Type: application/json' \
   -H 'Cookie: refreshToken=<redacted>'
 ```
+
 - 관찰 결과:
   - HTTP 401 응답 수신
   - 본문: `{"status":"UNAUTHORIZED","message":"유효하지 않은 토큰입니다.","data":null}`
@@ -63,11 +68,13 @@ curl -i -X PUT http://localhost:3000/api/bff/token \
 ### 4.2 업스트림 직접 호출 비교
 
 - 실행 명령:
+
 ```bash
 curl -i -X PUT https://stg.molip.today/api/token \
   -H 'Content-Type: application/json' \
   -H 'Cookie: refreshToken=<redacted>'
 ```
+
 - 관찰 결과:
   - 동일한 401 응답과 메시지 반환
   - 결론: BFF 계층과 무관하게 업스트림에서 토큰을 invalid 처리

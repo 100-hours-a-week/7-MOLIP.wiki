@@ -1,6 +1,6 @@
 # 성능 작업 종료 체크리스트
 
-*(Performance Work Completion Checklist)*
+_(Performance Work Completion Checklist)_
 
 ## 사용 목적
 
@@ -23,10 +23,10 @@
 
 - [ ] 테스트 실행 시 메트릭이 자동 수집된다.
 - [ ] 수집 대상이 명확하다.
-
   - [ ] JSON
   - [ ] HAR
   - [ ] Profiler trace
+
 - [ ] 수동 캡처가 아닌 자동 수집이다.
 
 ---
@@ -96,7 +96,6 @@
 
 - [ ] 각 PR이 하나의 원인 가설만 다룬다.
 - [ ] PR 설명에 다음이 포함되어 있다.
-
   - [ ] 대응 원인
   - [ ] 기대 효과
   - [ ] 관련 Wiki 링크
