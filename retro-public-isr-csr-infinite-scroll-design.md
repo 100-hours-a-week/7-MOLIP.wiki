@@ -109,12 +109,15 @@ app/(public)/retro/public/page.tsx   <- Server Component (ISR 적용)
 ## 5. ISR이 깨지는 경우 (예외 조건)
 
 1. `page.tsx` 자체를 `use client`로 바꾸는 경우
+
 - 서버 렌더 경계가 사라져 ISR 대상에서 벗어남
 
 2. `dynamic = "force-dynamic"`으로 강제 dynamic 처리하는 경우
+
 - 매 요청 서버 실행, 캐시 기반 ISR 아님
 
 3. `fetch(..., { cache: "no-store" })` 등으로 no-store를 강제한 경우
+
 - 해당 데이터는 캐시를 사용하지 않음
 
 ---
@@ -166,35 +169,99 @@ flowchart TD
 ## 9. 핵심 리스크와 대응
 
 1. 정렬 변경 리스크
+
 - 위험: page 1과 page 2의 경계가 어긋나 중복/누락 발생
 - 대응: 백엔드 정렬 기준 고정 + 클라이언트 id dedupe
 
 2. revalidate 타이밍 차 리스크
+
 - 위험: ISR로 받은 page 1 시점과 CSR page 2 시점이 달라 데이터 불일치 가능
 - 대응: 화면 정책상 허용 가능한 eventual consistency로 정의, 병합 시 id 기준 안정화
 
 3. 중복 데이터 리스크
+
 - 위험: 페이지 경계 중복 아이템
 - 대응: 병합 시 `Map(id)` 기준으로 중복 제거
 
 4. hydration mismatch 우려
+
 - 위험: 서버 렌더와 클라이언트 초기 상태 불일치
 - 대응: 초기 렌더는 서버 props만 사용, 추가 fetch는 hydration 이후 시작
 
 ---
 
-## 10. 구현 체크리스트
-
-- [x] `RetroPublicFeed`를 클라이언트 컴포넌트로 사용 (`"use client"`)
-- [x] `initialList` props 기반 초기 상태 세팅
-- [x] `useInfiniteScrollTrigger` 연결
-- [x] `usePublicRetrosQuery`로 2페이지부터 조회
-- [x] id 병합(dedupe) 로직 적용
-- [x] empty/loading/error 정책 일관화
-
----
-
-## 11. 현재 상태 (As-Is)
+## 10. 현재 상태 (As-Is)
 
 - 서버: `page.tsx`에서 `revalidate=60` + page=1 API 조회 적용
 - 클라이언트: `RetroPublicFeed`에서 page=2부터 무한 스크롤(CSR) 적용
+
+---
+
+## 11. 추가 트러블슈팅: "ISR이 기록되지 않음"으로 보이는 현상
+
+### 증상
+
+- 새 회고를 작성해도 Public 페이지에서 즉시 반영되지 않고, 브라우저 새로고침 후에만 보이는 것처럼 보였다.
+- 팀에서는 "ISR이 안 되는 것 같다"는 판단이 나왔다.
+
+### 당시 구조
+
+- 서버(`page.tsx`): `revalidate = 60`, `fetchPublicRetros(page=1)`로 초기 목록 전달
+- 클라이언트(`RetroPublicFeed`): 무한 스크롤 쿼리 `enabled: currentPage > initialList.page`
+
+핵심:
+
+- `initialList.page`가 1이면, 클라이언트에서 1페이지를 다시 요청하지 않는다.
+- 결국 클라이언트는 2페이지 이상만 불러오고, 1페이지 최신화 경로가 없다.
+
+### 원인 정리
+
+1. ISR은 초기 HTML/서버 캐시 정책이며, 60초 캐시가 남아 있을 수 있다.
+2. 클라이언트는 1페이지 재조회가 비활성화되어 있었다.
+3. 그래서 사용자 체감상 "ISR이 안 된다"가 아니라 "1페이지 CSR 갱신 경로가 없다"가 정확한 원인이다.
+
+### 해결 방향
+
+페이지 1과 무한스크롤 페이지를 쿼리 레벨에서 분리한다.
+
+- `page1Query`
+  - 항상 활성화
+  - 탭 복귀 시 `refetchOnWindowFocus`로 최신화
+  - 초기 렌더는 ISR 전달 데이터(`initialList.content`) 사용
+- `paginationQuery`
+  - `currentPage > 1`에서만 활성화
+  - 무한 스크롤 전용
+
+병합:
+
+- `retros = mergeRetros(page1Content, extraRetros)`
+- id 기준 dedupe로 중복 제거
+
+### 오해 정리: refetchOnWindowFocus는 SSR이 아니다
+
+- `refetchOnWindowFocus`는 **클라이언트 갱신(CSR)** 이다.
+- SSR/ISR은 **서버 HTML 생성/캐시** 정책이다.
+- 둘 다 "최신 데이터 체감"에 기여하지만, 실행 위치와 책임이 다르다.
+
+### 2단계로 이해하기
+
+1. `revalidate=60`은 "서버 캐시의 만료 기준"만 정한다.
+2. 만료 이후 최신 데이터를 실제로 반영하려면 재요청이 발생해야 한다.
+
+즉, `revalidate`만으로는 클라이언트 화면이 즉시 바뀌지 않는다.
+
+- 서버 재요청(새 진입/새로고침) 또는
+- 클라이언트 refetch(`refetchOnWindowFocus` 등)
+
+중 하나가 있어야 최신 데이터가 다시 들어온다.
+
+정리:
+
+- ISR: SEO + 빠른 초기 렌더
+- CSR refetch: 사용자 상호작용 시점 최신화
+
+### 최종 판단
+
+- 현재 Public 페이지는 ISR + CSR 하이브리드가 맞다.
+- "항상 서버 기준 최신"이 목적이면 SSR(`dynamic`)로 전환 검토
+- "초기 성능 + 탭 복귀 최신화"가 목적이면 현재 하이브리드 구조가 합리적이다.

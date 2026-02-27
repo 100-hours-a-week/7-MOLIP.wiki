@@ -48,6 +48,7 @@
 - 변경/운영 이슈:
   - [AppShell 구조도 및 마운트 정책 (현재 코드 기준)](app-shell-architecture-map)
   - [AppShell 비활성 탭 선요청 트러블슈팅](app-shell-inactive-tab-network-calls-troubleshooting)
+  - [FriendList 무한 스크롤 재트리거 트러블슈팅](friend-list-infinite-scroll-retrigger-troubleshooting)
 
 ---
 
