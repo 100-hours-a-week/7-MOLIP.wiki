@@ -51,6 +51,7 @@
 - 변경 이력 문서: (작성 예정)
 - 트러블슈팅:
   - [좋아요/공개 토글 후 S3 이미지 재조회 트러블슈팅](retro-like-visibility-image-refetch-troubleshooting)
+  - [Next.js 서버 컴포넌트 상대경로 fetch 실패 트러블슈팅](retro-server-component-relative-fetch-troubleshooting)
 
 ---
 
