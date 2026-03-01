@@ -21,6 +21,7 @@
 
 - Chat 도메인 구조 기준: (작성 예정)
 - WebSocket 연결 전략 설계 검토: [chat-websocket-connection-strategy-design](chat-websocket-connection-strategy-design)
+- 소켓 연결 구조 맵: [chat-socket-connection-structure-map](chat-socket-connection-structure-map)
 - 실시간 이벤트 전달 아키텍처 트레이드오프: [chat-realtime-event-delivery-architecture-tradeoff](chat-realtime-event-delivery-architecture-tradeoff)
 - 의존성/레이어 구조 맵: (작성 예정)
 - 도메인 타입 및 계약 정의: (작성 예정)
@@ -29,7 +30,7 @@
 
 ## 3. 현재 구조 상태 (Architecture Snapshot)
 
-- Chat 전체 구조 맵: (작성 예정)
+- Chat 전체 구조 맵: [chat-socket-connection-structure-map](chat-socket-connection-structure-map)
 - 도메인 타입/계약 정의: (작성 예정)
 - 페이지별 구조 스냅샷:
   - ChatRoom 구조 스냅샷: (작성 예정)
@@ -43,6 +44,7 @@
 - 페이지 개요: (작성 예정)
 - 기능/상태 규격: (작성 예정)
 - 설계 문서: [chat-websocket-connection-strategy-design](chat-websocket-connection-strategy-design)
+- 구조 맵 문서: [chat-socket-connection-structure-map](chat-socket-connection-structure-map)
 - 설계 문서: [chat-realtime-event-delivery-architecture-tradeoff](chat-realtime-event-delivery-architecture-tradeoff)
 - 변경 이력 문서: (작성 예정)
 
