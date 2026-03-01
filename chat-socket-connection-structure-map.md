@@ -19,44 +19,49 @@
 ## 3. 연결 구조 맵
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Login 성공<br/>useAuthStore.accessToken 설정] --> B[Providers]
   B -->|accessToken 존재| C[chatStompSession.start]
   B -->|accessToken 없음| D[chatStompSession.stop]
 
-  C --> E[STOMP Client 생성]
-  E --> F[CONNECT Handshake]
-  F -->|headers.accessToken = Bearer ...| G[STOMP Broker]
-  F -->|headers.deviceId = uuid| G
-
-  G --> H[onConnect]
+  C --> E[WebSocket 연결 시도<br/>wss://.../api/chat/ws]
+  E --> F[STOMP CONNECT 프레임]
+  F -->|connectHeaders.accessToken| G[Chat STOMP Server]
+  F -->|connectHeaders.deviceId| G
+  G --> H[CONNECTED 수신 후]
   H --> I[SUBSCRIBE /user/queue/socket.connected]
-  H --> J[PUBLISH /pub/socket.connect]
+  H --> J[SEND /pub/socket.connect]
   J --> K[body: accessToken + deviceId]
+  K --> L[socket.connected 응답 코드]
+  L -->|CONNECT_TOKEN_EXPIRED| M[AuthService.refresh 후 재연결]
+  L -->|CONNECT_UNAUTHORIZED/INVALID_PAYLOAD| N[stop]
+  Z[브라우저 WebSocket 핸드셰이크는<br/>커스텀 HTTP 인증 헤더 직접 주입 불가] -.-> E
 ```
 
 ---
 
-## 4. 인증 요청/응답 시퀀스
+## 4. 인증 구조 시퀀스 (핸드셰이크 vs STOMP)
 
 ```mermaid
 sequenceDiagram
   participant P as Providers
   participant S as chatStompSession
-  participant B as STOMP Broker
-  participant A as AuthService
+  participant B as Chat STOMP Server
+  participant A as AuthService(Task Token API)
 
   P->>S: start(accessToken)
-  S->>B: STOMP CONNECT<br/>headers(accessToken, deviceId)
+  S->>B: WebSocket Upgrade (wss://.../api/chat/ws)
+  Note over S,B: 브라우저는 WebSocket HTTP 커스텀 인증 헤더 직접 주입 불가
+  S->>B: STOMP CONNECT\nconnectHeaders(accessToken, deviceId)
   B-->>S: CONNECTED
   S->>B: SUBSCRIBE /user/queue/socket.connected
-  S->>B: SEND /pub/socket.connect<br/>{accessToken, deviceId}
+  S->>B: SEND /pub/socket.connect\n{accessToken, deviceId}
   B-->>S: socket.connected (성공 또는 코드)
 
   alt CONNECT_TOKEN_EXPIRED
     S->>A: refresh()
     A-->>S: new accessToken
-    S->>B: reconnect
+    S->>B: reconnect with new token
   else CONNECT_UNAUTHORIZED / CONNECT_INVALID_PAYLOAD
     S->>S: stop()
   end
@@ -69,7 +74,7 @@ sequenceDiagram
 ## 5. 에러 코드 처리 정책
 
 - `CONNECT_TOKEN_EXPIRED`
-  - `AuthService.refresh()` 호출
+  - `AuthService.refresh()` 호출 (`Endpoint.TOKEN.REFRESH`)
   - 재발급 성공 시 reconnect 재시도
 - `CONNECT_UNAUTHORIZED`
   - 세션 종료(`stop`)
@@ -92,3 +97,10 @@ sequenceDiagram
 - 로그인 직후 콘솔에서 `[chat-socket] socket.connect published` 로그 확인
 - `socket.connected` 수신 payload의 코드 여부 확인
 - 토큰 만료 상황에서 refresh 후 재연결 로그 확인
+- `NEXT_PUBLIC_CHAT_STOMP_BROKER_URL`이 `ws://` 또는 `wss://` 형식인지 확인
+
+---
+
+## 8. 관련 트러블슈팅
+
+- [chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting](chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting)
