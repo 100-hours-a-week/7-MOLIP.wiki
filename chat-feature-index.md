@@ -21,6 +21,7 @@
 
 - Chat 도메인 구조 기준: (작성 예정)
 - WebSocket 연결 전략 설계 검토: [chat-websocket-connection-strategy-design](chat-websocket-connection-strategy-design)
+- HTTP 프록시 vs WebSocket base URL 트러블슈팅: [chat-websocket-base-url-vs-http-proxy-troubleshooting](chat-websocket-base-url-vs-http-proxy-troubleshooting)
 - 소켓 연결 구조 맵: [chat-socket-connection-structure-map](chat-socket-connection-structure-map)
 - 실시간 이벤트 전달 아키텍처 트레이드오프: [chat-realtime-event-delivery-architecture-tradeoff](chat-realtime-event-delivery-architecture-tradeoff)
 - 의존성/레이어 구조 맵: (작성 예정)
@@ -46,6 +47,7 @@
 - 설계 문서: [chat-websocket-connection-strategy-design](chat-websocket-connection-strategy-design)
 - 구조 맵 문서: [chat-socket-connection-structure-map](chat-socket-connection-structure-map)
 - 설계 문서: [chat-realtime-event-delivery-architecture-tradeoff](chat-realtime-event-delivery-architecture-tradeoff)
+- 트러블슈팅: [chat-websocket-base-url-vs-http-proxy-troubleshooting](chat-websocket-base-url-vs-http-proxy-troubleshooting)
 - 변경 이력 문서: (작성 예정)
 
 ---
