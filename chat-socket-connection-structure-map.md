@@ -103,4 +103,4 @@ sequenceDiagram
 
 ## 8. 관련 트러블슈팅
 
-- [chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting](chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting)
+- [Chat WebSocket Handshake vs STOMP CONNECT 인증 트러블슈팅](chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting)

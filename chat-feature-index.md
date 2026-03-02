@@ -20,11 +20,11 @@
 ## 2. 구조 기준 및 설계 원칙 (WHY / RULE)
 
 - Chat 도메인 구조 기준: (작성 예정)
-- WebSocket 연결 전략 설계 검토: [chat-websocket-connection-strategy-design](chat-websocket-connection-strategy-design)
-- HTTP 프록시 vs WebSocket base URL 트러블슈팅: [chat-websocket-base-url-vs-http-proxy-troubleshooting](chat-websocket-base-url-vs-http-proxy-troubleshooting)
-- Handshake vs STOMP CONNECT 인증 트러블슈팅: [chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting](chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting)
-- 소켓 연결 구조 맵: [chat-socket-connection-structure-map](chat-socket-connection-structure-map)
-- 실시간 이벤트 전달 아키텍처 트레이드오프: [chat-realtime-event-delivery-architecture-tradeoff](chat-realtime-event-delivery-architecture-tradeoff)
+- WebSocket 연결 전략 설계 검토: [WebSocket 연결 전략 검토](chat-websocket-connection-strategy-design)
+- HTTP 프록시 vs WebSocket base URL 트러블슈팅: [Chat WebSocket base URL vs HTTP 프록시 트러블슈팅](chat-websocket-base-url-vs-http-proxy-troubleshooting)
+- Handshake vs STOMP CONNECT 인증 트러블슈팅: [Chat WebSocket Handshake vs STOMP CONNECT 인증 트러블슈팅](chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting)
+- 소켓 연결 구조 맵: [Chat 소켓 연결 구조 맵](chat-socket-connection-structure-map)
+- 실시간 이벤트 전달 아키텍처 트레이드오프: [Chat 실시간 이벤트 전달 아키텍처 트레이드오프](chat-realtime-event-delivery-architecture-tradeoff)
 - 의존성/레이어 구조 맵: (작성 예정)
 - 도메인 타입 및 계약 정의: (작성 예정)
 
@@ -32,7 +32,7 @@
 
 ## 3. 현재 구조 상태 (Architecture Snapshot)
 
-- Chat 전체 구조 맵: [chat-socket-connection-structure-map](chat-socket-connection-structure-map)
+- Chat 전체 구조 맵: [Chat 소켓 연결 구조 맵](chat-socket-connection-structure-map)
 - 도메인 타입/계약 정의: (작성 예정)
 - 페이지별 구조 스냅샷:
   - ChatRoom 구조 스냅샷: (작성 예정)
@@ -45,11 +45,11 @@
 
 - 페이지 개요: (작성 예정)
 - 기능/상태 규격: (작성 예정)
-- 설계 문서: [chat-websocket-connection-strategy-design](chat-websocket-connection-strategy-design)
-- 구조 맵 문서: [chat-socket-connection-structure-map](chat-socket-connection-structure-map)
-- 설계 문서: [chat-realtime-event-delivery-architecture-tradeoff](chat-realtime-event-delivery-architecture-tradeoff)
-- 트러블슈팅: [chat-websocket-base-url-vs-http-proxy-troubleshooting](chat-websocket-base-url-vs-http-proxy-troubleshooting)
-- 트러블슈팅: [chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting](chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting)
+- 설계 문서: [WebSocket 연결 전략 검토](chat-websocket-connection-strategy-design)
+- 구조 맵 문서: [Chat 소켓 연결 구조 맵](chat-socket-connection-structure-map)
+- 설계 문서: [Chat 실시간 이벤트 전달 아키텍처 트레이드오프](chat-realtime-event-delivery-architecture-tradeoff)
+- 트러블슈팅: [Chat WebSocket base URL vs HTTP 프록시 트러블슈팅](chat-websocket-base-url-vs-http-proxy-troubleshooting)
+- 트러블슈팅: [Chat WebSocket Handshake vs STOMP CONNECT 인증 트러블슈팅](chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting)
 - 변경 이력 문서: (작성 예정)
 
 ---
