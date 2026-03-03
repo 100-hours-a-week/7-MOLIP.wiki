@@ -123,6 +123,75 @@ sequenceDiagram
 - 이 방식으로 RT 회전 시점의 레이스(이전 RT로 추가 refresh 요청이 나가는 문제)를 줄인다.
 - refresh 실패 시 `clearAuth()` 후 에러를 전파하고, 가드가 최종 라우팅을 담당한다.
 
+## 3-1) refresh single-flight 구조 (코드 레벨)
+
+핵심 변수는 `src/shared/auth/auth.service.ts`의 아래 1개다.
+
+- `let refreshPromise: Promise<string> | null = null`
+
+### 상태 전이
+
+```mermaid
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE: refreshPromise = null
+    IDLE --> IN_FLIGHT: 첫 refresh() 호출
+    IN_FLIGHT: refreshPromise = Promise<string>
+    IN_FLIGHT --> IN_FLIGHT: 동시 refresh() 호출은 join
+    IN_FLIGHT --> IDLE: 응답 완료 후 finally에서 null 복구
+```
+
+### 실행 흐름 (요청 관점)
+
+```mermaid
+flowchart TD
+    A["보호 API 요청"] --> B{"401 발생?"}
+    B -->|"아니오"| C["응답 반환"]
+    B -->|"예"| D["refreshAndRetry(request)"]
+    D --> E["AuthService.refresh()"]
+    E --> F{"refreshPromise 존재?"}
+    F -->|"없음"| G["refreshPromise 생성 + PUT /api/bff/token 1회 호출"]
+    F -->|"있음"| H["기존 refreshPromise join"]
+    G --> I["refresh 완료 대기"]
+    H --> I
+    I --> J["원요청 request() 1회 재시도"]
+    J --> K{"재시도도 401?"}
+    K -->|"예"| L["clearAuth() 후 에러 전파"]
+    K -->|"아니오"| M["정상 응답 반환"]
+```
+
+### 코드로 보면 이렇게 동작
+
+```ts
+let refreshPromise: Promise<string> | null = null;
+
+async function refresh() {
+  if (!refreshPromise) {
+    refreshPromise = (async () => {
+      try {
+        const res = await apiFetch<{ accessToken: string }>(Endpoint.TOKEN.REFRESH, {
+          method: "PUT",
+          credentials: "include",
+        });
+        setAuthenticated(res.accessToken);
+        return res.accessToken;
+      } finally {
+        // 성공/실패와 무관하게 in-flight 슬롯 정리
+        refreshPromise = null;
+      }
+    })();
+  }
+  // 이미 in-flight면 같은 Promise를 그대로 반환
+  return refreshPromise;
+}
+```
+
+### 이해 포인트 3개
+
+1. single-flight 범위는 `refresh()` 호출에 한정된다.
+2. 이미 서버로 나간 보호 API 요청 자체는 single-flight로 되감기지 않는다.
+3. 그래서 refresh가 성공해도 "이미 날아간 요청의 stale 401"은 후속으로 관찰될 수 있다.
+
 ## 4) 전체 인증 플로우 (로그인/새로고침/401 재시도/로그아웃)
 
 ```mermaid
