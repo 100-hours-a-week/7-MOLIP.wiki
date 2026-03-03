@@ -38,6 +38,7 @@
 
 - Planner 전체 구조 맵: [homeplanner-architecture-dependency-map](homeplanner-architecture-dependency-map)
 - Planner 구현 구조 맵(최신): [planner-architecture-map](planner-architecture-map)
+- Task/Schedule 페이지 유즈케이스 경계 맵: [planner-task-schedule-page-usecase-dependency-map](planner-task-schedule-page-usecase-dependency-map)
 - 도메인 타입/계약 정의: [homeplanner-domain-type-spec](homeplanner-domain-type-spec)
 - 페이지별 구조 스냅샷:
   - HomePlanner 구조 스냅샷: [planner-architecture-map](planner-architecture-map)
@@ -63,11 +64,15 @@
 
 - 페이지 개요: (작성 예정)
 - 기능/상태 규격: (작성 예정)
+- 구조/의존성 근거:
+  - [Task/Schedule 페이지 유즈케이스 경계 맵](planner-task-schedule-page-usecase-dependency-map)
 
 ### 4.3 TaskBasketPage
 
 - 페이지 개요: (작성 예정)
 - 기능/상태 규격: (작성 예정)
+- 구조/의존성 근거:
+  - [Task/Schedule 페이지 유즈케이스 경계 맵](planner-task-schedule-page-usecase-dependency-map)
 
 ### 4.4 WeeklyReportPage
 
