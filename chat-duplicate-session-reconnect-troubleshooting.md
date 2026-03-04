@@ -667,6 +667,10 @@ setTimeout(() => {
 4. 병렬 reconnect 방지
 5. handshake 이후에만 구독 수행
 
+관련 트러블슈팅:
+
+- [Chat stale close 이후 CONNECT_DUPLICATE_SESSION 트러블슈팅](chat-stale-close-duplicate-session-troubleshooting)
+
 ---
 
 ## 10. 브라우저 unload와 서버 세션 정리 타이밍
