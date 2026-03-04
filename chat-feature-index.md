@@ -26,6 +26,7 @@
 - STOMP/WebSocket 세션 충돌 처리 정책: [WebSocket / STOMP 세션 충돌 처리 정책](chat-duplicate-session-reconnect-troubleshooting)
 - Stale close 이후 duplicate session 트러블슈팅: [Chat stale close 이후 CONNECT_DUPLICATE_SESSION 트러블슈팅](chat-stale-close-duplicate-session-troubleshooting)
 - Heartbeat 비용 오해와 소켓 생명주기 최적화: [Chat heartbeat 비용 오해와 소켓 생명주기 최적화](chat-heartbeat-vs-socket-lifecycle-troubleshooting)
+- RoomFeed 내 메시지 미리보기 미갱신 트러블슈팅: [Chat RoomFeed 내 메시지 미리보기 미갱신 트러블슈팅](chat-self-message-preview-not-updating-troubleshooting)
 - 소켓 연결 구조 맵: [Chat 소켓 연결 구조 맵](chat-socket-connection-structure-map)
 - 실시간 이벤트 전달 아키텍처 트레이드오프: [Chat 실시간 이벤트 전달 아키텍처 트레이드오프](chat-realtime-event-delivery-architecture-tradeoff)
 - 의존성/레이어 구조 맵: (작성 예정)
@@ -55,6 +56,7 @@
 - 트러블슈팅: [Chat WebSocket Handshake vs STOMP CONNECT 인증 트러블슈팅](chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting)
 - 트러블슈팅: [Chat stale close 이후 CONNECT_DUPLICATE_SESSION 트러블슈팅](chat-stale-close-duplicate-session-troubleshooting)
 - 트러블슈팅: [Chat heartbeat 비용 오해와 소켓 생명주기 최적화](chat-heartbeat-vs-socket-lifecycle-troubleshooting)
+- 트러블슈팅: [Chat RoomFeed 내 메시지 미리보기 미갱신 트러블슈팅](chat-self-message-preview-not-updating-troubleshooting)
 - 정책: [WebSocket / STOMP 세션 충돌 처리 정책](chat-duplicate-session-reconnect-troubleshooting)
 - 변경 이력 문서: (작성 예정)
 
