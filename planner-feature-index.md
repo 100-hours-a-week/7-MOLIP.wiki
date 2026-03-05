@@ -82,6 +82,7 @@
 - 페이지 개요: 주간 플래너 리포트(달성률/버틀러 대화) 화면
 - 기능/상태 규격:
   - [주간 플래너 리포트 회귀 시나리오](planner-report-regression-scenarios)
+  - [리포트 스트리밍 delta + 최종 sync 아키텍처](planner-report-streaming-final-sync-architecture)
 
 ---
 
