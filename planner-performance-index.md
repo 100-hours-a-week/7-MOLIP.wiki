@@ -2,7 +2,7 @@
 
 ## 측정 & 관찰
 
-- [첫번째 home 성능최적화 메트릭 확인](first-performance-optimization-metrics-check)
+- [home으로 성능최적화 시작하기](first-performance-optimization-metrics-check)
 - [HomePlanner 측정 기준](homeplanner-structural-improvement-measurement)
 - [HomePlanner 측정 결과 로그](homeplanner-measurement-results-log)
 - EditorPlanner 측정 기준 (작성 예정)
