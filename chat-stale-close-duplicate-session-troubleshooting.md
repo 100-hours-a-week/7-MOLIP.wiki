@@ -36,6 +36,59 @@ stale close
 -> CONNECT_DUPLICATE_SESSION
 ```
 
+### 3-1. Race Condition 관점 정리
+
+이 문제의 핵심은 클로저 이슈가 아니라 비동기 이벤트 순서 충돌(Race Condition)이다.
+
+핵심 키워드:
+
+- Event Loop
+- Task Queue / Microtask Queue
+- Race Condition
+- WebSocket Reconnect Strategy
+- Connection Lifecycle Management
+
+표현 가이드:
+
+- `state`는 현재 상태(`CONNECTED`, `DISCONNECTED`)를 의미한다.
+- `race condition`은 실행 순서 충돌 문제를 의미한다.
+- 본 이슈는 state 자체보다 race condition으로 분류하는 것이 정확하다.
+
+추천 키워드 표기:
+
+- `Event Loop / WebSocket Reconnect / Race Condition`
+- `Event Loop 기반 WebSocket Reconnect Race Condition`
+- `WebSocket Connection Lifecycle & Race Condition Handling`
+
+현상은 아래 순서 충돌로 설명할 수 있다.
+
+```text
+기존 세션 정리 완료
+vs
+신규 CONNECT 시도
+```
+
+신규 `CONNECT`가 먼저 실행되면 서버는 중복 세션으로 판단한다.
+
+```text
+old cleanup not finished
+-> new CONNECT
+-> CONNECT_DUPLICATE_SESSION
+```
+
+따라서 해결 포인트는 아래와 같다.
+
+1. reconnect guard(`isReconnecting`, `startLock`)로 중복 실행 차단
+2. backoff 재시도로 세션 정리 시간 확보
+3. connection state 기반으로 `CONNECTING/CONNECTED/RECONNECTING` 전이 고정
+
+요약:
+
+```text
+비동기 실행 순서 충돌을
+상태 관리 + 재시도 전략으로 제어하는 문제
+```
+
 ---
 
 ## 4. 우선 조치 순서

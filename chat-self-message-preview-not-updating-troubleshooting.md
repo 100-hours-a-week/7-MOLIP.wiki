@@ -4,6 +4,20 @@
 
 채팅방 목록(RoomFeed)에서 `다른 사람이 보낸 메시지`는 최신 미리보기가 갱신되는데, `내가 보낸 메시지`는 갱신되지 않는 문제가 발생했다.
 
+## 팀 공유용 요약
+
+- 내가 보낸 메시지는 서버가 `unreadChanged`를 안 주는 경우가 있어 프론트가 직접 미리보기를 갱신해야 했다.
+- 안 보인 이유:
+  - 채팅방 목록 카드는 `unreadChanged` 이벤트를 기준으로 갱신된다.
+  - `unreadChanged`는 보통 "다른 사람에게 unread가 생길 때" 내려오므로 발신자 본인에게는 누락될 수 있다.
+- 현재 대응:
+  - `message.sendAccepted`가 오면 항상 `chatRoomQueryKeys.listAll()`을 `invalidate`한다.
+  - 동시에 self-message는 로컬 캐시에 `lastMessage`/`lastMessageAt`를 즉시 패치한다.
+- `listAll invalidate` 이후 동작:
+  - 목록 쿼리는 stale 상태가 된다.
+  - active observer가 있으면 재조회가 실행되고, 서버 응답으로 최종 수렴한다.
+  - `lastMessage`/`lastMessageAt` "즉시 반영"은 invalidate 자체가 아니라 위의 로컬 패치 경로가 담당한다.
+
 ## 증상
 
 - 채팅방 상세에서 메시지 전송 성공(`message.sendAccepted`) 로그는 보임

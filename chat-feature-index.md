@@ -28,6 +28,7 @@
 - Heartbeat 비용 오해와 소켓 생명주기 최적화: [Chat heartbeat 비용 오해와 소켓 생명주기 최적화](chat-heartbeat-vs-socket-lifecycle-troubleshooting)
 - RoomFeed 내 메시지 미리보기 미갱신 트러블슈팅: [Chat RoomFeed 내 메시지 미리보기 미갱신 트러블슈팅](chat-self-message-preview-not-updating-troubleshooting)
 - 소켓 연결 구조 맵: [Chat 소켓 연결 구조 맵](chat-socket-connection-structure-map)
+- 메시지 목록 조합 구조 맵: [Chat 메시지 목록 조합 구조 맵](chat-message-feed-composition-structure-map)
 - 실시간 이벤트 전달 아키텍처 트레이드오프: [Chat 실시간 이벤트 전달 아키텍처 트레이드오프](chat-realtime-event-delivery-architecture-tradeoff)
 - 의존성/레이어 구조 맵: (작성 예정)
 - 도메인 타입 및 계약 정의: (작성 예정)
@@ -37,6 +38,7 @@
 ## 3. 현재 구조 상태 (Architecture Snapshot)
 
 - Chat 전체 구조 맵: [Chat 소켓 연결 구조 맵](chat-socket-connection-structure-map)
+- Chat 메시지 조합 구조 맵: [Chat 메시지 목록 조합 구조 맵](chat-message-feed-composition-structure-map)
 - 도메인 타입/계약 정의: (작성 예정)
 - 페이지별 구조 스냅샷:
   - ChatRoom 구조 스냅샷: (작성 예정)
@@ -51,6 +53,7 @@
 - 기능/상태 규격: (작성 예정)
 - 설계 문서: [WebSocket 연결 전략 검토](chat-websocket-connection-strategy-design)
 - 구조 맵 문서: [Chat 소켓 연결 구조 맵](chat-socket-connection-structure-map)
+- 구조 맵 문서: [Chat 메시지 목록 조합 구조 맵](chat-message-feed-composition-structure-map)
 - 설계 문서: [Chat 실시간 이벤트 전달 아키텍처 트레이드오프](chat-realtime-event-delivery-architecture-tradeoff)
 - 트러블슈팅: [Chat WebSocket base URL vs HTTP 프록시 트러블슈팅](chat-websocket-base-url-vs-http-proxy-troubleshooting)
 - 트러블슈팅: [Chat WebSocket Handshake vs STOMP CONNECT 인증 트러블슈팅](chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting)
