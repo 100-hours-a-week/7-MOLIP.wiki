@@ -1,105 +1,164 @@
-# Chat 메시지 목록 조합 구조 맵
+# Chat 메시지 런타임 구조 맵
 
 ## 1. 문서 목적
 
-- ChatRoom 화면의 메시지 목록이 어떤 데이터 소스를 어떤 순서로 조합하는지 명확히 정리한다.
-- "왜 페이지 모델에서 조합하는가?"에 대한 책임 경계를 문서화한다.
+- 채팅방 메시지가 **언제 UI에 보이고**, **어떤 API를 호출하며**, **어떤 시점에 소켓 이벤트를 받는지**를 런타임 기준으로 정리한다.
+- 실제 구현 기준 파일/이벤트/엔드포인트를 함께 명시한다.
 
 ---
 
-## 2. 핵심 요약
+## 2. 핵심 구현 위치
 
-- 메시지 목록 조합 위치는 `src/pages/room/ui/useChatRoomStackPageModel.ts` 이다.
-- 최종 렌더 데이터는 아래 3개를 합쳐 만든다.
-  - REST 이력 메시지 (`useChatRoomMessagesInfiniteQuery`)
-  - WebSocket 실시간 메시지 (`useChatRoomRealtime`)
-  - 전송 직후 pending 메시지 (로컬 상태)
-
----
-
-## 3. 데이터 소스 구조
-
-### 3.1 REST 이력
-
-- 훅: `src/entities/chat-room/model/useChatRoomMessagesInfiniteQuery.ts`
-- 역할:
-  - 최초 진입 시 과거 메시지 로드
-  - 커서 기반으로 이전 메시지 페이징 로드
-
-### 3.2 WebSocket 실시간
-
-- 훅: `src/entities/chat-room/model/useChatRoomRealtime.ts`
-- 세션/구독:
-  - `chatStompSession.subscribeToRoom({ roomId, ... })`
-  - 서버 `message.created` 수신 시 VM으로 변환하여 `realtimeMessages`에 append
-
-### 3.3 Pending(낙관적)
-
-- 위치: `useChatRoomStackPageModel` 내부 `pendingMessages` (`Map<idempotencyKey, ChatMessageItemVM>`)
-- 역할:
-  - 전송 직후 즉시 UI 표시
-  - `message.sendAccepted`/`message.sendRejected`/`message.sendFailed` 시 정리
+- 페이지 세션 모델: `src/features/chat-room-session/model/useChatRoomSessionModel.ts`
+- 실시간 수신 훅: `src/entities/chat-room/model/useChatRoomRealtime.ts`
+- 소켓 세션: `src/shared/socket/chatStompSession.ts`
+- 메시지 이력 조회 API: `src/entities/chat-room/api/chatRoom.api.ts`
+- 렌더 UI: `src/widgets/chat-room-message-feed/*`
 
 ---
 
-## 4. 조합 알고리즘
+## 3. 메시지가 UI에 보이는 방식
 
-1. REST 이력 메시지의 `messageId` 집합(`historicalMessageIds`)을 만든다.
-2. 실시간 메시지 중 REST 이력에 이미 포함된 항목은 제거한다.
-3. 최종 `messages`는 아래 순서로 병합한다.
-   - `chatMessagesQuery.messages`
-   - `newRealtimeMessages`
-   - `Array.from(pendingMessages.values())`
+메시지 피드는 세 가지 소스를 조합해서 렌더한다.
 
-핵심 구현 지점:
+1. REST 이력 메시지
+- `useChatRoomMessagesInfiniteQuery` → `GET /chat-rooms/{roomId}/message`
 
-- `historicalMessageIds` 계산
-- `newRealtimeMessages` 필터
-- `messages` 최종 병합
-- 모두 `src/pages/room/ui/useChatRoomStackPageModel.ts`에 위치
+2. WebSocket 실시간 메시지
+- `useChatRoomRealtime`가 `/sub/room/{roomId}`의 `message.created`를 수신
+
+3. Pending(낙관적) 메시지
+- 사용자가 전송 버튼 누르는 즉시 `pendingMessages`에 추가
+
+최종 `messages` 조합 순서:
+- `chatMessagesQuery.messages`
+- `newRealtimeMessages` (REST와 중복 제거)
+- `pendingMessages`
 
 ---
 
-## 5. 시퀀스 맵
+## 4. 언제 API 요청을 보내는가
+
+### 4.1 방 진입 직후
+
+- 메시지 이력 조회
+  - `GET /chat-rooms/{roomId}/message`
+
+### 4.2 이미지 메시지 전송 시
+
+- presigned URL 발급 + 업로드
+  - `requestPresignedUrl("MESSAGES")`
+  - `uploadToPresignedUrl(...)`
+
+### 4.3 소켓 전송 실패/타임아웃 시 HTTP fallback
+
+- 메시지 전송 fallback
+  - `POST /chat-rooms/{roomId}/messages`
+- 읽음(lastSeen) fallback
+  - `PATCH /chat-rooms/participants/{participantId}/message`
+
+---
+
+## 5. 언제 소켓으로 받는가
+
+### 5.1 구독 시작 조건
+
+- `useChatRoomRealtime`는 아래 조건을 만족할 때만 구독한다.
+  - `enabled === true`
+  - `roomId > 0`
+  - `participantId`가 확인됨
+
+### 5.2 수신 이벤트
+
+- 방 브로드캐스트(`/sub/room/{roomId}`)
+  - `message.created` → 실시간 메시지 append
+  - `participant.joined`, `participant.left`, `lastSeenUpdated`
+
+- 사용자 큐(`/user/queue/room`)
+  - `message.sendAccepted` / `message.sendRejected` / `message.sendFailed`
+  - pending 정리 및 fallback 트리거 판단
+
+---
+
+## 6. 시퀀스 다이어그램 (입장 ~ 렌더)
 
 ```mermaid
-flowchart TD
-  A[방 진입] --> B[REST 이력 조회]
-  A --> C[WS /sub/room/{roomId} 구독]
+sequenceDiagram
+  autonumber
+  participant U as User
+  participant S as ChatRoomSessionModel
+  participant Q as useChatRoomMessagesInfiniteQuery
+  participant R as REST API
+  participant RT as useChatRoomRealtime
+  participant WS as chatStompSession
+  participant B as STOMP Broker
+  participant UI as ChatMessageFeed
 
-  C --> D[message.created 수신]
-  D --> E[realtimeMessages append]
+  U->>S: 채팅방 진입
+  S->>Q: 이력 조회 시작
+  Q->>R: GET /chat-rooms/{roomId}/message
+  R-->>Q: 이력 메시지 DTO
+  Q-->>S: chatMessagesQuery.messages
 
-  F[사용자 전송] --> G[pendingMessages append]
-  G --> H[/pub/room/message 전송]
-  H --> I[message.sendAccepted/Rejected/Failed]
-  I --> J[pendingMessages 정리]
+  Note over S: participantId 확인 후
+  S->>RT: 실시간 구독 시작
+  RT->>WS: subscribeToRoom(roomId, participantId)
+  WS->>B: /sub/room/{roomId} 구독 + subscribe.room publish
 
-  B --> K[REST messages]
-  E --> L[newRealtimeMessages]
-  J --> M[pendingMessages]
-  K --> N[페이지 모델에서 최종 messages 조합]
-  L --> N
-  M --> N
-  N --> O[ChatMessageFeed 렌더]
+  S->>S: messages = REST + realtime + pending
+  S-->>UI: 렌더 데이터 전달
 ```
 
 ---
 
-## 6. 책임 분리 기준
+## 7. 시퀀스 다이어그램 (전송 ~ 확정/실패)
 
-- Entity/Model 훅은 "단일 소스 데이터 제공" 책임을 가진다.
-  - REST 조회 훅
-  - WS 수신 훅
-- Page Model은 "화면 시점 상태 조합" 책임을 가진다.
-  - 중복 제거
-  - pending 병합
-  - 읽음 기준점(lastSeen) 업데이트 트리거
-- UI(`ChatMessageFeed`)는 전달받은 `messages`를 렌더만 한다.
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as User
+  participant S as ChatRoomSessionModel
+  participant WS as chatStompSession
+  participant B as STOMP Broker
+  participant R as REST API
+  participant UI as ChatMessageFeed
+
+  U->>S: 전송 클릭
+  S->>S: pendingMessages append
+  S-->>UI: pending 즉시 렌더
+
+  S->>WS: sendMessage(idempotencyKey,...)
+  WS->>B: message.send publish
+
+  alt 전송 승인
+    B-->>WS: /user/queue/room message.sendAccepted
+    WS-->>S: onMessageSendAccepted
+    S->>S: pending 제거
+    B-->>WS: /sub/room/{roomId} message.created
+    WS-->>S: onMessageCreated
+    S-->>UI: 확정 메시지 렌더
+  else 전송 실패/거절
+    B-->>WS: message.sendFailed or message.sendRejected
+    WS-->>S: 실패 이벤트 전달
+    S->>S: pending 제거 + 토스트
+    opt retryable 또는 소켓 미연결
+      WS->>R: POST /chat-rooms/{roomId}/messages (fallback)
+    end
+  end
+```
 
 ---
 
-## 7. 관련 문서
+## 8. 보조 동기화
+
+- 읽음 처리(lastSeen)
+  - 최신 메시지 ID 기준으로 `sendLastSeenUpdate` publish
+  - 필요 시 `PATCH /chat-rooms/participants/{participantId}/message` fallback
+- RoomFeed 최신 메시지/unread는 세션 모델에서 낙관적 패치 후 필요 시 invalidate
+
+---
+
+## 9. 관련 문서
 
 - [Chat 소켓 연결 구조 맵](chat-socket-connection-structure-map)
 - [Chat 실시간 이벤트 전달 아키텍처 트레이드오프](chat-realtime-event-delivery-architecture-tradeoff)
