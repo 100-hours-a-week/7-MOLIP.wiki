@@ -152,15 +152,24 @@ div.flex.items-center.gap-3.px-2.py-2
   ![image.png](first-performance-optimization-metrics-check.assets/6eb668e2-cc5b-4aaf-8e6b-1606473366d8.png)
   Chrome DevTools Performance 분석 결과, script evaluation(스크립트 실행) 단계에서 188ms 이상의 long task가 발생하였다.
   ![image.png](first-performance-optimization-metrics-check.assets/75b40a24-db15-4a6d-8487-72a7f57bb7bc.png)
+
   ### Long Task
+
   브라우저에서 50ms 이상의 task는 Long Task로 분류되며 Long Task는 **Main Thread를 블로킹**하여 **렌더링을 지연**시킬 수 있다.
+
   **메인 스레드가 블로킹** 되면 **렌더링이 지연**되고, **사용자 입력이 지연**된다.
   때문에 Long Task가 많을 수록 TBT, INP, FCP, LCP가 악화된다.
+
   First Load JS가 현재 600kb 이상이다.
+
   home 페이지 최초 방문 시 다운로드되는 JavaScript 총량이 600kb라는 뜻이다.
+
   JS다운로드 → 파싱 → 실행 → 하이드레이션 이 과정이 모두 메인스레드에서 실행되는데, 번들 크기가 커지면 **파싱 비용이 증가 → execution 비용 증가 → 하이드레이션 비용**이 증가하여 **결과적으로** **메인스레드를 블로킹된다.**
+
   Performance 분석에서도 Script Evaluation 단계에서 **188ms 이상의 Long Task**가 발생했으며 **JavaScript 실행 비용 증가로 인한 메인 스레드 병목**으로 판단할 수 있다.
+
   ### TBT
+
   ![image.png](first-performance-optimization-metrics-check.assets/40d3de09-93cc-4f29-a0d9-5094c17322af.png)
   - Task1 = 188 - 50 = 138ms
   - Task2 = 111 - 50 = 61ms
