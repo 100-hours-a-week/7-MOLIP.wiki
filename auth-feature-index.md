@@ -59,6 +59,7 @@
 
 - 앱 시작 시 세션 복원: [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
 - 경계/스토어 책임 기준: [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
+- AT SessionStorage 저장 정책: [Access Token SessionStorage 저장 정책](auth-access-token-session-storage-policy)
 - AT 휘발 동작 원리: [새로고침 시 Access Token이 사라지는 이유](why-access-token-disappears-on-refresh)
 
 ### 4.4 Auth/BFF 상세 설계·운영 문서
@@ -66,6 +67,7 @@
 - [Auth/BFF 완전 쉽게 이해하기 (task/chat 분리)](auth-bff-easy-guide)
 - [Auth 경계 어댑터 패턴](auth-boundary-adapter-guide)
 - [로그인/토큰 갱신 구조 (BFF + 쿠키)](auth-login-refresh-structure)
+- [Access Token SessionStorage 저장 정책](auth-access-token-session-storage-policy)
 - [Auth 리다이렉트/재발급 제어 정책](auth-redirect-control-policy)
 - [프록시 구조](proxy-structure)
 - [Proxy 관측/배포/롤백 운영 가이드](proxy-observability-rollout-guide)
