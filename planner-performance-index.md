@@ -17,6 +17,7 @@
 ## 최적화 & 개선
 
 - [HomePlanner 최적화 실행 결과](homeplanner-performance-optimization)
+- [Home 정적 에셋 서비스워커 캐시 전략 개선](home-sw-static-cache-optimization)
 - [HomePlanner 개선 옵션 정리 : 이슈 및 PR](https://github.com/100-hours-a-week/7-team-temporary-fe/wiki/homeplanner-issue-map)
 - [HomePlanner 성능 작업 완료 판정 리뷰](homeplanner-performance-completion-review)
 - EditorPlanner 개선 옵션 (작성 예정)
