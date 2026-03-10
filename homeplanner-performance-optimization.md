@@ -15,16 +15,16 @@
 
 - React Profiler JSON: `tmp/planner/profiling-data.2026. 02. 07..21시 15분 26초.json`
 - Network HAR: `tmp/planner/localhost network 21시 15분.har`
-- 측정 기준 문서: `docs/wiki/homeplanner-measurement-spec.md`
-- 원인 분석 문서: `docs/wiki/homeplanner-performance-analysis.md`
-- 자동화/운영 문서: `docs/wiki/homeplanner-perf-automation-troubleshooting.md`
-- 관련 트러블슈팅: `docs/wiki/homeplanner-prefetch-troubleshooting.md`
+- 측정 기준 문서: `7-team-temporary-fe.wiki/homeplanner-measurement-spec.md`
+- 원인 분석 문서: `7-team-temporary-fe.wiki/homeplanner-performance-analysis.md`
+- 자동화/운영 문서: `7-team-temporary-fe.wiki/homeplanner-perf-automation-troubleshooting.md`
+- 관련 트러블슈팅: `7-team-temporary-fe.wiki/homeplanner-prefetch-troubleshooting.md`
 - 관련 에픽 문서: `docs/home-planner-refactor-epics.md`
 - 이슈: `#170` HomePlanner API 정리 및 위젯화 준비
 
 ## 기준 시나리오
 
-- 문서: `docs/wiki/homeplanner-measurement-spec.md`
+- 문서: `7-team-temporary-fe.wiki/homeplanner-measurement-spec.md`
 - 시나리오 이름: HomePlanner Core v1
 
 ## Baseline (개선 전)
@@ -161,8 +161,8 @@ PR별 before/after 상세 수치는 `homeplanner-measurement-results-log`의
 
 - 변경 요약:
 - 문서 반영:
-  - `docs/wiki/homeplanner-measurement-spec.md`
-  - `docs/wiki/homeplanner-performance-optimization.md`
+  - `7-team-temporary-fe.wiki/homeplanner-measurement-spec.md`
+  - `7-team-temporary-fe.wiki/homeplanner-performance-optimization.md`
 
 ---
 
@@ -171,5 +171,5 @@ PR별 before/after 상세 수치는 `homeplanner-measurement-results-log`의
 이 문서는 `#170` 실행/개선 보고에 집중한다.
 기존에 함께 포함되어 있던 상세 원인 분석/흐름 다이어그램/자동측정 운영 내용은 아래 문서로 분리했다.
 
-- 원인 분석: `docs/wiki/homeplanner-performance-analysis.md`
-- 자동측정 운영: `docs/wiki/homeplanner-perf-automation-troubleshooting.md`
+- 원인 분석: `7-team-temporary-fe.wiki/homeplanner-performance-analysis.md`
+- 자동측정 운영: `7-team-temporary-fe.wiki/homeplanner-perf-automation-troubleshooting.md`

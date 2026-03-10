@@ -13,7 +13,7 @@
 
 ## 문서 출처
 
-- 기존 `docs/wiki/homeplanner-performance-optimization.md`에 혼재되어 있던
+- 기존 `7-team-temporary-fe.wiki/homeplanner-performance-optimization.md`에 혼재되어 있던
   상세 원인 분석/흐름 다이어그램/반복성 증명 섹션을 분리했다.
 - 문서 분리 목적은 `#170 실행 보고`와 `#191 분석 근거`의 주제 경계를 명확히 하는 것이다.
 

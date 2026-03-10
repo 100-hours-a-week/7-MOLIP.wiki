@@ -30,7 +30,7 @@
 
 ## 실제 실행/동기화 경로
 
-1. 측정/분석 문서를 `docs/wiki`에 작성한다.
+1. 측정/분석 문서를 `7-team-temporary-fe.wiki`에 작성한다.
 2. `README.md`와 `homeplanner-issue-document-map.md` 링크를 함께 갱신한다.
 3. 아래 스크립트로 위키를 동기화한다.
 

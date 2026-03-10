@@ -2,7 +2,7 @@
 
 ## 목적
 
-- `docs/wiki` 문서를 페이지 단위 도메인 + 행위(Action) 기준으로 일관되게 운영한다.
+- `7-team-temporary-fe.wiki` 문서를 페이지 단위 도메인 + 행위(Action) 기준으로 일관되게 운영한다.
 - 문서 확장 시 상위 구조는 유지하고, 문서 추가만으로 확장 가능하도록 고정 규칙을 둔다.
 - 작성자/리뷰어가 문서 책임(scope)과 위치를 빠르게 판단하도록 표준 체크리스트를 제공한다.
 
@@ -139,17 +139,17 @@
 3. suffix가 책임과 일치하는지 확인
 4. 상위 카테고리(`02`, `03-1`~`03-4`)를 먼저 확정
 5. 보조 문서(`map`, `guide`, `adr`)는 상위 문서 아래 들여쓰기 배치
-6. `docs/wiki/README.md`와 이슈-문서 매핑(`homeplanner-issue-document-map.md`) 동시 갱신
+6. `7-team-temporary-fe.wiki/Home.md`와 이슈-문서 매핑(`homeplanner-issue-document-map.md`) 동시 갱신
 7. Wiki 동기화 전에 dry-run으로 변경 파일 확인
 8. Epic 이슈라면 설계/아키텍처 위키 문서 최소 1건 작성 및 링크 확인
 
-## 실제 반영 절차 (docs/wiki -> GitHub Wiki)
+## 실제 반영 절차 (7-team-temporary-fe.wiki -> GitHub Wiki)
 
-1. `docs/wiki` 문서 수정/추가
+1. `7-team-temporary-fe.wiki` 문서 수정/추가
 2. 인덱스/매핑 문서 갱신
 
-- `docs/wiki/README.md`
-- `docs/wiki/homeplanner-issue-document-map.md`
+- `7-team-temporary-fe.wiki/Home.md`
+- `7-team-temporary-fe.wiki/homeplanner-issue-document-map.md`
 
 3. dry-run 확인
 
