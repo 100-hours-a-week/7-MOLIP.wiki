@@ -54,6 +54,9 @@
 
 - 페이지 개요: (작성 예정)
 - 기능/상태 규격: (작성 예정)
+- 트러블슈팅:
+  - [HomePlanner Prefetch 취소 요청 트러블슈팅](homeplanner-prefetch-troubleshooting)
+  - [HomePlanner 성능 측정 자동화 트러블슈팅](homeplanner-perf-automation-troubleshooting)
 - 변경 이력 문서:
   - API 리팩토링: [homeplanner-api-overview](homeplanner-api-overview)
   - 호출부/로그 정리: [homeplanner-callsite-logs-optimization](homeplanner-callsite-logs-optimization)
@@ -86,7 +89,22 @@
 
 ---
 
-## 5. 문서 운영 규칙
+## 5. 트러블슈팅 모음
+
+> Planner 기능 구현/운영 과정에서 발생한 요청 폭증/자동화 측정 이슈를 모아둔다.
+
+- Prefetch 취소/중복 요청 이슈: [HomePlanner Prefetch 취소 요청 트러블슈팅](homeplanner-prefetch-troubleshooting)
+- HomePlanner 자동 측정 파이프라인 이슈: [HomePlanner 성능 측정 자동화 트러블슈팅](homeplanner-perf-automation-troubleshooting)
+- 공통 성능 자동화 운영 이슈: [성능 측정 자동화 트러블슈팅](performance-automation-troubleshooting)
+
+운영 원칙:
+
+- 허브에는 링크와 맥락만 남기고, 재현 로그/측정 산출물은 각 트러블슈팅 문서에 보관한다.
+- 성능 실험 결과 수치는 트러블슈팅 문서가 아닌 측정/결과 로그 문서로 분리한다.
+
+---
+
+## 6. 문서 운영 규칙
 
 - 본 문서는 허브 역할만 수행하며 상세 설명을 직접 작성하지 않는다.
 - 구조 기준이 변경되면 기준 문서(구조/타입/FSD 적용)를 먼저 수정한다.
@@ -95,7 +113,7 @@
 
 ---
 
-## 6. 문서 성격 요약
+## 7. 문서 성격 요약
 
 - 문서 유형: 도메인 허브
 - 주요 목적: Planner 도메인 문서 탐색 경로 제공

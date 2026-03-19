@@ -23,6 +23,7 @@
 - WebSocket 연결 전략 설계 검토: [WebSocket 연결 전략 검토](chat-websocket-connection-strategy-design)
 - HTTP 프록시 vs WebSocket base URL 트러블슈팅: [Chat WebSocket base URL vs HTTP 프록시 트러블슈팅](chat-websocket-base-url-vs-http-proxy-troubleshooting)
 - Handshake vs STOMP CONNECT 인증 트러블슈팅: [Chat WebSocket Handshake vs STOMP CONNECT 인증 트러블슈팅](chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting)
+- XSRF-Token 장애 포스트모템: [XSRF-Token 이슈 포스트모템 (2026-03-20)](chat-xsrf-token-incident-postmortem-2026-03-20)
 - STOMP/WebSocket 세션 충돌 처리 정책: [WebSocket / STOMP 세션 충돌 처리 정책](chat-duplicate-session-reconnect-troubleshooting)
 - Stale close 이후 duplicate session 트러블슈팅: [Chat stale close 이후 CONNECT_DUPLICATE_SESSION 트러블슈팅](chat-stale-close-duplicate-session-troubleshooting)
 - Heartbeat 비용 오해와 소켓 생명주기 최적화: [Chat heartbeat 비용 오해와 소켓 생명주기 최적화](chat-heartbeat-vs-socket-lifecycle-troubleshooting)
@@ -60,12 +61,32 @@
 - 트러블슈팅: [Chat stale close 이후 CONNECT_DUPLICATE_SESSION 트러블슈팅](chat-stale-close-duplicate-session-troubleshooting)
 - 트러블슈팅: [Chat heartbeat 비용 오해와 소켓 생명주기 최적화](chat-heartbeat-vs-socket-lifecycle-troubleshooting)
 - 트러블슈팅: [Chat RoomFeed 내 메시지 미리보기 미갱신 트러블슈팅](chat-self-message-preview-not-updating-troubleshooting)
+- 트러블슈팅: [XSRF-Token 이슈 포스트모템 (2026-03-20)](chat-xsrf-token-incident-postmortem-2026-03-20)
 - 정책: [WebSocket / STOMP 세션 충돌 처리 정책](chat-duplicate-session-reconnect-troubleshooting)
 - 변경 이력 문서: (작성 예정)
 
 ---
 
-## 5. 문서 운영 규칙
+## 5. 트러블슈팅 모음
+
+> Chat 기능 구현/운영 중 발생한 실시간 인증/연결/복구 이슈를 모아둔다.
+
+- 소켓 베이스 URL/프록시 불일치: [Chat WebSocket base URL vs HTTP 프록시 트러블슈팅](chat-websocket-base-url-vs-http-proxy-troubleshooting)
+- STOMP CONNECT 인증 분기: [Chat WebSocket Handshake vs STOMP CONNECT 인증 트러블슈팅](chat-websocket-handshake-vs-stomp-connect-auth-troubleshooting)
+- 중복 세션 복구 정책: [WebSocket / STOMP 세션 충돌 처리 정책](chat-duplicate-session-reconnect-troubleshooting)
+- stale close 이후 중복 세션: [Chat stale close 이후 CONNECT_DUPLICATE_SESSION 트러블슈팅](chat-stale-close-duplicate-session-troubleshooting)
+- heartbeat/lifecycle 최적화: [Chat heartbeat 비용 오해와 소켓 생명주기 최적화](chat-heartbeat-vs-socket-lifecycle-troubleshooting)
+- 메시지 미리보기 미갱신: [Chat RoomFeed 내 메시지 미리보기 미갱신 트러블슈팅](chat-self-message-preview-not-updating-troubleshooting)
+- XSRF-Token 장애 대응: [XSRF-Token 이슈 포스트모템 (2026-03-20)](chat-xsrf-token-incident-postmortem-2026-03-20)
+
+운영 원칙:
+
+- 허브에는 링크와 한 줄 맥락만 유지하고 상세 로그/원인 분석은 개별 문서에 기록한다.
+- 장애 재현/복구 분기가 변경되면 관련 트러블슈팅 문서를 먼저 갱신하고 허브 링크를 유지한다.
+
+---
+
+## 6. 문서 운영 규칙
 
 - 본 문서는 허브 역할만 수행하며 상세 설명을 직접 작성하지 않는다.
 - 구조 기준/타입/맵 문서가 생성되면 본 문서에서 링크로만 연결한다.
@@ -73,7 +94,7 @@
 
 ---
 
-## 6. 문서 성격 요약
+## 7. 문서 성격 요약
 
 - 문서 유형: 도메인 허브
 - 주요 목적: Chat 도메인 문서 탐색 경로 제공
